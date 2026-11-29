@@ -10,7 +10,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import com.banking.banking_transaction_system.model.Account;
 import com.banking.banking_transaction_system.service.AccountService;
 
@@ -42,4 +43,27 @@ public class AccountController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(account);
     }
+
+    @PatchMapping("/{accountNumber}/status")
+public ResponseEntity<Map<String, String>> updateAccountStatus(
+        @PathVariable String accountNumber,
+        @RequestBody Map<String, String> request) {
+
+    String status = request.get("status");
+    String reason = request.get("reason");
+
+    accountService.updateAccountStatus(
+            accountNumber,
+            status,
+            reason
+    );
+
+    return ResponseEntity.ok(
+            Map.of(
+                    "message", "Account status updated successfully",
+                    "accountNumber", accountNumber,
+                    "newStatus", status.toUpperCase()
+            )
+    );
+}
 }

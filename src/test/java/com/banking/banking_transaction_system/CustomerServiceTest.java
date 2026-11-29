@@ -1,0 +1,49 @@
+
+package com.banking.banking_transaction_system.service;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DuplicateKeyException;
+
+import com.banking.banking_transaction_system.model.Customer;
+import com.banking.banking_transaction_system.repository.CustomerRepository;
+import com.banking.banking_transaction_system.exception.DuplicateCustomerException;
+
+@ExtendWith(MockitoExtension.class)
+class CustomerServiceTest {
+
+    @Mock
+    private CustomerRepository customerRepository;
+
+    @InjectMocks
+    private CustomerService customerService;
+
+    @Test
+    void shouldRejectDuplicateCustomerEmail() {
+
+        Customer customer = new Customer();
+        customer.setFullName("Test Customer");
+        customer.setEmail("rahul@example.com");
+        customer.setPhone("9876543210");
+
+        when(customerRepository.save(customer))
+                .thenThrow(new DuplicateKeyException("Duplicate email"));
+
+        DuplicateCustomerException exception = assertThrows(
+                DuplicateCustomerException.class,
+                () -> customerService.createCustomer(customer)
+        );
+
+        assertEquals(
+                "Customer with this email already exists",
+                exception.getMessage()
+        );
+    }
+}

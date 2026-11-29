@@ -1,12 +1,13 @@
 
 package com.banking.banking_transaction_system.service;
-
 import java.math.BigDecimal;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.banking.banking_transaction_system.exception.AccountNotFoundException;
+import com.banking.banking_transaction_system.exception.CustomerNotFoundException;
 import com.banking.banking_transaction_system.model.Account;
 import com.banking.banking_transaction_system.repository.AccountRepository;
 
@@ -39,9 +40,11 @@ public class AccountService {
                 customerSql, Integer.class, customerId
         );
 
-        if (count == null || count == 0) {
-            throw new IllegalArgumentException("Customer not found");
-        }
+       if (count == null || count == 0) {
+    throw new CustomerNotFoundException(
+            "Customer not found with ID: " + customerId
+    );
+}
 
         String accountNumber = "ACC" + System.currentTimeMillis();
 
@@ -55,4 +58,63 @@ public class AccountService {
 
         return accountRepository.save(account);
     }
+
+    @Transactional
+public void updateAccountStatus(
+        String accountNumber,
+        String newStatus,
+        String reason) {
+
+    if (newStatus == null || newStatus.isBlank()) {
+        throw new IllegalArgumentException("Account status is required");
+    }
+
+    newStatus = newStatus.toUpperCase();
+
+    if (!newStatus.equals("ACTIVE")
+            && !newStatus.equals("INACTIVE")
+            && !newStatus.equals("BLOCKED")) {
+        throw new IllegalArgumentException("Invalid account status");
+    }
+
+    if (reason == null || reason.isBlank()) {
+        throw new IllegalArgumentException("Reason is required");
+    }
+
+    Account account = accountRepository
+            .findByAccountNumberForUpdate(accountNumber)
+            .orElseThrow(() -> new AccountNotFoundException(
+                    "Account not found: " + accountNumber));
+
+    String previousStatus = account.getAccountStatus();
+
+    if (previousStatus.equals(newStatus)) {
+        throw new IllegalArgumentException(
+                "Account already has status: " + newStatus);
+    }
+
+    String updateSql = """
+            UPDATE account
+            SET account_status = ?
+            WHERE account_id = ?
+            """;
+
+    jdbcTemplate.update(
+            updateSql,
+            newStatus,
+            account.getAccountId());
+
+    String historySql = """
+            INSERT INTO account_status_history
+            (account_id, previous_status, new_status, reason)
+            VALUES (?, ?, ?, ?)
+            """;
+
+    jdbcTemplate.update(
+            historySql,
+            account.getAccountId(),
+            previousStatus,
+            newStatus,
+            reason);
+}
 }

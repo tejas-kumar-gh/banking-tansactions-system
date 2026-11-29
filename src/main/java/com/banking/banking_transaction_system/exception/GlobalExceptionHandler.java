@@ -77,6 +77,16 @@ public class GlobalExceptionHandler {
                 ));
     }
 
+    @ExceptionHandler(DuplicateCustomerException.class)
+public ResponseEntity<Map<String, String>> handleDuplicateCustomer(
+        DuplicateCustomerException ex) {
+
+    return ResponseEntity.status(HttpStatus.CONFLICT)
+            .body(Map.of(
+                    "status", "CONFLICT",
+                    "message", ex.getMessage()
+            ));
+} 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, String>> handleIllegalArgument(
             IllegalArgumentException ex) {

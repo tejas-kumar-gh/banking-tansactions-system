@@ -14,6 +14,7 @@ import org.springframework.dao.DuplicateKeyException;
 
 import com.banking.banking_transaction_system.model.Customer;
 import com.banking.banking_transaction_system.repository.CustomerRepository;
+import com.banking.banking_transaction_system.service.CustomerService;
 import com.banking.banking_transaction_system.exception.DuplicateCustomerException;
 
 @ExtendWith(MockitoExtension.class)
@@ -46,4 +47,19 @@ class CustomerServiceTest {
                 exception.getMessage()
         );
     }
+    @Test
+void shouldCreateCustomerSuccessfully() {
+
+    Customer customer = new Customer();
+    customer.setFullName("New Customer");
+    customer.setEmail("newcustomer@example.com");
+    customer.setPhone("9876543210");
+
+    when(customerRepository.save(customer)).thenReturn(customer);
+
+    Customer result = customerService.createCustomer(customer);
+
+    assertEquals("New Customer", result.getFullName());
+    assertEquals("newcustomer@example.com", result.getEmail());
+}
 }

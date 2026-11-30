@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import com.banking.banking_transaction_system.exception.InvalidTransactionException;
 import com.banking.banking_transaction_system.model.Account;
 import com.banking.banking_transaction_system.model.Transaction;
 import com.banking.banking_transaction_system.service.TransactionService;
@@ -56,23 +56,43 @@ public class TransactionController {
         return ResponseEntity.ok(account);
     }
 
-    @PostMapping("/transfer")
-    public ResponseEntity<Map<String, Account>> transfer(
-            @RequestHeader("Idempotency-Key") String idempotencyKey,
-            @RequestBody Map<String, String> request) {
+@PostMapping("/transfer")
+public ResponseEntity<Map<String, Account>> transfer(
+        @RequestHeader("Idempotency-Key") String idempotencyKey,
+        @RequestBody Map<String, String> request) {
 
-        String fromAccountNumber = request.get("fromAccountNumber");
-        String toAccountNumber = request.get("toAccountNumber");
-        BigDecimal amount = new BigDecimal(request.get("amount"));
+    String fromAccountNumber = request.get("fromAccountNumber");
+    String toAccountNumber = request.get("toAccountNumber");
+    String amountValue = request.get("amount");
 
-        Map<String, Account> result = transactionService.transfer(
-                fromAccountNumber,
-                toAccountNumber,
-                amount,
-                idempotencyKey);
-
-        return ResponseEntity.ok(result);
+    if (fromAccountNumber == null || fromAccountNumber.isBlank()) {
+        throw new InvalidTransactionException("Source account number is required");
     }
+
+    if (toAccountNumber == null || toAccountNumber.isBlank()) {
+        throw new InvalidTransactionException("Destination account number is required");
+    }
+
+    if (amountValue == null || amountValue.isBlank()) {
+        throw new InvalidTransactionException("Transaction amount is required");
+    }
+
+    BigDecimal amount;
+
+    try {
+        amount = new BigDecimal(amountValue);
+    } catch (NumberFormatException ex) {
+        throw new InvalidTransactionException("Invalid transaction amount");
+    }
+
+    Map<String, Account> result = transactionService.transfer(
+            fromAccountNumber,
+            toAccountNumber,
+            amount,
+            idempotencyKey);
+
+    return ResponseEntity.ok(result);
+}
 
     @GetMapping("/history/{accountNumber}")
     public ResponseEntity<List<Transaction>> getTransactionHistory(

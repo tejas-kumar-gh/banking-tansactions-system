@@ -1,48 +1,25 @@
-2026-11-29 16:12:01.221 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
-2026-11-29 16:12:01.345 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 17.0.9 with PID 10944 (C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system\target\classes started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
-2026-11-29 16:12:01.346 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 16:12:01.407 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-11-29 16:12:01.408 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-11-29 16:12:02.794 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-29 16:12:02.810 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-29 16:12:02.815 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-29 16:12:02.815 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-11-29 16:12:02.869 INFO  [restartedMain] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 1460 ms
-2026-11-29 16:12:02.974 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-11-29 16:12:04.836 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-29 16:12:04.879 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-29 16:12:04.887 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 4.214 seconds (process running for 4.653)
-2026-11-29 16:12:38.516 INFO  [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-29 16:12:38.517 INFO  [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-29 16:12:38.518 INFO  [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-29 16:12:38.602 INFO  [http-nio-8080-exec-2] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-11-29 16:12:39.638 ERROR [http-nio-8080-exec-2] o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.transaction.CannotCreateTransactionException: Could not open JDBC Connection for transaction] with root cause
-java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
-	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
-	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
-	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:840)
-	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:416)
-	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:237)
-	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:180)
-	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144)
-	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:373)
-	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:210)
-	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488)
-	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:576)
-	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:97)
-	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111)
-	at org.springframework.jdbc.datasource.DelegatingDataSource.getConnection(DelegatingDataSource.java:100)
-	at com.banking.banking_transaction_system.config.DataSourceMonitoringPostProcessor$1.getConnection(DataSourceMonitoringPostProcessor.java:38)
-	at org.springframework.jdbc.datasource.DataSourceTransactionManager.doBegin(DataSourceTransactionManager.java:270)
-	at org.springframework.transaction.support.AbstractPlatformTransactionManager.startTransaction(AbstractPlatformTransactionManager.java:532)
-	at org.springframework.transaction.support.AbstractPlatformTransactionManager.getTransaction(AbstractPlatformTransactionManager.java:405)
-	at org.springframework.transaction.interceptor.TransactionAspectSupport.createTransactionIfNecessary(TransactionAspectSupport.java:628)
-	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:365)
+2026-11-30 10:34:07.868 ERROR [http-nio-8080-exec-10] c.b.b.service.TransactionService - Transaction FAILED | transactionId=4e7412f7-628f-40c4-acfa-a40f04d93568 | type=TRANSFER | from=null | to=null | errorCategory=InvalidTransactionException | durationMs=8 | thread=http-nio-8080-exec-10 | reason=Transfer amount must be greater than zero
+2026-11-30 10:34:07.886 WARN  [http-nio-8080-exec-10] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.InvalidTransactionException: Transfer amount must be greater than zero]
+2026-11-30 10:34:30.592 ERROR [http-nio-8080-exec-2] c.b.b.service.TransactionService - Transaction FAILED | transactionId=514131c5-5257-4b1c-981b-f0ed52aa6e0c | type=TRANSFER | from=null | to=null | errorCategory=InvalidTransactionException | durationMs=2 | thread=http-nio-8080-exec-2 | reason=Transfer amount must be greater than zero
+2026-11-30 10:34:30.595 WARN  [http-nio-8080-exec-2] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.InvalidTransactionException: Transfer amount must be greater than zero]
+2026-11-30 10:34:43.060 ERROR [http-nio-8080-exec-3] c.b.b.service.TransactionService - Transaction FAILED | transactionId=0657e8a7-7146-4188-9cad-00baab4d8ab0 | type=TRANSFER | from=null | to=null | errorCategory=NullPointerException | durationMs=2 | thread=http-nio-8080-exec-3 | reason=Cannot invoke "String.equals(Object)" because "fromAccountNumber" is null
+2026-11-30 10:34:43.092 ERROR [http-nio-8080-exec-3] o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "fromAccountNumber" is null] with root cause
+java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "fromAccountNumber" is null
+	at com.banking.banking_transaction_system.service.TransactionService.transfer(TransactionService.java:316)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
 	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
 	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
 	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738)
-	at com.banking.banking_transaction_system.service.AccountService$$SpringCGLIB$$0.updateAccountStatus(<generated>)
-	at com.banking.banking_transaction_system.controller.AccountController.updateAccountStatus(AccountController.java:55)
+	at com.banking.banking_transaction_system.service.TransactionService$$SpringCGLIB$$0.transfer(<generated>)
+	at com.banking.banking_transaction_system.controller.TransactionController.transfer(TransactionController.java:68)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -56,8 +33,8 @@ java.sql.SQLException: Access denied for user 'root'@'localhost' (using password
 	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
 	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
-	at org.springframework.web.servlet.FrameworkServlet.doPatch(FrameworkServlet.java:902)
-	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:654)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:913)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
 	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
@@ -88,210 +65,313 @@ java.sql.SQLException: Access denied for user 'root'@'localhost' (using password
 	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
 	at java.base/java.lang.Thread.run(Thread.java:840)
-2026-11-29 16:13:05.029 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-29 16:13:05.158 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-29 16:13:30.377 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
-2026-11-29 16:13:30.459 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 17.0.9 with PID 19300 (C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system\target\classes started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
-2026-11-29 16:13:30.461 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 16:13:30.550 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-11-29 16:13:30.551 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-11-29 16:13:31.796 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-29 16:13:31.818 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-29 16:13:31.822 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-29 16:13:31.822 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-11-29 16:13:31.891 INFO  [restartedMain] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 1339 ms
-2026-11-29 16:13:31.999 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-11-29 16:13:32.442 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6ee2924c
-2026-11-29 16:13:32.444 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-11-29 16:13:32.869 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-29 16:13:32.899 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-29 16:13:32.903 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 3.105 seconds (process running for 3.641)
-2026-11-29 16:13:41.797 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-29 16:13:41.798 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-29 16:13:41.809 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 10 ms
-2026-11-29 16:14:55.173 WARN  [http-nio-8080-exec-3] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: Account already has status: BLOCKED]
-2026-11-29 16:15:24.961 ERROR [http-nio-8080-exec-7] c.b.b.service.TransactionService - Transaction FAILED | transactionId=91d800f9-50d8-4edf-b8b9-74ae20c3a40e | type=DEPOSIT | account=ACC1005 | reason=Account is not active: ACC1005
-2026-11-29 16:15:25.011 WARN  [http-nio-8080-exec-7] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.InactiveAccountException: Account is not active: ACC1005]
-2026-11-29 16:17:08.536 WARN  [http-nio-8080-exec-5] o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'PATCH' is not supported]
-2026-11-29 16:17:32.300 WARN  [http-nio-8080-exec-3] o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'PATCH' is not supported]
-2026-11-29 16:17:47.342 INFO  [http-nio-8080-exec-9] c.b.b.service.TransactionService - Transaction SUCCESS | transactionId=5fde9004-09b8-4477-aa59-fe14c58da349 | type=DEPOSIT | account=ACC1005 | amount=500 | thread=http-nio-8080-exec-9
-2026-11-29 16:18:20.122 WARN  [http-nio-8080-exec-1] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: Invalid account status]
-2026-11-29 16:18:32.168 WARN  [http-nio-8080-exec-6] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: Reason is required]
-2026-11-29 16:18:50.858 WARN  [http-nio-8080-exec-3] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.AccountNotFoundException: Account not found: ACC999999]
-2026-11-29 16:19:04.894 WARN  [http-nio-8080-exec-8] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.AccountNotFoundException: Account not found: ACC999999]
-2026-11-29 16:19:28.705 WARN  [http-nio-8080-exec-1] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [java.lang.IllegalArgumentException: Account already has status: ACTIVE]
-2026-11-29 16:21:00.435 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-29 16:21:00.572 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-29 16:21:00.586 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-11-29 16:21:00.600 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2026-11-29 16:24:28.938 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
-2026-11-29 16:24:29.045 INFO  [main] c.b.b.s.AccountStatusManagementTest - Starting AccountStatusManagementTest using Java 17.0.9 with PID 16440 (started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
-2026-11-29 16:24:29.048 INFO  [main] c.b.b.s.AccountStatusManagementTest - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 16:24:31.040 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JDBC repositories in DEFAULT mode.
-2026-11-29 16:24:31.129 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 61 ms. Found 0 JDBC repository interfaces.
-2026-11-29 16:24:32.157 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-11-29 16:24:33.235 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4b6b5352
-2026-11-29 16:24:33.242 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-11-29 16:24:35.809 INFO  [main] c.b.b.s.AccountStatusManagementTest - Started AccountStatusManagementTest in 8.1 seconds (process running for 12.113)
-2026-11-29 16:24:38.060 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-11-29 16:24:38.072 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2026-11-29 16:39:34.856 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
-2026-11-29 16:39:34.925 INFO  [main] c.b.b.s.AccountStatusManagementTest - Starting AccountStatusManagementTest using Java 17.0.9 with PID 6536 (started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
-2026-11-29 16:39:34.933 INFO  [main] c.b.b.s.AccountStatusManagementTest - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 16:39:35.946 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JDBC repositories in DEFAULT mode.
-2026-11-29 16:39:35.996 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 34 ms. Found 0 JDBC repository interfaces.
-2026-11-29 16:39:36.523 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-11-29 16:39:37.195 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4ab66127
-2026-11-29 16:39:37.200 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-11-29 16:39:38.670 INFO  [main] c.b.b.s.AccountStatusManagementTest - Started AccountStatusManagementTest in 4.383 seconds (process running for 6.836)
-2026-11-29 16:39:40.063 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-11-29 16:39:40.081 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2026-11-29 16:52:08.361 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
-2026-11-29 16:52:08.434 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 17.0.9 with PID 19288 (C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system\target\classes started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
-2026-11-29 16:52:08.435 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 16:52:08.494 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-11-29 16:52:08.495 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-11-29 16:52:09.783 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-29 16:52:09.797 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-29 16:52:09.800 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-29 16:52:09.801 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-11-29 16:52:09.846 INFO  [restartedMain] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 1351 ms
-2026-11-29 16:52:09.937 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-11-29 16:52:10.294 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@45dc45b8
-2026-11-29 16:52:10.296 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-11-29 16:52:10.759 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-29 16:52:10.790 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-29 16:52:10.796 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 3.066 seconds (process running for 3.714)
-2026-11-29 16:52:35.421 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-29 16:52:35.552 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-29 16:52:35.557 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-11-29 16:52:35.565 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2026-11-29 16:53:08.681 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
-2026-11-29 16:53:08.814 INFO  [main] c.b.b.BankingTransactionSystemApplicationTests - Starting BankingTransactionSystemApplicationTests using Java 17.0.9 with PID 2460 (started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
-2026-11-29 16:53:08.819 INFO  [main] c.b.b.BankingTransactionSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 16:53:09.861 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JDBC repositories in DEFAULT mode.
-2026-11-29 16:53:09.902 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 29 ms. Found 0 JDBC repository interfaces.
-2026-11-29 16:53:10.411 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-11-29 16:53:11.008 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@75839695
-2026-11-29 16:53:11.013 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-11-29 16:53:12.327 INFO  [main] c.b.b.BankingTransactionSystemApplicationTests - Started BankingTransactionSystemApplicationTests in 4.4 seconds (process running for 6.735)
-2026-11-29 16:53:13.445 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.service.AccountStatusManagementTest]: AccountStatusManagementTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-29 16:53:13.494 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.service.AccountStatusManagementTest
-2026-11-29 16:53:13.737 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.TransactionConcurrencyTest]: TransactionConcurrencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-29 16:53:13.740 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.TransactionConcurrencyTest
-2026-11-29 16:53:13.785 INFO  [pool-3-thread-1] c.b.b.service.TransactionService - Transaction SUCCESS | transactionId=9d200e28-6d92-402b-afaf-65351500524e | type=WITHDRAWAL | account=ACC1001 | accountId=1 | amount=7000 | durationMs=30 | thread=pool-3-thread-1
-2026-11-29 16:53:13.789 ERROR [pool-3-thread-2] c.b.b.service.TransactionService - Transaction FAILED | transactionId=f6348e8c-f9fa-4d20-a93e-72f0f3a5ad8d | type=WITHDRAWAL | account=ACC1001 | errorCategory=InsufficientBalanceException | durationMs=34 | thread=pool-3-thread-2 | reason=Insufficient account balance
-2026-11-29 16:53:13.811 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.TransactionIdempotencyTest]: TransactionIdempotencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-29 16:53:13.815 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.TransactionIdempotencyTest
-2026-11-29 16:53:13.843 INFO  [main] c.b.b.service.TransactionService - Transaction SUCCESS | transactionId=ed8ac96d-4c2e-4b04-b36b-af249087b8c8 | type=DEPOSIT | account=ACC1001 | accountId=1 | amount=500.00 | durationMs=14 | thread=main
-2026-11-29 16:53:13.855 WARN  [main] c.b.b.service.TransactionService - Transaction REJECTED | transactionId=9492d8c6-4f84-4b02-9ca4-61fa4b0b192d | type=DEPOSIT | account=ACC1001 | errorCategory=DuplicateTransactionException | durationMs=4 | thread=main | reason=Duplicate transaction request: ba4b4667-6a3e-4c27-9093-9a629aa5a84d
-2026-11-29 16:53:13.921 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-11-29 16:53:13.932 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2026-11-29 17:04:31.373 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
-2026-11-29 17:04:31.423 INFO  [main] c.b.b.BankingTransactionSystemApplicationTests - Starting BankingTransactionSystemApplicationTests using Java 17.0.9 with PID 8380 (started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
-2026-11-29 17:04:31.426 INFO  [main] c.b.b.BankingTransactionSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 17:04:32.679 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JDBC repositories in DEFAULT mode.
-2026-11-29 17:04:32.716 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 23 ms. Found 0 JDBC repository interfaces.
-2026-11-29 17:04:35.370 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-11-29 17:04:35.842 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@75839695
-2026-11-29 17:04:35.845 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-11-29 17:04:37.309 INFO  [main] c.b.b.BankingTransactionSystemApplicationTests - Started BankingTransactionSystemApplicationTests in 6.515 seconds (process running for 8.199)
-2026-11-29 17:04:38.469 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.service.AccountStatusManagementTest]: AccountStatusManagementTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-29 17:04:38.502 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.service.AccountStatusManagementTest
-2026-11-29 17:04:38.713 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.TransactionConcurrencyTest]: TransactionConcurrencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-29 17:04:38.717 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.TransactionConcurrencyTest
-2026-11-29 17:04:38.763 INFO  [pool-3-thread-2] c.b.b.service.TransactionService - Transaction SUCCESS | transactionId=93717986-2e92-4c2c-83fb-3f82b61b76f4 | type=WITHDRAWAL | account=ACC1001 | accountId=1 | amount=5000 | durationMs=25 | thread=pool-3-thread-2
-2026-11-29 17:04:38.770 ERROR [pool-3-thread-1] c.b.b.service.TransactionService - Transaction FAILED | transactionId=6946c6fd-2bdc-4e95-9f1f-b46ff44079fa | type=WITHDRAWAL | account=ACC1001 | errorCategory=InsufficientBalanceException | durationMs=32 | thread=pool-3-thread-1 | reason=Insufficient account balance
-2026-11-29 17:04:38.810 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.TransactionIdempotencyTest]: TransactionIdempotencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-11-29 17:04:38.814 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.TransactionIdempotencyTest
-2026-11-29 17:04:38.850 INFO  [main] c.b.b.service.TransactionService - Transaction SUCCESS | transactionId=79908d1a-c672-4cc7-8b31-e828bfbdb967 | type=DEPOSIT | account=ACC1001 | accountId=1 | amount=500.00 | durationMs=15 | thread=main
-2026-11-29 17:04:38.867 WARN  [main] c.b.b.service.TransactionService - Transaction REJECTED | transactionId=4f1b375f-4e94-47c9-9c0a-bf244ad5f9d7 | type=DEPOSIT | account=ACC1001 | errorCategory=DuplicateTransactionException | durationMs=3 | thread=main | reason=Duplicate transaction request: 67730083-a5e3-4c08-8efc-5a5e95d0456a
-2026-11-29 17:04:39.059 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-11-29 17:04:39.076 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2026-11-29 17:05:02.274 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
-2026-11-29 17:05:02.394 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 17.0.9 with PID 9808 (C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system\target\classes started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
-2026-11-29 17:05:02.397 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 17:05:02.493 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-11-29 17:05:02.493 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-11-29 17:05:08.259 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-29 17:05:08.276 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:05:08.278 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-29 17:05:08.279 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-11-29 17:05:08.328 INFO  [restartedMain] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 5835 ms
-2026-11-29 17:05:08.425 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-11-29 17:05:08.696 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7917b57a
-2026-11-29 17:05:08.700 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-11-29 17:05:09.163 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:05:09.214 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-29 17:05:09.221 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 7.502 seconds (process running for 8.109)
-2026-11-29 17:05:20.232 INFO  [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-29 17:05:20.233 INFO  [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-11-29 17:05:20.234 INFO  [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-11-29 17:06:21.566 WARN  [http-nio-8080-exec-4] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.DuplicateCustomerException: Customer with this email already exists]
-2026-11-29 17:07:42.749 INFO  [File Watcher] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
-2026-11-29 17:07:42.757 INFO  [Thread-1] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-29 17:07:42.759 INFO  [tomcat-shutdown] o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:42.947 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-29 17:07:42.947 INFO  [Thread-1] o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:42.953 INFO  [Thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-11-29 17:07:42.963 INFO  [Thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2026-11-29 17:07:43.059 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 17.0.9 with PID 9808 (C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system\target\classes started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
-2026-11-29 17:07:43.060 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 17:07:43.273 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-29 17:07:43.274 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:43.274 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-29 17:07:43.274 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-11-29 17:07:43.290 INFO  [restartedMain] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 228 ms
-2026-11-29 17:07:43.312 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
-2026-11-29 17:07:43.329 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4658fbdd
-2026-11-29 17:07:43.329 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
-2026-11-29 17:07:43.492 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:43.497 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-29 17:07:43.507 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 0.474 seconds (process running for 162.401)
-2026-11-29 17:07:43.529 INFO  [restartedMain] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
-2026-11-29 17:07:49.059 INFO  [File Watcher] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
-2026-11-29 17:07:49.060 INFO  [Thread-5] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-29 17:07:49.061 INFO  [tomcat-shutdown] o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:49.223 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-29 17:07:49.224 INFO  [Thread-5] o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:49.226 INFO  [Thread-5] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
-2026-11-29 17:07:49.230 INFO  [Thread-5] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
-2026-11-29 17:07:49.298 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 17.0.9 with PID 9808 (C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system\target\classes started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
-2026-11-29 17:07:49.299 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 17:07:49.488 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-29 17:07:49.489 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:49.490 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-29 17:07:49.491 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-11-29 17:07:49.503 INFO  [restartedMain] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 202 ms
-2026-11-29 17:07:49.523 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
-2026-11-29 17:07:49.537 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@166f9219
-2026-11-29 17:07:49.538 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
-2026-11-29 17:07:49.641 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:49.644 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-29 17:07:49.646 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 0.378 seconds (process running for 168.54)
-2026-11-29 17:07:49.647 INFO  [restartedMain] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
-2026-11-29 17:07:51.092 INFO  [File Watcher] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
-2026-11-29 17:07:51.094 INFO  [Thread-9] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-29 17:07:51.096 INFO  [tomcat-shutdown] o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:51.242 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-29 17:07:51.242 INFO  [Thread-9] o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:51.243 INFO  [Thread-9] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
-2026-11-29 17:07:51.246 INFO  [Thread-9] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
-2026-11-29 17:07:51.295 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 17.0.9 with PID 9808 (C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system\target\classes started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
-2026-11-29 17:07:51.296 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 17:07:51.465 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-29 17:07:51.466 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:51.466 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-29 17:07:51.466 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-11-29 17:07:51.478 INFO  [restartedMain] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 180 ms
-2026-11-29 17:07:51.497 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
-2026-11-29 17:07:51.513 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-4 - Added connection com.mysql.cj.jdbc.ConnectionImpl@132225e7
-2026-11-29 17:07:51.514 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
-2026-11-29 17:07:51.613 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-29 17:07:51.616 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-29 17:07:51.618 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 0.345 seconds (process running for 170.511)
-2026-11-29 17:07:51.619 INFO  [restartedMain] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
-2026-11-29 17:08:34.213 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-29 17:08:34.370 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-29 17:08:34.372 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown initiated...
-2026-11-29 17:08:34.374 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown completed.
+2026-11-30 10:35:57.455 ERROR [http-nio-8080-exec-9] c.b.b.service.TransactionService - Transaction FAILED | transactionId=2956ba49-c1f1-4efa-add6-05342e9240f7 | type=TRANSFER | from=null | to=null | errorCategory=NullPointerException | durationMs=13 | thread=http-nio-8080-exec-9 | reason=Cannot invoke "String.equals(Object)" because "fromAccountNumber" is null
+2026-11-30 10:35:57.471 ERROR [http-nio-8080-exec-9] o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "fromAccountNumber" is null] with root cause
+java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "fromAccountNumber" is null
+	at com.banking.banking_transaction_system.service.TransactionService.transfer(TransactionService.java:316)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738)
+	at com.banking.banking_transaction_system.service.TransactionService$$SpringCGLIB$$0.transfer(<generated>)
+	at com.banking.banking_transaction_system.controller.TransactionController.transfer(TransactionController.java:68)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:913)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-11-30 10:36:13.716 ERROR [http-nio-8080-exec-8] c.b.b.service.TransactionService - Transaction FAILED | transactionId=4aa0f53c-69a9-4403-bafe-9b315ea3031e | type=TRANSFER | from=ACC1001 | to=null | errorCategory=AccountNotFoundException | durationMs=16 | thread=http-nio-8080-exec-8 | reason=Source or destination account not found
+2026-11-30 10:36:13.730 WARN  [http-nio-8080-exec-8] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.AccountNotFoundException: Source or destination account not found]
+2026-11-30 10:36:32.718 ERROR [http-nio-8080-exec-10] c.b.b.service.TransactionService - Transaction FAILED | transactionId=4d92ffac-1797-48ed-b982-f4174ffb3009 | type=TRANSFER | from=ACC1001 | to=null | errorCategory=AccountNotFoundException | durationMs=2 | thread=http-nio-8080-exec-10 | reason=Source or destination account not found
+2026-11-30 10:36:32.728 WARN  [http-nio-8080-exec-10] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.AccountNotFoundException: Source or destination account not found]
+2026-11-30 10:37:57.868 ERROR [http-nio-8080-exec-3] c.b.b.service.TransactionService - Transaction FAILED | transactionId=7de495d1-453d-48d6-86c6-0a06bbaaaa88 | type=TRANSFER | from=null | to=ACC1002 | errorCategory=NullPointerException | durationMs=2 | thread=http-nio-8080-exec-3 | reason=Cannot invoke "String.equals(Object)" because "fromAccountNumber" is null
+2026-11-30 10:37:57.879 ERROR [http-nio-8080-exec-3] o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "fromAccountNumber" is null] with root cause
+java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "fromAccountNumber" is null
+	at com.banking.banking_transaction_system.service.TransactionService.transfer(TransactionService.java:316)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738)
+	at com.banking.banking_transaction_system.service.TransactionService$$SpringCGLIB$$0.transfer(<generated>)
+	at com.banking.banking_transaction_system.controller.TransactionController.transfer(TransactionController.java:68)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:913)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-11-30 10:39:45.680 INFO  [http-nio-8080-exec-9] c.b.b.service.TransactionService - Transaction SUCCESS | transactionId=d10ea3df-ada7-4b44-9254-b11f9a41681a | type=TRANSFER | from=ACC1001 | fromAccountId=1 | to=ACC1002 | toAccountId=2 | amount=1000.00 | durationMs=31 | thread=http-nio-8080-exec-9
+2026-11-30 10:40:37.584 ERROR [http-nio-8080-exec-7] c.b.b.service.TransactionService - Transaction FAILED | transactionId=1705f5df-b866-45aa-8210-5ce7211e86fb | type=TRANSFER | from=ACC1001 | to=ACC1002 | errorCategory=InvalidTransactionException | durationMs=1 | thread=http-nio-8080-exec-7 | reason=Transfer amount must be greater than zero
+2026-11-30 10:40:37.591 WARN  [http-nio-8080-exec-7] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.InvalidTransactionException: Transfer amount must be greater than zero]
+2026-11-30 10:40:49.678 ERROR [http-nio-8080-exec-10] c.b.b.service.TransactionService - Transaction FAILED | transactionId=206c9f0c-3a4a-4f6b-881a-eb8201126551 | type=TRANSFER | from=ACC1001 | to=ACC1002 | errorCategory=InvalidTransactionException | durationMs=1 | thread=http-nio-8080-exec-10 | reason=Transfer amount must be greater than zero
+2026-11-30 10:40:49.680 WARN  [http-nio-8080-exec-10] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.InvalidTransactionException: Transfer amount must be greater than zero]
+2026-11-30 10:41:04.330 ERROR [http-nio-8080-exec-5] c.b.b.service.TransactionService - Transaction FAILED | transactionId=48cc65c1-002d-4b2b-b945-dc8a41d8810d | type=TRANSFER | from=ACC9999 | to=ACC1002 | errorCategory=AccountNotFoundException | durationMs=3 | thread=http-nio-8080-exec-5 | reason=Source or destination account not found
+2026-11-30 10:41:04.352 WARN  [http-nio-8080-exec-5] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.AccountNotFoundException: Source or destination account not found]
+2026-11-30 10:41:47.536 ERROR [http-nio-8080-exec-9] c.b.b.service.TransactionService - Transaction FAILED | transactionId=7eb3d18b-1bdd-4e99-8927-0733125a45f1 | type=TRANSFER | from=ACC1001 | to=ACC1001 | errorCategory=InvalidTransactionException | durationMs=1 | thread=http-nio-8080-exec-9 | reason=Source and destination accounts cannot be the same
+2026-11-30 10:41:47.547 WARN  [http-nio-8080-exec-9] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.InvalidTransactionException: Source and destination accounts cannot be the same]
+2026-11-30 10:42:44.415 ERROR [http-nio-8080-exec-8] o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException: Cannot invoke "String.toCharArray()" because "val" is null] with root cause
+java.lang.NullPointerException: Cannot invoke "String.toCharArray()" because "val" is null
+	at java.base/java.math.BigDecimal.<init>(BigDecimal.java:900)
+	at com.banking.banking_transaction_system.controller.TransactionController.transfer(TransactionController.java:66)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:913)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-11-30 10:43:08.908 ERROR [http-nio-8080-exec-7] o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException: Cannot invoke "String.toCharArray()" because "val" is null] with root cause
+java.lang.NullPointerException: Cannot invoke "String.toCharArray()" because "val" is null
+	at java.base/java.math.BigDecimal.<init>(BigDecimal.java:900)
+	at com.banking.banking_transaction_system.controller.TransactionController.transfer(TransactionController.java:66)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:913)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2026-11-30 10:43:25.045 WARN  [http-nio-8080-exec-2] c.b.b.service.TransactionService - Transaction REJECTED | transactionId=859fddfc-dbf1-4e35-b149-c7d0a2191295 | type=TRANSFER | from=ACC1001 | to=ACC1002 | errorCategory=DuplicateTransactionException | durationMs=4 | thread=http-nio-8080-exec-2 | reason=Duplicate transaction request: transfer-valid-001
+2026-11-30 10:43:25.047 WARN  [http-nio-8080-exec-2] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.DuplicateTransactionException: Duplicate transaction request: transfer-valid-001]
+2026-11-30 10:45:16.848 INFO  [File Watcher] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-11-30 10:45:16.882 INFO  [Thread-9] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30 10:45:16.890 INFO  [tomcat-shutdown] o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-11-30 10:45:17.063 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-11-30 10:45:17.067 INFO  [Thread-9] o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-11-30 10:45:17.091 INFO  [Thread-9] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
+2026-11-30 10:45:17.100 INFO  [Thread-9] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
+2026-11-30 10:45:17.510 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 17.0.9 with PID 8500 (C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system\target\classes started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
+2026-11-30 10:45:17.510 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-30 10:45:17.849 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-11-30 10:45:17.851 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-11-30 10:45:17.852 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-30 10:45:17.852 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30 10:45:17.881 INFO  [restartedMain] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 367 ms
+2026-11-30 10:45:17.920 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
+2026-11-30 10:45:17.950 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-4 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2920f103
+2026-11-30 10:45:17.951 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
+2026-11-30 10:45:18.157 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-11-30 10:45:18.161 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-11-30 10:45:18.164 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 0.722 seconds (process running for 2273.609)
+2026-11-30 10:45:18.165 INFO  [restartedMain] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-11-30 10:45:35.030 INFO  [File Watcher] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-11-30 10:45:35.031 INFO  [Thread-13] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30 10:45:35.031 INFO  [tomcat-shutdown] o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-11-30 10:45:35.181 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-11-30 10:45:35.182 INFO  [Thread-13] o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-11-30 10:45:35.182 INFO  [Thread-13] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown initiated...
+2026-11-30 10:45:35.186 INFO  [Thread-13] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown completed.
+2026-11-30 10:45:35.239 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 17.0.9 with PID 8500 (C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system\target\classes started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
+2026-11-30 10:45:35.239 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-30 10:45:35.395 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-11-30 10:45:35.396 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-11-30 10:45:35.396 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-30 10:45:35.396 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30 10:45:35.407 INFO  [restartedMain] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 166 ms
+2026-11-30 10:45:35.424 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Starting...
+2026-11-30 10:45:35.439 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-5 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4874b5e5
+2026-11-30 10:45:35.439 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Start completed.
+2026-11-30 10:45:35.521 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-11-30 10:45:35.524 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-11-30 10:45:35.526 INFO  [restartedMain] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 0.308 seconds (process running for 2290.972)
+2026-11-30 10:45:35.526 INFO  [restartedMain] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-11-30 10:46:09.467 INFO  [http-nio-8080-exec-6] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30 10:46:09.467 INFO  [http-nio-8080-exec-6] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-30 10:46:09.468 INFO  [http-nio-8080-exec-6] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-11-30 10:46:09.475 WARN  [http-nio-8080-exec-6] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.banking.banking_transaction_system.exception.InvalidTransactionException: Transaction amount is required]
+2026-11-30 10:46:22.621 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30 10:46:22.771 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-11-30 10:46:22.773 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Shutdown initiated...
+2026-11-30 10:46:22.775 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Shutdown completed.
+2026-11-30 10:46:43.213 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-11-30 10:46:43.297 INFO  [main] c.b.b.BankingTransactionSystemApplicationTests - Starting BankingTransactionSystemApplicationTests using Java 17.0.9 with PID 12360 (started by Tejas in C:\Users\hp\Downloads\banking-transaction-system\banking-transaction-system)
+2026-11-30 10:46:43.299 INFO  [main] c.b.b.BankingTransactionSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-11-30 10:46:45.011 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JDBC repositories in DEFAULT mode.
+2026-11-30 10:46:45.064 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 36 ms. Found 0 JDBC repository interfaces.
+2026-11-30 10:46:45.941 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-30 10:46:47.241 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7534785a
+2026-11-30 10:46:47.249 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-30 10:46:50.215 INFO  [main] c.b.b.BankingTransactionSystemApplicationTests - Started BankingTransactionSystemApplicationTests in 7.797 seconds (process running for 11.044)
+2026-11-30 10:46:52.281 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.service.AccountStatusManagementTest]: AccountStatusManagementTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 10:46:52.329 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.service.AccountStatusManagementTest
+2026-11-30 10:46:53.204 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.TransactionConcurrencyTest]: TransactionConcurrencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 10:46:53.228 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.TransactionConcurrencyTest
+2026-11-30 10:46:53.357 INFO  [pool-3-thread-2] c.b.b.service.TransactionService - Transaction SUCCESS | transactionId=76cf6cee-0cef-4a2f-9edb-1a67c859da26 | type=WITHDRAWAL | account=ACC1001 | accountId=1 | amount=5000 | durationMs=54 | thread=pool-3-thread-2
+2026-11-30 10:46:53.366 ERROR [pool-3-thread-1] c.b.b.service.TransactionService - Transaction FAILED | transactionId=19f129b6-43bf-41de-9597-b3aa65bbf033 | type=WITHDRAWAL | account=ACC1001 | errorCategory=InsufficientBalanceException | durationMs=63 | thread=pool-3-thread-1 | reason=Insufficient account balance
+2026-11-30 10:46:53.447 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.TransactionIdempotencyTest]: TransactionIdempotencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 10:46:53.470 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.TransactionIdempotencyTest
+2026-11-30 10:46:53.534 INFO  [main] c.b.b.service.TransactionService - Transaction SUCCESS | transactionId=d715df01-b3e5-4040-8949-720d2f9a4a99 | type=DEPOSIT | account=ACC1001 | accountId=1 | amount=500.00 | durationMs=23 | thread=main
+2026-11-30 10:46:53.553 WARN  [main] c.b.b.service.TransactionService - Transaction REJECTED | transactionId=9a986d11-1a5a-4bf2-8d5b-fc66d7810fc9 | type=DEPOSIT | account=ACC1001 | errorCategory=DuplicateTransactionException | durationMs=8 | thread=main | reason=Duplicate transaction request: ba2363ce-ee52-4b57-b188-3b40af4c022e
+2026-11-30 10:46:53.666 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-11-30 10:46:53.717 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

@@ -1,7 +1,7 @@
 
 package com.banking.banking_transaction_system.service;
 import java.math.BigDecimal;
-
+import java.util.List;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -116,5 +116,23 @@ public void updateAccountStatus(
             previousStatus,
             newStatus,
             reason);
+}
+
+public List<Account> getMyAccounts(Long customerId) {
+
+    return accountRepository.findByCustomerId(customerId);
+}
+
+public void validateAccountOwnership(String accountNumber, Long customerId) {
+
+    Account account = accountRepository
+            .findByAccountNumber(accountNumber)
+            .orElseThrow(() -> new AccountNotFoundException(
+                    "Account not found: " + accountNumber));
+
+    if (!account.getCustomerId().equals(customerId)) {
+        throw new org.springframework.security.access.AccessDeniedException(
+                "You are not authorized to access this account");
+    }
 }
 }

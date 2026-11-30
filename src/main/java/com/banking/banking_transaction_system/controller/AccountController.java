@@ -1,18 +1,23 @@
 
 package com.banking.banking_transaction_system.controller;
-
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Map;
-import com.banking.banking_transaction_system.exception.InvalidTransactionException;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+
+import com.banking.banking_transaction_system.exception.InvalidTransactionException;
 import com.banking.banking_transaction_system.model.Account;
+import com.banking.banking_transaction_system.security.AuthenticatedUser;
 import com.banking.banking_transaction_system.service.AccountService;
 
 @RestController
@@ -26,27 +31,31 @@ public class AccountController {
     }
 
  @PostMapping
-public ResponseEntity<Account> createAccount(@RequestBody Map<String, Object> request) {
-
-    if (request.get("customerId") == null) {
-        throw new InvalidTransactionException("Customer ID is required");
-    }
+public ResponseEntity<Account> createAccount(
+        @RequestBody Map<String, Object> request,
+        Authentication authentication) {
 
     if (request.get("initialBalance") == null) {
         throw new InvalidTransactionException("Initial balance is required");
     }
 
-    Long customerId;
     BigDecimal initialBalance;
 
     try {
-        customerId = Long.valueOf(request.get("customerId").toString());
-        initialBalance = new BigDecimal(request.get("initialBalance").toString());
+        initialBalance = new BigDecimal(
+                request.get("initialBalance").toString()
+        );
     } catch (NumberFormatException ex) {
-        throw new InvalidTransactionException("Invalid customer ID or initial balance");
+        throw new InvalidTransactionException("Invalid initial balance");
     }
 
-    Account account = accountService.createAccount(customerId, initialBalance);
+    AuthenticatedUser user =
+            (AuthenticatedUser) authentication.getPrincipal();
+
+    Account account = accountService.createAccount(
+            user.getCustomerId(),
+            initialBalance
+    );
 
     return ResponseEntity.status(HttpStatus.CREATED).body(account);
 }
@@ -72,5 +81,19 @@ public ResponseEntity<Map<String, String>> updateAccountStatus(
                     "newStatus", status.toUpperCase()
             )
     );
+}
+
+@GetMapping("/my-accounts")
+public ResponseEntity<List<Account>> getMyAccounts(
+        Authentication authentication) {
+
+    AuthenticatedUser user =
+            (AuthenticatedUser) authentication.getPrincipal();
+
+    List<Account> accounts =
+            accountService.getMyAccounts(user.getCustomerId());
+
+    return ResponseEntity.ok(accounts);
+
 }
 }

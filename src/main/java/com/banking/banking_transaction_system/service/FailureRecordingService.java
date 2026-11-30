@@ -1,3 +1,4 @@
+
 package com.banking.banking_transaction_system.service;
 
 import java.math.BigDecimal;
@@ -30,6 +31,7 @@ public class FailureRecordingService {
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void recordFailure(
             String transactionId,
+            String idempotencyKey,
             Long sourceAccountId,
             Long destinationAccountId,
             BigDecimal amount,
@@ -39,6 +41,7 @@ public class FailureRecordingService {
 
         transactionRepository.save(
                 transactionId,
+                idempotencyKey,
                 sourceAccountId,
                 destinationAccountId,
                 amount,

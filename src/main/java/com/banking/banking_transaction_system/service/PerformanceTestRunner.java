@@ -26,12 +26,14 @@ public class PerformanceTestRunner {
     @Value("${banking.performance.batch-size:500}")
     private int batchSize;
 
-    private final List<String> testAccounts = List.of(
-            "ACC1001",
-            "ACC1002",
-            "ACC1003",
-            "ACC1004",
-            "ACC1005"
+    private record TestAccount(String accountNumber, Long customerId) {}
+
+    private final List<TestAccount> testAccounts = List.of(
+            new TestAccount("ACC1001", 1L),
+            new TestAccount("ACC1002", 1L),
+            new TestAccount("ACC1003", 2L),
+            new TestAccount("ACC1004", 2L),
+            new TestAccount("ACC1005", 3L)
     );
 
     public PerformanceTestRunner(
@@ -64,13 +66,15 @@ public class PerformanceTestRunner {
 
         for (int i = 0; i < transactionCount; i++) {
 
-            String accountNumber =
+            TestAccount testAccount =
                     testAccounts.get(i % testAccounts.size());
 
             CompletableFuture<Void> task =
-                    processingService
-                            .processDeposit(accountNumber, amount)
-                            .handle((result, error) -> null);
+                    processingService.processDeposit(
+                            testAccount.accountNumber(),
+                            amount,
+                            testAccount.customerId()
+                    ).handle((result, error) -> null);
 
             tasks.add(task);
 

@@ -1,5 +1,6 @@
 
-package com.banking.banking_transaction_system.exception;
+package com.banking.banking_transaction_system.
+exception;
 
 public class InsufficientBalanceException extends RuntimeException {
 

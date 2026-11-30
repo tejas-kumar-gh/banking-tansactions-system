@@ -60,7 +60,8 @@ public class TransactionProcessingService {
                         exceptionName.equals("InvalidTransactionException")
                         || exceptionName.equals("AccountNotFoundException")
                         || exceptionName.equals("InactiveAccountException")
-                        || exceptionName.equals("DuplicateTransactionException")) {
+                        || exceptionName.equals("DuplicateTransactionException")
+                        || exceptionName.equals("AccessDeniedException")) {
 
                     metricsCollector.recordRejected(duration);
 
@@ -78,31 +79,33 @@ public class TransactionProcessingService {
     }
 
     public CompletableFuture<Account> processDeposit(
-            String accountNumber, BigDecimal amount) {
+            String accountNumber, BigDecimal amount, Long customerId) {
 
         String idempotencyKey = UUID.randomUUID().toString();
 
         return submit(() -> transactionService.deposit(
-                accountNumber, amount, idempotencyKey));
+                accountNumber, amount, idempotencyKey, customerId));
     }
 
     public CompletableFuture<Account> processWithdrawal(
-            String accountNumber, BigDecimal amount) {
+            String accountNumber, BigDecimal amount, Long customerId) {
 
         String idempotencyKey = UUID.randomUUID().toString();
 
         return submit(() -> transactionService.withdraw(
-                accountNumber, amount, idempotencyKey));
+                accountNumber, amount, idempotencyKey, customerId));
     }
 
     public CompletableFuture<Map<String, Account>> processTransfer(
             String fromAccountNumber,
             String toAccountNumber,
-            BigDecimal amount) {
+            BigDecimal amount,
+            Long customerId) {
 
         String idempotencyKey = UUID.randomUUID().toString();
 
         return submit(() -> transactionService.transfer(
-                fromAccountNumber, toAccountNumber, amount, idempotencyKey));
+                fromAccountNumber, toAccountNumber, amount,
+                idempotencyKey, customerId));
     }
 }

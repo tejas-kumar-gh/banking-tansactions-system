@@ -116,4 +116,24 @@ public class AccountRepository {
                 rs.getString("account_status")), accountNumber1, accountNumber2);
     }
 
+    public List<Account> findByCustomerId(Long customerId) {
+
+    String sql = """
+            SELECT account_id, account_number, customer_id,
+                   balance, account_status
+            FROM account
+            WHERE customer_id = ?
+            ORDER BY account_id DESC
+            """;
+
+    return jdbcTemplate.query(sql, (rs, rowNum) -> new Account(
+            rs.getLong("account_id"),
+            rs.getString("account_number"),
+            rs.getLong("customer_id"),
+            rs.getBigDecimal("balance"),
+            rs.getString("account_status")
+    ), customerId);
+}
+
+
 }

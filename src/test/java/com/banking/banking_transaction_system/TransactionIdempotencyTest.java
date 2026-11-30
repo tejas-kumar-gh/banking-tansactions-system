@@ -28,6 +28,7 @@ class TransactionIdempotencyTest {
 
     private final String accountNumber = "ACC1001";
     private final String idempotencyKey = UUID.randomUUID().toString();
+    private final Long customerId = 1L;
 
     private BigDecimal originalBalance;
 
@@ -52,13 +53,13 @@ class TransactionIdempotencyTest {
         BigDecimal amount = new BigDecimal("500.00");
 
         transactionService.deposit(
-                accountNumber, amount, idempotencyKey
+                accountNumber, amount, idempotencyKey, customerId
         );
 
         assertThrows(
                 DuplicateTransactionException.class,
                 () -> transactionService.deposit(
-                        accountNumber, amount, idempotencyKey
+                        accountNumber, amount, idempotencyKey, customerId
                 )
         );
 

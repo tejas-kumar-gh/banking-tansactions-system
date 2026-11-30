@@ -1,3 +1,4 @@
+
 package com.banking.banking_transaction_system;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -36,6 +37,7 @@ class TransactionConcurrencyTest {
         String accountNumber = "ACC1001";
         BigDecimal amount1 = new BigDecimal("7000");
         BigDecimal amount2 = new BigDecimal("5000");
+        Long customerId = 1L;
 
         jdbcTemplate.update(
                 "UPDATE account SET balance = 10000.00 WHERE account_number = ?",
@@ -53,7 +55,8 @@ class TransactionConcurrencyTest {
                 transactionService.withdraw(
                         accountNumber,
                         amount1,
-                        UUID.randomUUID().toString());
+                        UUID.randomUUID().toString(),
+                        customerId);
                 return true;
             } catch (RuntimeException ex) {
                 return false;
@@ -68,7 +71,8 @@ class TransactionConcurrencyTest {
                 transactionService.withdraw(
                         accountNumber,
                         amount2,
-                        UUID.randomUUID().toString());
+                        UUID.randomUUID().toString(),
+                        customerId);
                 return true;
             } catch (RuntimeException ex) {
                 return false;

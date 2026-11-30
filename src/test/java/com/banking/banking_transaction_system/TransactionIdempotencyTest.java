@@ -22,9 +22,9 @@ class TransactionIdempotencyTest {
 
     @Autowired
     private TransactionService transactionService;
-
-    @Autowired
-    private JdbcTemplate jdbcTemplate;
+@Autowired
+private JdbcTemplate jdbcTemplate;
+  
 
     private final String accountNumber = "ACC1001";
     private final String idempotencyKey = UUID.randomUUID().toString();
@@ -32,6 +32,14 @@ class TransactionIdempotencyTest {
 
     private BigDecimal originalBalance;
 
+
+@AfterEach
+void restoreAccountStatus() {
+    jdbcTemplate.update(
+            "UPDATE account SET account_status = 'ACTIVE' WHERE account_number = ?",
+            "ACC1001"
+    );
+}
     @BeforeEach
     void setUp() {
 
@@ -78,25 +86,30 @@ class TransactionIdempotencyTest {
         assertEquals(0, new BigDecimal("10500.00").compareTo(finalBalance));
         assertEquals(1, transactionCount);
     }
+@AfterEach
+void cleanUp() {
 
-    @AfterEach
-    void cleanUp() {
+    jdbcTemplate.update(
+            "DELETE FROM transaction_audit WHERE transaction_id IN " +
+            "(SELECT transaction_id FROM banking_transaction WHERE idempotency_key = ?)",
+            idempotencyKey
+    );
 
-        jdbcTemplate.update(
-                "DELETE FROM transaction_audit WHERE transaction_id IN "
-                + "(SELECT transaction_id FROM banking_transaction WHERE idempotency_key = ?)",
-                idempotencyKey
-        );
+    jdbcTemplate.update(
+            "DELETE FROM failed_transaction WHERE transaction_id IN " +
+            "(SELECT transaction_id FROM banking_transaction WHERE idempotency_key = ?)",
+            idempotencyKey
+    );
 
-        jdbcTemplate.update(
-                "DELETE FROM banking_transaction WHERE idempotency_key = ?",
-                idempotencyKey
-        );
+    jdbcTemplate.update(
+            "DELETE FROM banking_transaction WHERE idempotency_key = ?",
+            idempotencyKey
+    );
 
-        jdbcTemplate.update(
-                "UPDATE account SET balance = ? WHERE account_number = ?",
-                originalBalance,
-                accountNumber
-        );
-    }
+    jdbcTemplate.update(
+            "UPDATE account SET balance = ? WHERE account_number = ?",
+            originalBalance,
+            accountNumber
+    );
+}
 }

@@ -1,9 +1,22 @@
+
 import api from './api';
 
-export async function runPerformanceBenchmark(transactionCount) {
-  const response = await api.post('/api/performance/run', {
-    transactionCount: Number(transactionCount),
-  });
+export async function runPerformanceBenchmark(
+  transactionCount,
+  workerThreads,
+  options = {}
+) {
+  const response = await api.post(
+    '/api/performance/run',
+    {
+      transactionCount: Number(transactionCount),
+      workerThreads: Number(workerThreads),
+    },
+    {
+      timeout: options.timeout ?? 600000,
+    }
+  );
+
   return response.data;
 }
 

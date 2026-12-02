@@ -22,6 +22,7 @@ import WithdrawPage from './pages/customer/WithdrawPage';
 import AccountManagementPage from './pages/admin/AccountManagementPage';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import PerformanceMonitoringPage from './pages/admin/PerformanceMonitoringPage';
+import PerformanceTestingPage from './pages/admin/PerformanceTestingPage';
 import TransactionMonitoringPage from './pages/admin/TransactionMonitoringPage';
 
 function RootRedirect() {
@@ -158,6 +159,16 @@ export default function App() {
                 <ProtectedRoute>
                   <AdminRoute>
                     <PerformanceMonitoringPage />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/performance-testing"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <PerformanceTestingPage />
                   </AdminRoute>
                 </ProtectedRoute>
               }

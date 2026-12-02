@@ -28,9 +28,21 @@ public class PerformanceController {
             );
         }
 
+        int workerThreads = request.getWorkerThreads();
+
+        if (workerThreads != 1
+                && workerThreads != 5
+                && workerThreads != 10
+                && workerThreads != 20) {
+            throw new IllegalArgumentException(
+                    "Worker threads must be 1, 5, 10, or 20"
+            );
+        }
+
         PerformanceMetrics result =
                 performanceTestRunner.runDepositBenchmark(
-                        request.getTransactionCount()
+                        request.getTransactionCount(),
+                        workerThreads
                 );
 
         return ResponseEntity.ok(result);

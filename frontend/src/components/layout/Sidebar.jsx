@@ -4,6 +4,7 @@ import {
   ArrowDownLeft,
   ArrowLeftRight,
   ArrowUpRight,
+  Gauge,
   History,
   Landmark,
   LayoutDashboard,
@@ -31,6 +32,7 @@ const ADMIN_NAV = [
   { label: 'Account Management', to: '/admin/accounts', icon: ShieldAlert },
   { label: 'Transaction Monitoring', to: '/admin/transactions', icon: History },
   { label: 'Performance Monitoring', to: '/admin/performance', icon: Activity },
+  { label: 'Performance Testing', to: '/admin/performance-testing', icon: Gauge },
 ];
 
 export default function Sidebar({ isOpen, onClose, onLogout }) {

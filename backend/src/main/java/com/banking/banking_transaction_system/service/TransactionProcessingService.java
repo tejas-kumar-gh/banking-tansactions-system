@@ -30,7 +30,9 @@ public class TransactionProcessingService {
         this.metricsCollector = metricsCollector;
     }
 
-    private <T> CompletableFuture<T> submit(Supplier<T> task) {
+    private <T> CompletableFuture<T> submit(
+            Supplier<T> task,
+            ExecutorService executor) {
 
         metricsCollector.recordSubmitted();
 
@@ -75,7 +77,11 @@ public class TransactionProcessingService {
                 metricsCollector.recordResourceUsage();
             }
 
-        }, transactionExecutor);
+        }, executor);
+    }
+
+    private <T> CompletableFuture<T> submit(Supplier<T> task) {
+        return submit(task, transactionExecutor);
     }
 
     public CompletableFuture<Account> processDeposit(
@@ -85,6 +91,18 @@ public class TransactionProcessingService {
 
         return submit(() -> transactionService.deposit(
                 accountNumber, amount, idempotencyKey, customerId));
+    }
+
+    public CompletableFuture<Account> processDeposit(
+            String accountNumber,
+            BigDecimal amount,
+            Long customerId,
+            ExecutorService executor) {
+
+        String idempotencyKey = UUID.randomUUID().toString();
+
+        return submit(() -> transactionService.deposit(
+                accountNumber, amount, idempotencyKey, customerId), executor);
     }
 
     public CompletableFuture<Account> processWithdrawal(

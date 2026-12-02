@@ -21,6 +21,8 @@ import com.zaxxer.hikari.HikariPoolMXBean;
 public class PerformanceMetricsCollector {
 
     private final ExecutorService transactionExecutor;
+    private volatile ExecutorService monitoredExecutor;
+
     private final HikariDataSource dataSource;
 
     private final ScheduledExecutorService monitoringExecutor =
@@ -39,6 +41,7 @@ public class PerformanceMetricsCollector {
             DataSource dataSource) {
 
         this.transactionExecutor = transactionExecutor;
+        this.monitoredExecutor = transactionExecutor;
 
         try {
             this.dataSource = dataSource.unwrap(HikariDataSource.class);
@@ -48,12 +51,17 @@ public class PerformanceMetricsCollector {
         }
     }
 
-
     public synchronized void startRun() {
+        startRun(transactionExecutor);
+    }
+
+    public synchronized void startRun(ExecutorService executor) {
 
         if (monitoringTask != null) {
             monitoringTask.cancel(false);
         }
+
+        monitoredExecutor = executor;
 
         currentMetrics = new PerformanceMetrics();
         currentMetrics.start();
@@ -100,14 +108,16 @@ public class PerformanceMetricsCollector {
     }
 
     public void recordConnectionWaitTime(long waitTime) {
-    getMetrics().recordConnectionWaitTime(waitTime);
-}
+        getMetrics().recordConnectionWaitTime(waitTime);
+    }
 
     public void recordResourceUsage() {
 
         PerformanceMetrics metrics = getMetrics();
 
-        if (transactionExecutor instanceof ThreadPoolExecutor pool) {
+        ExecutorService executor = monitoredExecutor;
+
+        if (executor instanceof ThreadPoolExecutor pool) {
             metrics.recordThreadUsage(
                     pool.getActiveCount(),
                     pool.getQueue().size()
@@ -135,6 +145,8 @@ public class PerformanceMetricsCollector {
         recordResourceUsage();
 
         currentMetrics.finish();
+
+        monitoredExecutor = transactionExecutor;
 
         return currentMetrics;
     }

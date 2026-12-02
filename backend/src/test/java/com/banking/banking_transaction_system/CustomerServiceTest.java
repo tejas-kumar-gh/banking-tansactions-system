@@ -1,5 +1,5 @@
 
-package com.banking.banking_transaction_system.service;
+package com.banking.banking_transaction_system;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;

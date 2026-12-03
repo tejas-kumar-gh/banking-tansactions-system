@@ -1,9 +1,9 @@
 export default function GlassCard({ children, className = '', hover = false, padding = 'p-6' }) {
   return (
     <div
-      className={`glass-card rounded-2xl ${padding} ${
+      className={`rounded-xl border border-[#E5E7EB] bg-white shadow-xs ${padding} ${
         hover
-          ? 'transition-all duration-200 hover:border-white/25 hover:bg-white/[0.10] hover:shadow-[0_12px_36px_rgba(59,130,246,0.12)]'
+          ? 'transition-all duration-150 hover:border-[#D1D5DB] hover:shadow-sm'
           : ''
       } ${className}`}
     >

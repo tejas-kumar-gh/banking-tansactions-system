@@ -23,8 +23,8 @@ export default function ConfirmDialog({
           <div
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
               isDanger
-                ? 'border-rose-400/30 bg-rose-500/15 text-rose-300'
-                : 'border-[#3B82F6]/30 bg-[#3B82F6]/15 text-[#22D3EE]'
+                ? 'border-red-200 bg-red-50 text-red-600'
+                : 'border-[#F26522]/20 bg-[#FFF3EB] text-[#F26522]'
             }`}
           >
             {isDanger ? (
@@ -34,17 +34,17 @@ export default function ConfirmDialog({
             )}
           </div>
           <div>
-            <h3 className="text-base font-semibold text-[#F8FAFC]">{title}</h3>
-            {message && <p className="mt-1 text-sm text-[#94A3B8]">{message}</p>}
+            <h3 className="text-base font-semibold text-[#090909]">{title}</h3>
+            {message && <p className="mt-1 text-sm text-[#6B7280]">{message}</p>}
           </div>
         </div>
 
         {details.length > 0 && (
-          <div className="space-y-2 rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-sm">
+          <div className="space-y-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] p-3.5 text-sm">
             {details.map((item) => (
               <div key={item.label} className="flex items-center justify-between gap-4">
-                <span className="text-[#94A3B8]">{item.label}</span>
-                <span className="font-medium text-[#F8FAFC]">{item.value}</span>
+                <span className="text-[#6B7280]">{item.label}</span>
+                <span className="font-medium tabular-nums text-[#090909]">{item.value}</span>
               </div>
             ))}
           </div>

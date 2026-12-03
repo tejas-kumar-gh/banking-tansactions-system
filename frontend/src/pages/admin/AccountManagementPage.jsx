@@ -104,16 +104,18 @@ export default function AccountManagementPage() {
       subtitle="Activate, deactivate, or block customer accounts with audit reason logging."
     >
       <div className="space-y-6">
-        <GlassCard className="border-sky-400/25 bg-sky-500/[0.06]" padding="p-4">
-          <div className="flex items-start gap-3 text-xs leading-relaxed text-[#CBD5E1]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]" />
+        <GlassCard padding="p-4">
+          <div className="flex items-start gap-3 text-xs leading-relaxed text-[#4B5563]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FFF3EB] text-[#F26522]">
+              <Info className="h-4 w-4" />
+            </div>
             <p>
               The backend exposes{' '}
-              <code className="rounded bg-white/10 px-1 py-0.5 text-[#22D3EE]">
+              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
                 PATCH /api/accounts/{'{accountNumber}'}/status
               </code>{' '}
               for administrators, but does not expose a global{' '}
-              <code className="rounded bg-white/10 px-1 py-0.5 text-[#22D3EE]">
+              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
                 GET /api/accounts
               </code>{' '}
               endpoint to list all customers&apos; accounts. Enter any target account number below to
@@ -126,15 +128,17 @@ export default function AccountManagementPage() {
           {/* Status Update Form */}
           <GlassCard padding="p-6">
             <div className="mb-4 flex items-center gap-2.5">
-              <ShieldAlert className="h-5 w-5 text-[#22D3EE]" />
-              <h2 className="text-base font-semibold text-[#F8FAFC]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF3EB] text-[#F26522]">
+                <ShieldAlert className="h-5 w-5" />
+              </div>
+              <h2 className="text-base font-semibold text-[#090909]">
                 Update Account Status
               </h2>
             </div>
 
             <form onSubmit={handleReview} className="space-y-4" noValidate>
               {apiError && (
-                <div className="rounded-xl border border-rose-400/35 bg-rose-500/15 px-3.5 py-2.5 text-xs text-rose-200">
+                <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
                   {apiError}
                 </div>
               )}
@@ -174,9 +178,9 @@ export default function AccountManagementPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="reason"
-                  className="block text-xs font-medium uppercase tracking-wider text-[#94A3B8]"
+                  className="block text-xs font-medium uppercase tracking-wider text-[#4B5563]"
                 >
-                  Audit Reason <span className="text-rose-400">*</span>
+                  Audit Reason <span className="text-red-600">*</span>
                 </label>
                 <textarea
                   id="reason"
@@ -189,10 +193,10 @@ export default function AccountManagementPage() {
                   }}
                   placeholder="Specify the reason recorded in account_status_history..."
                   className={`glass-input w-full rounded-xl px-3.5 py-2.5 text-sm ${
-                    errors.reason ? 'border-rose-400/60' : ''
+                    errors.reason ? 'border-red-500' : ''
                   }`}
                 />
-                {errors.reason && <p className="text-xs text-rose-400">{errors.reason}</p>}
+                {errors.reason && <p className="text-xs text-red-600">{errors.reason}</p>}
               </div>
 
               <PrimaryButton
@@ -209,11 +213,11 @@ export default function AccountManagementPage() {
           {/* Session Status History & Own Accounts */}
           <div className="space-y-6">
             <GlassCard>
-              <h2 className="mb-3 text-base font-semibold text-[#F8FAFC]">
+              <h2 className="mb-3 text-base font-semibold text-[#090909]">
                 Session Status Changes
               </h2>
               {recentUpdates.length === 0 ? (
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[#6B7280]">
                   Status updates submitted during this admin session will appear here.
                 </p>
               ) : (
@@ -221,16 +225,16 @@ export default function AccountManagementPage() {
                   {recentUpdates.map((item, idx) => (
                     <div
                       key={`${item.accountNumber}-${idx}`}
-                      className="flex items-start justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-3 text-xs"
+                      className="flex items-start justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] p-3 text-xs"
                     >
                       <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                         <div>
-                          <p className="font-mono font-semibold text-[#F8FAFC]">
+                          <p className="font-mono font-semibold text-[#090909]">
                             {item.accountNumber}
                           </p>
-                          <p className="mt-0.5 text-[#CBD5E1]">{item.reason}</p>
-                          <p className="mt-1 text-[11px] text-[#94A3B8]">
+                          <p className="mt-0.5 text-[#4B5563]">{item.reason}</p>
+                          <p className="mt-1 text-[11px] tabular-nums text-[#6B7280]">
                             {formatDateTime(item.timestamp)}
                           </p>
                         </div>
@@ -243,13 +247,13 @@ export default function AccountManagementPage() {
             </GlassCard>
 
             <GlassCard>
-              <h2 className="mb-3 text-base font-semibold text-[#F8FAFC]">
+              <h2 className="mb-3 text-base font-semibold text-[#090909]">
                 Your Owned Accounts (<code>/my-accounts</code>)
               </h2>
               {loadingAccounts ? (
                 <SkeletonLoader rows={2} />
               ) : myAccounts.length === 0 ? (
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[#6B7280]">
                   No accounts owned by this admin user.
                 </p>
               ) : (
@@ -257,11 +261,11 @@ export default function AccountManagementPage() {
                   {myAccounts.map((acc) => (
                     <div
                       key={acc.accountNumber}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] px-3.5 py-2.5 text-xs"
                     >
                       <div>
-                        <p className="font-mono font-medium text-[#F8FAFC]">{acc.accountNumber}</p>
-                        <p className="text-[#94A3B8]">
+                        <p className="font-mono font-medium text-[#090909]">{acc.accountNumber}</p>
+                        <p className="tabular-nums text-[#6B7280]">
                           Balance: {formatCurrency(acc.balance)} • Cust #{acc.customerId}
                         </p>
                       </div>
@@ -270,7 +274,7 @@ export default function AccountManagementPage() {
                         <button
                           type="button"
                           onClick={() => setAccountNumber(acc.accountNumber)}
-                          className="rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[11px] text-[#22D3EE] hover:bg-white/10"
+                          className="rounded-lg border border-[#F26522]/25 bg-[#FFF3EB] px-2.5 py-1 text-[11px] font-medium text-[#F26522] hover:bg-[#F26522] hover:text-white"
                         >
                           Select
                         </button>

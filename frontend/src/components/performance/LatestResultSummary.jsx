@@ -12,23 +12,23 @@ export default function LatestResultSummary({ latestRun, loading }) {
     <GlassCard>
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-base font-semibold text-[#F8FAFC]">Latest Test Result Summary</h2>
-          <p className="text-xs text-[#94A3B8]">
+          <h2 className="text-base font-semibold text-[#090909]">Latest Test Result Summary</h2>
+          <p className="text-xs text-[#6B7280]">
             Most recent saved performance test record from{' '}
             <code>GET /api/performance/results</code>.
           </p>
         </div>
 
         {latestRun && (
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]">
             {hasNumericValue(latestRun.runId) && (
-              <span className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[#CBD5E1]">
+              <span className="rounded-lg border border-[#E5E7EB] bg-[#F8F9FA] px-2.5 py-1 font-mono tabular-nums text-[#090909]">
                 Run #{latestRun.runId}
               </span>
             )}
             {latestRun.testStatus && <StatusBadge status={latestRun.testStatus} />}
             {latestRun.completedAt && (
-              <span>Completed {formatDateTime(latestRun.completedAt)}</span>
+              <span className="tabular-nums">Completed {formatDateTime(latestRun.completedAt)}</span>
             )}
           </div>
         )}
@@ -54,7 +54,7 @@ export default function LatestResultSummary({ latestRun, loading }) {
                   : null
               }
               icon={Cpu}
-              accent="purple"
+              accent="dark"
             />
             <StatCard
               label="Total Transactions"
@@ -63,14 +63,14 @@ export default function LatestResultSummary({ latestRun, loading }) {
                 latestRun.failedCount
               )}`}
               icon={Activity}
-              accent="blue"
+              accent="orange"
             />
             <StatCard
               label="Throughput (TPS)"
               value={formatTps(latestRun.throughputTps)}
               subtext={`Execution time: ${formatMs(latestRun.durationMs)}`}
               icon={Zap}
-              accent="cyan"
+              accent="orange"
             />
             <StatCard
               label="Average Latency"
@@ -84,14 +84,16 @@ export default function LatestResultSummary({ latestRun, loading }) {
           </div>
 
           {latestRun.runName && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs text-[#94A3B8]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] px-4 py-2.5 text-xs text-[#6B7280]">
               <span>
-                Run Name: <strong className="text-[#F8FAFC]">{latestRun.runName}</strong>
+                Run Name: <strong className="text-[#090909]">{latestRun.runName}</strong>
               </span>
               {hasNumericValue(latestRun.successRate) && (
                 <span>
                   Success Rate:{' '}
-                  <strong className="text-emerald-300">{Number(latestRun.successRate).toFixed(2)}%</strong>
+                  <strong className="tabular-nums text-emerald-600">
+                    {Number(latestRun.successRate).toFixed(2)}%
+                  </strong>
                 </span>
               )}
             </div>

@@ -128,7 +128,7 @@ export default function DepositPage() {
           ) : (
             <form onSubmit={handleReview} className="space-y-5" noValidate>
               {apiError && (
-                <div className="rounded-xl border border-rose-400/35 bg-rose-500/15 px-4 py-3 text-sm text-rose-200">
+                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                   {apiError}
                 </div>
               )}
@@ -151,10 +151,10 @@ export default function DepositPage() {
               />
 
               {selectedAccount && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-xs">
-                  <span className="text-[#94A3B8]">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] px-4 py-3 text-xs">
+                  <span className="text-[#6B7280]">
                     Current Balance:{' '}
-                    <strong className="text-[#F8FAFC]">
+                    <strong className="tabular-nums text-[#090909]">
                       {formatCurrency(selectedAccount.balance)}
                     </strong>
                   </span>
@@ -194,31 +194,33 @@ export default function DepositPage() {
         </GlassCard>
 
         {lastResult && (
-          <GlassCard className="border-emerald-400/30 bg-emerald-500/[0.06]">
+          <GlassCard className="border-emerald-200 bg-emerald-50">
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
               <div className="min-w-0 flex-1 space-y-2 text-sm">
-                <p className="font-semibold text-[#F8FAFC]">Deposit Confirmed by Server</p>
+                <p className="font-semibold text-[#090909]">Deposit Confirmed by Server</p>
                 <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
                   <div>
-                    <span className="text-[#94A3B8]">Account:</span>{' '}
-                    <span className="font-mono text-[#F8FAFC]">{lastResult.accountNumber}</span>
-                  </div>
-                  <div>
-                    <span className="text-[#94A3B8]">Amount Deposited:</span>{' '}
-                    <span className="font-semibold text-emerald-300">
-                      {formatCurrency(lastResult.depositedAmount)}
+                    <span className="text-[#6B7280]">Account:</span>{' '}
+                    <span className="font-mono font-medium text-[#090909]">
+                      {lastResult.accountNumber}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Updated Balance:</span>{' '}
-                    <span className="font-semibold text-[#F8FAFC]">
+                    <span className="text-[#6B7280]">Amount Deposited:</span>{' '}
+                    <span className="font-semibold tabular-nums text-emerald-600">
+                      +{formatCurrency(lastResult.depositedAmount)}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[#6B7280]">Updated Balance:</span>{' '}
+                    <span className="font-semibold tabular-nums text-[#090909]">
                       {formatCurrency(lastResult.newBalance)}
                     </span>
                   </div>
                   <div className="truncate">
-                    <span className="text-[#94A3B8]">Idempotency Key:</span>{' '}
-                    <span className="font-mono text-[#CBD5E1]">{lastResult.idempotencyKey}</span>
+                    <span className="text-[#6B7280]">Idempotency Key:</span>{' '}
+                    <span className="font-mono text-[#4B5563]">{lastResult.idempotencyKey}</span>
                   </div>
                 </div>
               </div>

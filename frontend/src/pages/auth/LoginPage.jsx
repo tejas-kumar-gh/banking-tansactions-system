@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { Landmark, Lock, LogIn, Mail } from 'lucide-react';
+import { Lock, LogIn, Mail } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { useNotification } from '../../hooks/useNotification';
 import { extractApiError } from '../../utils/formatters';
@@ -9,6 +9,7 @@ import AmbientBackground from '../../components/common/AmbientBackground';
 import GlassCard from '../../components/common/GlassCard';
 import InputField from '../../components/common/InputField';
 import PrimaryButton from '../../components/common/PrimaryButton';
+import { BrandLogo } from '../../components/layout/Sidebar';
 
 export default function LoginPage() {
   const { isAuthenticated, isAdmin, login } = useAuth();
@@ -69,18 +70,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-4 py-10">
+    <div className="relative flex min-h-screen items-center justify-center bg-[#F8F9FA] px-4 py-10">
       <AmbientBackground />
 
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3B82F6] via-[#22D3EE] to-[#8B5CF6] shadow-lg shadow-blue-500/30">
-            <Landmark className="h-7 w-7 text-white" />
+          <div className="mx-auto mb-4 flex justify-center">
+            <BrandLogo size="lg" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#090909]">
             Sign in to AetherBank
           </h1>
-          <p className="mt-1.5 text-sm text-[#94A3B8]">
+          <p className="mt-1.5 text-sm text-[#6B7280]">
             Multi-Threaded Banking Transaction Processing System
           </p>
         </div>
@@ -88,7 +89,7 @@ export default function LoginPage() {
         <GlassCard padding="p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             {apiError && (
-              <div className="rounded-xl border border-rose-400/35 bg-rose-500/15 px-3.5 py-2.5 text-xs text-rose-200">
+              <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
                 {apiError}
               </div>
             )}
@@ -129,11 +130,11 @@ export default function LoginPage() {
             </PrimaryButton>
           </form>
 
-          <div className="mt-6 border-t border-white/10 pt-5 text-center text-sm text-[#94A3B8]">
+          <div className="mt-6 border-t border-[#E5E7EB] pt-5 text-center text-sm text-[#6B7280]">
             Don&apos;t have a banking account yet?{' '}
             <Link
               to="/register"
-              className="font-medium text-[#22D3EE] transition-colors hover:text-[#60A5FA]"
+              className="font-semibold text-[#F26522] transition-colors hover:text-[#D95314]"
             >
               Create an account
             </Link>

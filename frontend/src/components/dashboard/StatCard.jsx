@@ -5,32 +5,34 @@ export default function StatCard({
   value,
   subtext = null,
   icon: Icon = null,
-  accent = 'blue',
+  accent = 'orange',
 }) {
   const accentStyles = {
-    blue: 'border-[#3B82F6]/30 bg-[#3B82F6]/15 text-[#60A5FA]',
-    cyan: 'border-[#22D3EE]/30 bg-[#22D3EE]/15 text-[#22D3EE]',
-    purple: 'border-[#8B5CF6]/30 bg-[#8B5CF6]/15 text-[#A78BFA]',
-    emerald: 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300',
-    amber: 'border-amber-400/30 bg-amber-500/15 text-amber-300',
-    rose: 'border-rose-400/30 bg-rose-500/15 text-rose-300',
+    orange: 'bg-[#FFF3EB] text-[#F26522]',
+    blue: 'bg-[#FFF3EB] text-[#F26522]',
+    cyan: 'bg-[#FFF3EB] text-[#F26522]',
+    purple: 'bg-[#FFF3EB] text-[#F26522]',
+    emerald: 'bg-emerald-50 text-emerald-600',
+    amber: 'bg-amber-50 text-amber-600',
+    rose: 'bg-red-50 text-red-600',
+    dark: 'bg-[#090909] text-white',
   };
 
   return (
     <GlassCard hover padding="p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-[#94A3B8]">{label}</p>
-          <p className="mt-2 truncate text-2xl font-bold tracking-tight text-[#F8FAFC]">
+          <p className="text-xs font-medium uppercase tracking-wider text-[#6B7280]">{label}</p>
+          <p className="mt-2 truncate text-2xl font-bold tracking-tight tabular-nums text-[#090909]">
             {value}
           </p>
-          {subtext && <p className="mt-1 text-xs text-[#94A3B8]">{subtext}</p>}
+          {subtext && <p className="mt-1 text-xs text-[#6B7280]">{subtext}</p>}
         </div>
 
         {Icon && (
           <div
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
-              accentStyles[accent] || accentStyles.blue
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+              accentStyles[accent] || accentStyles.orange
             }`}
           >
             <Icon className="h-5 w-5" />

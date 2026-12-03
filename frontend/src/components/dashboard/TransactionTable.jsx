@@ -31,9 +31,9 @@ export default function TransactionTable({
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-white/10 bg-white/[0.02]">
-      <table className="min-w-full divide-y divide-white/10 text-left text-sm">
-        <thead className="bg-white/[0.04] text-xs uppercase tracking-wider text-[#94A3B8]">
+    <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white shadow-xs">
+      <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
+        <thead className="bg-[#F8F9FA] text-xs uppercase tracking-wider text-[#6B7280]">
           <tr>
             <th className="px-4 py-3 font-medium">Transaction ID</th>
             <th className="px-4 py-3 font-medium">Type</th>
@@ -44,39 +44,52 @@ export default function TransactionTable({
             <th className="px-4 py-3 font-medium">Date & Time</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-white/10">
-          {transactions.map((tx) => (
-            <tr
-              key={tx.transactionId || tx.transactionRecordId}
-              className="transition-colors hover:bg-white/[0.04]"
-            >
-              <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-[#CBD5E1]">
-                {tx.transactionId}
-              </td>
-              <td className="whitespace-nowrap px-4 py-3">
-                <StatusBadge status={tx.transactionType} showDot={false} />
-              </td>
-              {!compact && (
-                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-[#CBD5E1]">
-                  {formatAccountRef(tx.sourceAccountId, accountMap)}
+        <tbody className="divide-y divide-[#E5E7EB]">
+          {transactions.map((tx) => {
+            const isFailed = tx.transactionStatus === 'FAILED' || tx.transactionStatus === 'REJECTED';
+            const isSuccessCredit =
+              tx.transactionStatus === 'SUCCESS' && tx.transactionType === 'DEPOSIT';
+
+            const amountClass = isFailed
+              ? 'text-red-600'
+              : isSuccessCredit
+                ? 'text-emerald-600'
+                : 'text-[#090909]';
+
+            return (
+              <tr
+                key={tx.transactionId || tx.transactionRecordId}
+                className="transition-colors hover:bg-[#F8F9FA]"
+              >
+                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-[#4B5563]">
+                  {tx.transactionId}
                 </td>
-              )}
-              {!compact && (
-                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-[#CBD5E1]">
-                  {formatAccountRef(tx.destinationAccountId, accountMap)}
+                <td className="whitespace-nowrap px-4 py-3">
+                  <StatusBadge status={tx.transactionType} showDot={false} />
                 </td>
-              )}
-              <td className="whitespace-nowrap px-4 py-3 font-semibold text-[#F8FAFC]">
-                {formatCurrency(tx.amount)}
-              </td>
-              <td className="whitespace-nowrap px-4 py-3">
-                <StatusBadge status={tx.transactionStatus} />
-              </td>
-              <td className="whitespace-nowrap px-4 py-3 text-xs text-[#94A3B8]">
-                {formatDateTime(tx.createdAt)}
-              </td>
-            </tr>
-          ))}
+                {!compact && (
+                  <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-[#4B5563]">
+                    {formatAccountRef(tx.sourceAccountId, accountMap)}
+                  </td>
+                )}
+                {!compact && (
+                  <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-[#4B5563]">
+                    {formatAccountRef(tx.destinationAccountId, accountMap)}
+                  </td>
+                )}
+                <td className={`whitespace-nowrap px-4 py-3 font-semibold tabular-nums ${amountClass}`}>
+                  {isSuccessCredit ? '+' : ''}
+                  {formatCurrency(tx.amount)}
+                </td>
+                <td className="whitespace-nowrap px-4 py-3">
+                  <StatusBadge status={tx.transactionStatus} />
+                </td>
+                <td className="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-[#6B7280]">
+                  {formatDateTime(tx.createdAt)}
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

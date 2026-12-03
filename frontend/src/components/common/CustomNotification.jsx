@@ -4,27 +4,27 @@ import { useNotification } from '../../hooks/useNotification';
 const TYPE_CONFIG = {
   success: {
     icon: CheckCircle2,
-    border: 'border-emerald-400/35',
-    bg: 'bg-emerald-950/80',
-    iconColor: 'text-emerald-400',
+    border: 'border-emerald-200',
+    bg: 'bg-white',
+    iconBg: 'bg-emerald-50 text-emerald-600',
   },
   error: {
     icon: AlertCircle,
-    border: 'border-rose-400/35',
-    bg: 'bg-rose-950/80',
-    iconColor: 'text-rose-400',
+    border: 'border-red-200',
+    bg: 'bg-white',
+    iconBg: 'bg-red-50 text-red-600',
   },
   warning: {
     icon: AlertTriangle,
-    border: 'border-amber-400/35',
-    bg: 'bg-amber-950/80',
-    iconColor: 'text-amber-400',
+    border: 'border-amber-200',
+    bg: 'bg-white',
+    iconBg: 'bg-amber-50 text-amber-600',
   },
   info: {
     icon: Info,
-    border: 'border-sky-400/35',
-    bg: 'bg-slate-900/85',
-    iconColor: 'text-[#22D3EE]',
+    border: 'border-[#E5E7EB]',
+    bg: 'bg-white',
+    iconBg: 'bg-[#FFF3EB] text-[#F26522]',
   },
 };
 
@@ -47,15 +47,19 @@ export default function CustomNotification() {
         return (
           <div
             key={item.id}
-            className={`flex items-start gap-3 rounded-xl border p-3.5 shadow-2xl backdrop-blur-xl transition-all duration-200 ${config.border} ${config.bg}`}
+            className={`flex items-start gap-3 rounded-xl border p-3.5 shadow-lg transition-all duration-150 ${config.border} ${config.bg}`}
           >
-            <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${config.iconColor}`} />
+            <div
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${config.iconBg}`}
+            >
+              <Icon className="h-4 w-4" />
+            </div>
             <div className="min-w-0 flex-1">
               {item.title && (
-                <p className="text-sm font-semibold text-[#F8FAFC]">{item.title}</p>
+                <p className="text-sm font-semibold text-[#090909]">{item.title}</p>
               )}
               {item.message && (
-                <p className="mt-0.5 break-words text-xs leading-relaxed text-[#CBD5E1]">
+                <p className="mt-0.5 break-words text-xs leading-relaxed text-[#6B7280]">
                   {item.message}
                 </p>
               )}
@@ -64,7 +68,7 @@ export default function CustomNotification() {
               type="button"
               onClick={() => dismissNotification(item.id)}
               aria-label="Dismiss notification"
-              className="rounded-lg p-1 text-[#94A3B8] transition-colors hover:bg-white/10 hover:text-[#F8FAFC]"
+              className="rounded-lg p-1 text-[#6B7280] transition-colors hover:bg-[#F8F9FA] hover:text-[#090909]"
             >
               <X className="h-4 w-4" />
             </button>

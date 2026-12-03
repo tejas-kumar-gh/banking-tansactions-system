@@ -52,7 +52,6 @@ export default function PerformanceTestingPage() {
     }
   }, []);
 
-  // Only fetch stored results and comparisons on mount — never auto-run POST /api/performance/run
   useEffect(() => {
     fetchSavedPerformanceData();
   }, [fetchSavedPerformanceData]);
@@ -85,10 +84,7 @@ export default function PerformanceTestingPage() {
     setRunningCount(parsedCount);
 
     try {
-      const response = await runPerformanceBenchmark(
-  parsedCount,
-  selectedWorkers
-);
+      const response = await runPerformanceBenchmark(parsedCount, selectedWorkers);
       setLiveResult(response);
       await fetchSavedPerformanceData();
     } catch (err) {
@@ -120,24 +116,23 @@ export default function PerformanceTestingPage() {
       }
     >
       <div className="space-y-6">
-        {/* Inline Error Banner for Historical Results Loading */}
         {loadError && (
-          <GlassCard className="border-rose-400/35 bg-rose-500/[0.08]" padding="p-4">
+          <GlassCard className="border-red-200 bg-red-50" padding="p-4">
             <div role="alert" className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-300" />
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
                 <div>
-                  <p className="text-sm font-semibold text-rose-200">
+                  <p className="text-sm font-semibold text-red-900">
                     Unable to Load Saved Results
                   </p>
-                  <p className="mt-1 text-xs text-rose-100/90">{loadError}</p>
+                  <p className="mt-1 text-xs text-red-700">{loadError}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setLoadError('')}
                 aria-label="Dismiss load error"
-                className="rounded-lg p-1 text-rose-200/80 transition-colors hover:bg-white/10 hover:text-rose-100"
+                className="rounded-lg p-1 text-red-700 transition-colors hover:bg-red-100"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -145,7 +140,6 @@ export default function PerformanceTestingPage() {
           </GlassCard>
         )}
 
-        {/* 3 & 4. Test Configuration Card + Run Performance Test Button */}
         <TestConfigCard
           transactionCount={transactionCount}
           onTransactionCountChange={handleTransactionCountChange}
@@ -156,7 +150,6 @@ export default function PerformanceTestingPage() {
           onSubmit={handleRunTest}
         />
 
-        {/* 5. Current Test Execution Status & Direct Backend Response */}
         <ExecutionStatusBanner
           isRunning={isRunning}
           runningTransactionCount={runningCount}
@@ -167,17 +160,14 @@ export default function PerformanceTestingPage() {
           selectedWorkers={selectedWorkers}
         />
 
-        {/* 6. Latest Test Result Summary */}
         <LatestResultSummary latestRun={latestRun} loading={loadingResults} />
 
-        {/* 7. Performance Comparison Table */}
         <WorkerComparisonTable
           comparisons={comparisons}
           loading={loadingResults}
           selectedWorkers={selectedWorkers}
         />
 
-        {/* 8. Previous Test History Table */}
         <PerformanceHistoryTable
           results={results}
           loading={loadingResults}

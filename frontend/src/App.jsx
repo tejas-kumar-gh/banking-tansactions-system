@@ -23,6 +23,7 @@ import AccountManagementPage from './pages/admin/AccountManagementPage';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import PerformanceMonitoringPage from './pages/admin/PerformanceMonitoringPage';
 import PerformanceTestingPage from './pages/admin/PerformanceTestingPage';
+import ReportsPage from './pages/admin/ReportsPage';
 import TransactionMonitoringPage from './pages/admin/TransactionMonitoringPage';
 
 function RootRedirect() {
@@ -169,6 +170,16 @@ export default function App() {
                 <ProtectedRoute>
                   <AdminRoute>
                     <PerformanceTestingPage />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/reports"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <ReportsPage />
                   </AdminRoute>
                 </ProtectedRoute>
               }

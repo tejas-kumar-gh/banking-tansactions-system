@@ -28,16 +28,16 @@ export default function InputField({
       {label && (
         <label
           htmlFor={fieldId}
-          className="block text-xs font-medium uppercase tracking-wider text-[#94A3B8]"
+          className="block text-xs font-medium uppercase tracking-wider text-[#4B5563]"
         >
           {label}
-          {required && <span className="ml-1 text-rose-400">*</span>}
+          {required && <span className="ml-1 text-red-600">*</span>}
         </label>
       )}
 
       <div className="relative">
         {Icon && (
-          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#94A3B8]">
+          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#6B7280]">
             <Icon className="h-4 w-4" />
           </div>
         )}
@@ -53,8 +53,8 @@ export default function InputField({
           className={`glass-input w-full rounded-xl py-2.5 text-sm ${
             Icon ? 'pl-10' : 'pl-3.5'
           } ${isPassword || rightElement ? 'pr-11' : 'pr-3.5'} ${
-            error ? 'border-rose-400/60 focus:border-rose-400 focus:ring-rose-500/20' : ''
-          } disabled:cursor-not-allowed disabled:opacity-60`}
+            error ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''
+          } disabled:cursor-not-allowed disabled:bg-[#F3F4F6] disabled:text-[#6B7280]`}
           {...rest}
         />
 
@@ -64,7 +64,7 @@ export default function InputField({
             tabIndex={-1}
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
-            className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+            className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-[#6B7280] transition-colors hover:text-[#090909]"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -76,9 +76,9 @@ export default function InputField({
       </div>
 
       {error ? (
-        <p className="text-xs text-rose-400">{error}</p>
+        <p className="text-xs text-red-600">{error}</p>
       ) : helperText ? (
-        <p className="text-xs text-[#94A3B8]">{helperText}</p>
+        <p className="text-xs text-[#6B7280]">{helperText}</p>
       ) : null}
     </div>
   );

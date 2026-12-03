@@ -47,8 +47,8 @@ export default function CreateAccountForm({ onAccountCreated }) {
   return (
     <GlassCard>
       <div className="mb-4">
-        <h3 className="text-base font-semibold text-[#F8FAFC]">Open New Bank Account</h3>
-        <p className="mt-1 text-xs text-[#94A3B8]">
+        <h3 className="text-base font-semibold text-[#090909]">Open New Bank Account</h3>
+        <p className="mt-1 text-xs text-[#6B7280]">
           Your new account is automatically linked to your authenticated customer profile.
         </p>
       </div>

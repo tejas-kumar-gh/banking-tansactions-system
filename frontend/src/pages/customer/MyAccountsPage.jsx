@@ -51,7 +51,7 @@ export default function MyAccountsPage() {
 
         <div className="space-y-4 lg:col-span-2">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#F8FAFC]">
+            <h2 className="text-base font-semibold tabular-nums text-[#090909]">
               Your Accounts ({accounts.length})
             </h2>
           </div>

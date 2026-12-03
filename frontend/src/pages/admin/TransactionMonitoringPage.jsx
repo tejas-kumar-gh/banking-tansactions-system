@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Info, RefreshCw, Search } from 'lucide-react';
 import { useNotification } from '../../hooks/useNotification';
 import { getMyAccounts } from '../../services/accountService';
@@ -13,15 +14,23 @@ import TransactionTable from '../../components/dashboard/TransactionTable';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
 export default function TransactionMonitoringPage() {
+  const [searchParams] = useSearchParams();
   const { notify } = useNotification();
 
   const [accounts, setAccounts] = useState([]);
   const [selectedAccount, setSelectedAccount] = useState('ALL');
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [typeFilter, setTypeFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
+
+  useEffect(() => {
+    const queryFromUrl = searchParams.get('q');
+    if (queryFromUrl !== null) {
+      setSearchQuery(queryFromUrl);
+    }
+  }, [searchParams]);
 
   const fetchMonitorData = useCallback(async () => {
     setLoading(true);
@@ -94,20 +103,18 @@ export default function TransactionMonitoringPage() {
       }
     >
       <div className="space-y-5">
-        <GlassCard className="border-sky-400/25 bg-sky-500/[0.06]" padding="p-4">
-          <div className="flex items-start gap-3 text-xs leading-relaxed text-[#CBD5E1]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]" />
+        <GlassCard padding="p-4">
+          <div className="flex items-start gap-3 text-xs leading-relaxed text-[#4B5563]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FFF3EB] text-[#F26522]">
+              <Info className="h-4 w-4" />
+            </div>
             <p>
               The backend transaction history endpoint (
-              <code className="rounded bg-white/10 px-1 py-0.5 text-[#22D3EE]">
+              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
                 GET /api/transactions/history/{'{accountNumber}'}
               </code>
-              ) enforces ownership for the authenticated user and no global{' '}
-              <code className="rounded bg-white/10 px-1 py-0.5 text-[#22D3EE]">
-                GET /api/transactions
-              </code>{' '}
-              endpoint exists. Only transactions for accounts owned by your signed-in account are
-              available here.
+              ) enforces ownership for the authenticated user. Use Admin Reports for system-wide
+              customer transaction lookups.
             </p>
           </div>
         </GlassCard>

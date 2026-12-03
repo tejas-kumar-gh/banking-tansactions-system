@@ -4,9 +4,11 @@ import {
   ArrowDownLeft,
   ArrowLeftRight,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  FileText,
   Gauge,
   History,
-  Landmark,
   LayoutDashboard,
   LogOut,
   ShieldAlert,
@@ -33,9 +35,40 @@ const ADMIN_NAV = [
   { label: 'Transaction Monitoring', to: '/admin/transactions', icon: History },
   { label: 'Performance Monitoring', to: '/admin/performance', icon: Activity },
   { label: 'Performance Testing', to: '/admin/performance-testing', icon: Gauge },
+  { label: 'Reports', to: '/admin/reports', icon: FileText },
 ];
 
-export default function Sidebar({ isOpen, onClose, onLogout }) {
+export function BrandLogo({ size = 'md' }) {
+  const boxSize = size === 'lg' ? 'h-12 w-12 rounded-xl' : 'h-9 w-9 rounded-lg';
+  const svgSize = size === 'lg' ? 'h-6 w-6' : 'h-5 w-5';
+
+  return (
+    <div
+      className={`flex shrink-0 items-center justify-center bg-[#F26522] shadow-xs ${boxSize}`}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className={`${svgSize} text-white`}
+        aria-hidden="true"
+      >
+        <path
+          d="M4 17.5L12 4.5L20 17.5H15.8L12 11.2L8.2 17.5H4Z"
+          fill="currentColor"
+        />
+        <rect x="9.5" y="16" width="5" height="3.5" rx="0.75" fill="currentColor" />
+      </svg>
+    </div>
+  );
+}
+
+export default function Sidebar({
+  isOpen,
+  onClose,
+  collapsed = false,
+  onToggleCollapse,
+  onLogout,
+}) {
   const { isAdmin, user } = useAuth();
   const navItems = isAdmin ? ADMIN_NAV : CUSTOMER_NAV;
 
@@ -44,39 +77,69 @@ export default function Sidebar({ isOpen, onClose, onLogout }) {
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-slate-950/65 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-[#090909]/60 backdrop-blur-xs lg:hidden"
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-68 flex-col border-r border-white/15 bg-[#0B1220]/90 backdrop-blur-xl transition-transform duration-200 lg:static lg:translate-x-0 ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[#1E1E1E] bg-[#090909] text-white transition-all duration-200 ${
+          collapsed ? 'lg:w-20' : 'lg:w-64'
+        } w-64 ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#3B82F6] via-[#22D3EE] to-[#8B5CF6] shadow-lg shadow-blue-500/25">
-              <Landmark className="h-5 w-5 text-white" />
-            </div>
-            <div>
-              <span className="block text-sm font-bold tracking-tight text-[#F8FAFC]">
-                AetherBank
-              </span>
-              <span className="block text-[10px] font-medium uppercase tracking-widest text-[#22D3EE]">
-                {isAdmin ? 'Admin Console' : 'Digital Banking'}
-              </span>
-            </div>
+        <div
+          className={`flex h-16 items-center border-b border-[#1E1E1E] ${
+            collapsed ? 'justify-center px-3' : 'justify-between px-4'
+          }`}
+        >
+          <div className="flex items-center gap-3 overflow-hidden">
+            <BrandLogo />
+            {!collapsed && (
+              <div className="min-w-0">
+                <span className="block truncate text-sm font-bold tracking-tight text-white">
+                  AetherBank
+                </span>
+                <span className="block truncate text-[10px] font-medium uppercase tracking-widest text-[#F26522]">
+                  {isAdmin ? 'Admin Console' : 'Digital Banking'}
+                </span>
+              </div>
+            )}
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close sidebar"
-            className="rounded-lg p-1.5 text-[#94A3B8] hover:bg-white/10 hover:text-[#F8FAFC] lg:hidden"
+            className="rounded-lg p-1.5 text-neutral-400 hover:bg-[#1E1E1E] hover:text-white lg:hidden"
           >
             <X className="h-5 w-5" />
           </button>
+
+          {onToggleCollapse && !collapsed && (
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              aria-label="Collapse sidebar"
+              title="Collapse sidebar"
+              className="hidden rounded-lg p-1.5 text-neutral-400 transition-colors hover:bg-[#1E1E1E] hover:text-white lg:inline-flex"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+          )}
         </div>
+
+        {onToggleCollapse && collapsed && (
+          <div className="hidden justify-center border-b border-[#1E1E1E] py-2 lg:flex">
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              aria-label="Expand sidebar"
+              title="Expand sidebar"
+              className="rounded-lg p-1.5 text-neutral-400 transition-colors hover:bg-[#1E1E1E] hover:text-white"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
 
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
           {navItems.map((item) => {
@@ -86,39 +149,61 @@ export default function Sidebar({ isOpen, onClose, onLogout }) {
                 key={item.to}
                 to={item.to}
                 onClick={onClose}
+                title={collapsed ? item.label : undefined}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-150 ${
+                  `group relative flex items-center rounded-xl py-2.5 text-sm font-medium transition-colors duration-150 ${
+                    collapsed ? 'justify-center px-2.5' : 'gap-3 px-3.5'
+                  } ${
                     isActive
-                      ? 'border border-[#3B82F6]/35 bg-gradient-to-r from-[#3B82F6]/20 to-[#22D3EE]/10 text-[#F8FAFC] shadow-[0_4px_20px_rgba(59,130,246,0.18)]'
-                      : 'border border-transparent text-[#94A3B8] hover:bg-white/[0.06] hover:text-[#F8FAFC]'
+                      ? 'bg-[#1E1E1E] text-white'
+                      : 'text-neutral-400 hover:bg-[#1E1E1E] hover:text-white'
                   }`
                 }
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#F26522]"
+                      />
+                    )}
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${
+                        isActive ? 'text-[#F26522]' : 'text-neutral-400 group-hover:text-white'
+                      }`}
+                    />
+                    {!collapsed && <span className="truncate">{item.label}</span>}
+                  </>
+                )}
               </NavLink>
             );
           })}
         </nav>
 
-        <div className="border-t border-white/10 p-3">
-          <div className="mb-3 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#22D3EE]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>{user?.role || 'USER'}</span>
+        <div className="border-t border-[#1E1E1E] p-3">
+          {!collapsed && (
+            <div className="mb-3 rounded-xl border border-[#1E1E1E] bg-[#1E1E1E]/80 px-3.5 py-2.5">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#F26522]">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>{user?.role || 'USER'}</span>
+              </div>
+              <p className="mt-0.5 truncate text-xs text-neutral-300">
+                {user?.email || `ID #${user?.customerId ?? '—'}`}
+              </p>
             </div>
-            <p className="mt-0.5 truncate text-xs text-[#94A3B8]">
-              {user?.email || `ID #${user?.customerId ?? '—'}`}
-            </p>
-          </div>
+          )}
 
           <button
             type="button"
             onClick={onLogout}
-            className="flex w-full items-center gap-3 rounded-xl border border-transparent px-3.5 py-2.5 text-sm font-medium text-rose-300 transition-colors hover:border-rose-400/25 hover:bg-rose-500/10 hover:text-rose-200"
+            title={collapsed ? 'Logout' : undefined}
+            className={`flex w-full items-center rounded-xl py-2.5 text-sm font-medium text-neutral-300 transition-colors hover:bg-[#1E1E1E] hover:text-red-400 ${
+              collapsed ? 'justify-center px-2.5' : 'gap-3 px-3.5'
+            }`}
           >
             <LogOut className="h-4 w-4 shrink-0" />
-            <span>Logout</span>
+            {!collapsed && <span>Logout</span>}
           </button>
         </div>
       </aside>

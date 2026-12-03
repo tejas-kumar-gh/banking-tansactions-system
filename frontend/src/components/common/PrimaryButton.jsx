@@ -2,13 +2,13 @@ import { Loader2 } from 'lucide-react';
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-gradient-to-r from-[#3B82F6] to-[#2563EB] hover:from-[#60A5FA] hover:to-[#3B82F6] text-white shadow-[0_6px_20px_rgba(59,130,246,0.35)] border border-blue-400/30',
+    'bg-[#F26522] hover:bg-[#D95314] text-white border border-[#F26522] shadow-xs',
   secondary:
-    'bg-white/10 hover:bg-white/15 text-[#F8FAFC] border border-white/15',
+    'bg-white hover:bg-[#F8F9FA] text-[#090909] border border-[#E5E7EB]',
   danger:
-    'bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 text-white shadow-[0_6px_20px_rgba(244,63,94,0.3)] border border-rose-400/30',
+    'bg-red-600 hover:bg-red-700 text-white border border-red-600 shadow-xs',
   accent:
-    'bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6] hover:from-[#A78BFA] hover:to-[#60A5FA] text-white shadow-[0_6px_20px_rgba(139,92,246,0.3)] border border-purple-400/30',
+    'bg-[#090909] hover:bg-[#1E1E1E] text-white border border-[#090909] shadow-xs',
 };
 
 export default function PrimaryButton({
@@ -29,7 +29,7 @@ export default function PrimaryButton({
       type={type}
       disabled={isDisabled}
       onClick={onClick}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/50 disabled:cursor-not-allowed disabled:opacity-55 ${
+      className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#F26522]/40 disabled:cursor-not-allowed disabled:opacity-55 ${
         VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary
       } ${className}`}
       {...rest}

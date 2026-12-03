@@ -58,7 +58,6 @@ export default function PerformanceMonitoringPage() {
     }
   }, [notify]);
 
-  // Only read stored results on mount — NEVER trigger POST /api/performance/run automatically
   useEffect(() => {
     fetchPerformanceData();
   }, [fetchPerformanceData]);
@@ -118,7 +117,6 @@ export default function PerformanceMonitoringPage() {
       }
     >
       <div className="space-y-6">
-        {/* Latest Run Statistic Cards */}
         {loading ? (
           <SkeletonLoader rows={2} />
         ) : latest ? (
@@ -128,21 +126,21 @@ export default function PerformanceMonitoringPage() {
               value={latest.workerCount}
               subtext={`Peak active: ${latest.peakActiveThreads} • Queue cap: ${latest.queueCapacity}`}
               icon={Cpu}
-              accent="purple"
+              accent="orange"
             />
             <StatCard
               label="Transactions (Latest)"
               value={latest.totalTransactions}
               subtext={`Success: ${latest.successCount} • Failed: ${latest.failedCount}`}
               icon={Activity}
-              accent="blue"
+              accent="dark"
             />
             <StatCard
               label="Throughput"
               value={`${latest.throughputTps} TPS`}
               subtext={`Total duration: ${latest.durationMs} ms`}
               icon={Zap}
-              accent="cyan"
+              accent="orange"
             />
             <StatCard
               label="Average Latency"
@@ -154,14 +152,13 @@ export default function PerformanceMonitoringPage() {
           </div>
         ) : null}
 
-        {/* Manual Benchmark Trigger (Never auto-executed) */}
         <GlassCard>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-xl">
-              <h2 className="text-base font-semibold text-[#F8FAFC]">
+              <h2 className="text-base font-semibold text-[#090909]">
                 Run Deposit Benchmark (Manual Trigger)
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+              <p className="mt-1 text-xs leading-relaxed text-[#6B7280]">
                 Executes <code>POST /api/performance/run</code> across configured test accounts
                 using the backend ExecutorService worker pool. Benchmarks are only run when you
                 explicitly submit this form.
@@ -189,7 +186,6 @@ export default function PerformanceMonitoringPage() {
               />
               <PrimaryButton
                 type="submit"
-                variant="accent"
                 icon={Play}
                 loading={runningBenchmark}
                 className="w-full sm:w-auto"
@@ -200,24 +196,26 @@ export default function PerformanceMonitoringPage() {
           </div>
 
           {lastLiveRun && (
-            <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-emerald-400/25 bg-emerald-500/[0.06] p-4 text-xs sm:grid-cols-4">
+            <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs sm:grid-cols-4">
               <div>
-                <span className="text-[#94A3B8]">Live Run Total:</span>{' '}
-                <strong className="text-[#F8FAFC]">{lastLiveRun.totalTransactions}</strong>
+                <span className="text-[#6B7280]">Live Run Total:</span>{' '}
+                <strong className="tabular-nums text-[#090909]">
+                  {lastLiveRun.totalTransactions}
+                </strong>
               </div>
               <div>
-                <span className="text-[#94A3B8]">Succeeded / Failed:</span>{' '}
-                <strong className="text-emerald-300">
+                <span className="text-[#6B7280]">Succeeded / Failed:</span>{' '}
+                <strong className="tabular-nums text-emerald-700">
                   {lastLiveRun.successCount} / {lastLiveRun.failedCount}
                 </strong>
               </div>
               <div>
-                <span className="text-[#94A3B8]">Execution Time:</span>{' '}
-                <strong className="text-[#F8FAFC]">{lastLiveRun.durationMs} ms</strong>
+                <span className="text-[#6B7280]">Execution Time:</span>{' '}
+                <strong className="tabular-nums text-[#090909]">{lastLiveRun.durationMs} ms</strong>
               </div>
               <div>
-                <span className="text-[#94A3B8]">Throughput:</span>{' '}
-                <strong className="text-[#22D3EE]">
+                <span className="text-[#6B7280]">Throughput:</span>{' '}
+                <strong className="tabular-nums text-[#F26522]">
                   {Number(lastLiveRun.throughput || 0).toFixed(2)} TPS
                 </strong>
               </div>
@@ -225,15 +223,16 @@ export default function PerformanceMonitoringPage() {
           )}
         </GlassCard>
 
-        {/* Worker Comparison Table */}
         <GlassCard>
           <div className="mb-4 flex items-center gap-2.5">
-            <Server className="h-5 w-5 text-[#22D3EE]" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF3EB] text-[#F26522]">
+              <Server className="h-5 w-5" />
+            </div>
             <div>
-              <h2 className="text-base font-semibold text-[#F8FAFC]">
+              <h2 className="text-base font-semibold text-[#090909]">
                 Worker Configuration Comparison
               </h2>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#6B7280]">
                 Latest completed runs grouped by worker count and transaction volume (
                 <code>GET /api/performance/compare</code>).
               </p>
@@ -249,9 +248,9 @@ export default function PerformanceMonitoringPage() {
               description="Recorded benchmark runs will appear here for worker-count comparison."
             />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-white/10">
-              <table className="min-w-full divide-y divide-white/10 text-left text-sm">
-                <thead className="bg-white/[0.04] text-xs uppercase tracking-wider text-[#94A3B8]">
+            <div className="overflow-x-auto rounded-xl border border-[#E5E7EB]">
+              <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
+                <thead className="bg-[#F8F9FA] text-xs uppercase tracking-wider text-[#6B7280]">
                   <tr>
                     <th className="px-4 py-3 font-medium">Workers</th>
                     <th className="px-4 py-3 font-medium">Transactions</th>
@@ -262,23 +261,27 @@ export default function PerformanceMonitoringPage() {
                     <th className="px-4 py-3 font-medium">Peak DB Conns</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10">
+                <tbody className="divide-y divide-[#E5E7EB] bg-white">
                   {comparisons.map((row) => (
-                    <tr key={row.runId} className="hover:bg-white/[0.04]">
-                      <td className="px-4 py-3 font-semibold text-[#F8FAFC]">
+                    <tr key={row.runId} className="hover:bg-[#F8F9FA]">
+                      <td className="px-4 py-3 font-semibold tabular-nums text-[#090909]">
                         {row.workerCount} threads
                       </td>
-                      <td className="px-4 py-3 text-[#CBD5E1]">{row.totalTransactions}</td>
-                      <td className="px-4 py-3 text-xs">
-                        <span className="text-emerald-300">{row.successCount}</span> /{' '}
-                        <span className="text-rose-300">{row.failedCount}</span>
+                      <td className="px-4 py-3 tabular-nums text-[#4B5563]">
+                        {row.totalTransactions}
                       </td>
-                      <td className="px-4 py-3 text-[#CBD5E1]">{row.durationMs} ms</td>
-                      <td className="px-4 py-3 font-semibold text-[#22D3EE]">
+                      <td className="px-4 py-3 text-xs tabular-nums">
+                        <span className="font-medium text-emerald-600">{row.successCount}</span> /{' '}
+                        <span className="font-medium text-red-600">{row.failedCount}</span>
+                      </td>
+                      <td className="px-4 py-3 tabular-nums text-[#4B5563]">{row.durationMs} ms</td>
+                      <td className="px-4 py-3 font-semibold tabular-nums text-[#F26522]">
                         {row.throughputTps}
                       </td>
-                      <td className="px-4 py-3 text-[#CBD5E1]">{row.averageDurationMs} ms</td>
-                      <td className="px-4 py-3 text-xs text-[#94A3B8]">
+                      <td className="px-4 py-3 tabular-nums text-[#4B5563]">
+                        {row.averageDurationMs} ms
+                      </td>
+                      <td className="px-4 py-3 text-xs tabular-nums text-[#6B7280]">
                         {row.peakDbActiveConnections} / {row.dbMaxPoolSize}
                       </td>
                     </tr>
@@ -289,13 +292,14 @@ export default function PerformanceMonitoringPage() {
           )}
         </GlassCard>
 
-        {/* Full Performance Test Run History Table */}
         <GlassCard>
           <div className="mb-4 flex items-center gap-2.5">
-            <Database className="h-5 w-5 text-[#A78BFA]" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF3EB] text-[#F26522]">
+              <Database className="h-5 w-5" />
+            </div>
             <div>
-              <h2 className="text-base font-semibold text-[#F8FAFC]">All Performance Test Runs</h2>
-              <p className="text-xs text-[#94A3B8]">
+              <h2 className="text-base font-semibold text-[#090909]">All Performance Test Runs</h2>
+              <p className="text-xs text-[#6B7280]">
                 Complete execution history from <code>GET /api/performance/results</code>.
               </p>
             </div>
@@ -310,9 +314,9 @@ export default function PerformanceMonitoringPage() {
               description="Trigger a manual benchmark above to measure multi-threaded throughput."
             />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-white/10">
-              <table className="min-w-full divide-y divide-white/10 text-left text-sm">
-                <thead className="bg-white/[0.04] text-xs uppercase tracking-wider text-[#94A3B8]">
+            <div className="overflow-x-auto rounded-xl border border-[#E5E7EB]">
+              <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
+                <thead className="bg-[#F8F9FA] text-xs uppercase tracking-wider text-[#6B7280]">
                   <tr>
                     <th className="px-4 py-3 font-medium">Run</th>
                     <th className="px-4 py-3 font-medium">Workers</th>
@@ -326,26 +330,36 @@ export default function PerformanceMonitoringPage() {
                     <th className="px-4 py-3 font-medium">Completed At</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10">
+                <tbody className="divide-y divide-[#E5E7EB] bg-white">
                   {results.map((run) => (
-                    <tr key={run.runId} className="hover:bg-white/[0.04]">
+                    <tr key={run.runId} className="hover:bg-[#F8F9FA]">
                       <td className="px-4 py-3">
-                        <p className="text-xs font-medium text-[#F8FAFC]">{run.runName}</p>
-                        <p className="font-mono text-[11px] text-[#94A3B8]">Run #{run.runId}</p>
+                        <p className="text-xs font-medium text-[#090909]">{run.runName}</p>
+                        <p className="font-mono text-[11px] tabular-nums text-[#6B7280]">
+                          Run #{run.runId}
+                        </p>
                       </td>
-                      <td className="px-4 py-3 text-[#CBD5E1]">{run.workerCount}</td>
-                      <td className="px-4 py-3 text-[#CBD5E1]">{run.totalTransactions}</td>
-                      <td className="px-4 py-3 text-emerald-300">{run.successCount}</td>
-                      <td className="px-4 py-3 text-rose-300">{run.failedCount}</td>
-                      <td className="px-4 py-3 text-[#CBD5E1]">{run.durationMs} ms</td>
-                      <td className="px-4 py-3 font-semibold text-[#22D3EE]">
+                      <td className="px-4 py-3 tabular-nums text-[#4B5563]">{run.workerCount}</td>
+                      <td className="px-4 py-3 tabular-nums text-[#4B5563]">
+                        {run.totalTransactions}
+                      </td>
+                      <td className="px-4 py-3 font-medium tabular-nums text-emerald-600">
+                        {run.successCount}
+                      </td>
+                      <td className="px-4 py-3 font-medium tabular-nums text-red-600">
+                        {run.failedCount}
+                      </td>
+                      <td className="px-4 py-3 tabular-nums text-[#4B5563]">{run.durationMs} ms</td>
+                      <td className="px-4 py-3 font-semibold tabular-nums text-[#F26522]">
                         {run.throughputTps}
                       </td>
-                      <td className="px-4 py-3 text-[#CBD5E1]">{run.averageDurationMs} ms</td>
+                      <td className="px-4 py-3 tabular-nums text-[#4B5563]">
+                        {run.averageDurationMs} ms
+                      </td>
                       <td className="px-4 py-3">
                         <StatusBadge status={run.testStatus} />
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-xs text-[#94A3B8]">
+                      <td className="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-[#6B7280]">
                         {formatDateTime(run.completedAt)}
                       </td>
                     </tr>

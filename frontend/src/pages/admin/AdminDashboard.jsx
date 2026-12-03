@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   Activity,
   Database,
+  FileText,
   Info,
   RefreshCw,
   ShieldAlert,
@@ -68,36 +69,46 @@ export default function AdminDashboard() {
       title="Admin Dashboard"
       subtitle="System health, benchmark telemetry, and administrative controls."
       actions={
-        <PrimaryButton variant="secondary" icon={RefreshCw} onClick={loadAdminOverview} disabled={loading}>
-          Refresh
-        </PrimaryButton>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link to="/admin/reports">
+            <PrimaryButton icon={FileText}>Open Reports</PrimaryButton>
+          </Link>
+          <PrimaryButton variant="secondary" icon={RefreshCw} onClick={loadAdminOverview} disabled={loading}>
+            Refresh
+          </PrimaryButton>
+        </div>
       }
     >
       <div className="space-y-6">
         {/* API Availability Notice */}
-        <GlassCard className="border-sky-400/25 bg-sky-500/[0.06]" padding="p-4">
-          <div className="flex items-start gap-3 text-xs leading-relaxed text-[#CBD5E1]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]" />
+        <GlassCard className="border-[#E5E7EB] bg-white" padding="p-4">
+          <div className="flex items-start gap-3 text-xs leading-relaxed text-[#4B5563]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FFF3EB] text-[#F26522]">
+              <Info className="h-4 w-4" />
+            </div>
             <div>
-              <span className="font-semibold text-[#F8FAFC]">Backend API Scope:</span>{' '}
-              The current Spring Boot backend provides{' '}
-              <code className="rounded bg-white/10 px-1 py-0.5 text-[#22D3EE]">
+              <span className="font-semibold text-[#090909]">Backend API Scope:</span>{' '}
+              The Spring Boot backend provides{' '}
+              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
                 GET /api/accounts/my-accounts
               </code>
               ,{' '}
-              <code className="rounded bg-white/10 px-1 py-0.5 text-[#22D3EE]">
+              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
                 PATCH /api/accounts/{'{accountNumber}'}/status
               </code>
               ,{' '}
-              <code className="rounded bg-white/10 px-1 py-0.5 text-[#22D3EE]">
+              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
                 GET /api/health/db
               </code>
-              , and{' '}
-              <code className="rounded bg-white/10 px-1 py-0.5 text-[#22D3EE]">
+              ,{' '}
+              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
                 /api/performance/*
               </code>
-              . System-wide cross-customer account/transaction listing endpoints are not exposed by
-              the backend, so global totals are not fabricated.
+              , and{' '}
+              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
+                /api/admin/reports/*
+              </code>
+              .
             </div>
           </div>
         </GlassCard>
@@ -120,7 +131,7 @@ export default function AdminDashboard() {
                 : 'No recorded benchmark runs'
             }
             icon={Activity}
-            accent="blue"
+            accent="orange"
           />
           <StatCard
             label="Latest Throughput"
@@ -135,25 +146,25 @@ export default function AdminDashboard() {
               latestRun ? `${latestRun.totalTransactions} txns processed` : 'Run data unavailable'
             }
             icon={Zap}
-            accent="cyan"
+            accent="orange"
           />
           <StatCard
             label="Global Accounts"
             value="Unavailable"
-            subtext="No global list endpoint in backend"
+            subtext="Use Admin Reports for volume metrics"
             icon={Users}
-            accent="purple"
+            accent="dark"
           />
         </div>
 
-        {/* Own-Account Status Breakdown (only from /api/accounts/my-accounts) */}
+        {/* Own-Account Status Breakdown */}
         <GlassCard>
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-base font-semibold text-[#F8FAFC]">
+              <h2 className="text-base font-semibold text-[#090909]">
                 Admin-Owned Account Breakdown
               </h2>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#6B7280]">
                 Reflects accounts returned by <code>GET /api/accounts/my-accounts</code> for your
                 authenticated user.
               </p>
@@ -169,21 +180,27 @@ export default function AdminDashboard() {
             <SkeletonLoader rows={2} />
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-                <p className="text-xs text-[#94A3B8]">Total Owned</p>
-                <p className="mt-1 text-xl font-bold text-[#F8FAFC]">{myAccounts.length}</p>
+              <div className="rounded-xl border border-[#1E1E1E] bg-[#090909] p-3.5 text-white">
+                <p className="text-xs text-neutral-400">Total Owned</p>
+                <p className="mt-1 text-xl font-bold tabular-nums">{myAccounts.length}</p>
               </div>
-              <div className="rounded-xl border border-emerald-400/20 bg-emerald-500/[0.06] p-3.5">
-                <p className="text-xs text-emerald-300">Active</p>
-                <p className="mt-1 text-xl font-bold text-emerald-200">{activeCount}</p>
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
+                <p className="text-xs font-medium text-emerald-700">Active</p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-emerald-900">
+                  {activeCount}
+                </p>
               </div>
-              <div className="rounded-xl border border-amber-400/20 bg-amber-500/[0.06] p-3.5">
-                <p className="text-xs text-amber-300">Inactive</p>
-                <p className="mt-1 text-xl font-bold text-amber-200">{inactiveCount}</p>
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5">
+                <p className="text-xs font-medium text-amber-700">Inactive</p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-amber-900">
+                  {inactiveCount}
+                </p>
               </div>
-              <div className="rounded-xl border border-rose-400/20 bg-rose-500/[0.06] p-3.5">
-                <p className="text-xs text-rose-300">Blocked</p>
-                <p className="mt-1 text-xl font-bold text-rose-200">{blockedCount}</p>
+              <div className="rounded-xl border border-red-200 bg-red-50 p-3.5">
+                <p className="text-xs font-medium text-red-700">Blocked</p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-red-900">
+                  {blockedCount}
+                </p>
               </div>
             </div>
           )}
@@ -193,14 +210,14 @@ export default function AdminDashboard() {
         <GlassCard>
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-base font-semibold text-[#F8FAFC]">Recent Benchmark Runs</h2>
-              <p className="text-xs text-[#94A3B8]">
+              <h2 className="text-base font-semibold text-[#090909]">Recent Benchmark Runs</h2>
+              <p className="text-xs text-[#6B7280]">
                 Historical multi-threaded benchmark results from <code>GET /api/performance/results</code>
               </p>
             </div>
             <Link
               to="/admin/performance"
-              className="text-xs font-medium text-[#22D3EE] hover:text-[#60A5FA]"
+              className="text-xs font-semibold text-[#F26522] hover:text-[#D95314]"
             >
               Open Performance Monitor →
             </Link>
@@ -209,11 +226,11 @@ export default function AdminDashboard() {
           {loading ? (
             <SkeletonLoader rows={3} />
           ) : perfResults.length === 0 ? (
-            <p className="text-sm text-[#94A3B8]">No performance test runs recorded yet.</p>
+            <p className="text-sm text-[#6B7280]">No performance test runs recorded yet.</p>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-white/10">
-              <table className="min-w-full divide-y divide-white/10 text-left text-sm">
-                <thead className="bg-white/[0.04] text-xs uppercase tracking-wider text-[#94A3B8]">
+            <div className="overflow-x-auto rounded-xl border border-[#E5E7EB]">
+              <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
+                <thead className="bg-[#F8F9FA] text-xs uppercase tracking-wider text-[#6B7280]">
                   <tr>
                     <th className="px-4 py-3 font-medium">Run ID</th>
                     <th className="px-4 py-3 font-medium">Run Name</th>
@@ -224,20 +241,24 @@ export default function AdminDashboard() {
                     <th className="px-4 py-3 font-medium">Completed</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10">
+                <tbody className="divide-y divide-[#E5E7EB] bg-white">
                   {perfResults.slice(0, 5).map((run) => (
-                    <tr key={run.runId} className="hover:bg-white/[0.04]">
-                      <td className="px-4 py-3 font-mono text-xs text-[#CBD5E1]">#{run.runId}</td>
-                      <td className="px-4 py-3 text-[#F8FAFC]">{run.runName}</td>
-                      <td className="px-4 py-3 text-[#CBD5E1]">{run.workerCount}</td>
-                      <td className="px-4 py-3 text-[#CBD5E1]">{run.totalTransactions}</td>
-                      <td className="px-4 py-3 font-semibold text-[#22D3EE]">
+                    <tr key={run.runId} className="hover:bg-[#F8F9FA]">
+                      <td className="px-4 py-3 font-mono text-xs tabular-nums text-[#4B5563]">
+                        #{run.runId}
+                      </td>
+                      <td className="px-4 py-3 font-medium text-[#090909]">{run.runName}</td>
+                      <td className="px-4 py-3 tabular-nums text-[#4B5563]">{run.workerCount}</td>
+                      <td className="px-4 py-3 tabular-nums text-[#4B5563]">
+                        {run.totalTransactions}
+                      </td>
+                      <td className="px-4 py-3 font-semibold tabular-nums text-[#F26522]">
                         {run.throughputTps} TPS
                       </td>
                       <td className="px-4 py-3">
                         <StatusBadge status={run.testStatus} />
                       </td>
-                      <td className="px-4 py-3 text-xs text-[#94A3B8]">
+                      <td className="px-4 py-3 text-xs tabular-nums text-[#6B7280]">
                         {formatDateTime(run.completedAt)}
                       </td>
                     </tr>

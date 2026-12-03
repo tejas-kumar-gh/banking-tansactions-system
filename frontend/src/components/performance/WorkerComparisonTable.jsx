@@ -13,7 +13,6 @@ export default function WorkerComparisonTable({ comparisons, loading, selectedWo
       .map((row) => Number(row.workerCount))
   );
 
-  // Determine best throughput and lowest average latency across returned runs
   let bestTps = null;
   let lowestAvgLatency = null;
 
@@ -38,19 +37,20 @@ export default function WorkerComparisonTable({ comparisons, loading, selectedWo
     <GlassCard>
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-2.5">
-          <Server className="mt-0.5 h-5 w-5 shrink-0 text-[#22D3EE]" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF3EB] text-[#F26522]">
+            <Server className="h-5 w-5" />
+          </div>
           <div>
-            <h2 className="text-base font-semibold text-[#F8FAFC]">
+            <h2 className="text-base font-semibold text-[#090909]">
               Worker Thread Performance Comparison
             </h2>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#6B7280]">
               Compares latest completed runs per worker configuration and transaction volume from{' '}
               <code>GET /api/performance/compare</code>.
             </p>
           </div>
         </div>
 
-        {/* Coverage status for 1, 5, 10, and 20 workers */}
         <div className="flex flex-wrap items-center gap-2">
           {TARGET_WORKER_COUNTS.map((count) => {
             const exists = recordedWorkerSet.has(count);
@@ -60,13 +60,13 @@ export default function WorkerComparisonTable({ comparisons, loading, selectedWo
                 key={count}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
                   exists
-                    ? 'border-emerald-400/30 bg-emerald-500/15 text-emerald-200'
-                    : 'border-white/10 bg-white/[0.04] text-[#94A3B8]'
-                } ${isSelected ? 'ring-1 ring-[#22D3EE]/60' : ''}`}
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                    : 'border-[#E5E7EB] bg-[#F8F9FA] text-[#6B7280]'
+                } ${isSelected ? 'ring-1 ring-[#F26522]' : ''}`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    exists ? 'bg-emerald-400' : 'bg-slate-500'
+                    exists ? 'bg-emerald-600' : 'bg-gray-400'
                   }`}
                 />
                 {count} {count === 1 ? 'Worker' : 'Workers'}: {exists ? 'Recorded' : 'No run'}
@@ -85,9 +85,9 @@ export default function WorkerComparisonTable({ comparisons, loading, selectedWo
           description="Completed test runs for 1, 5, 10, or 20 worker threads will appear here once recorded by the backend."
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-white/10">
-          <table className="min-w-full divide-y divide-white/10 text-left text-sm">
-            <thead className="bg-white/[0.04] text-xs uppercase tracking-wider text-[#94A3B8]">
+        <div className="overflow-x-auto rounded-xl border border-[#E5E7EB]">
+          <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
+            <thead className="bg-[#F8F9FA] text-xs uppercase tracking-wider text-[#6B7280]">
               <tr>
                 <th className="px-4 py-3 font-medium">Worker Count</th>
                 <th className="px-4 py-3 font-medium">Transactions</th>
@@ -99,7 +99,7 @@ export default function WorkerComparisonTable({ comparisons, loading, selectedWo
                 <th className="px-4 py-3 font-medium">Performance Indicator</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10">
+            <tbody className="divide-y divide-[#E5E7EB] bg-white">
               {comparisons.map((row) => {
                 const isBestTps =
                   bestTps !== null &&
@@ -114,40 +114,40 @@ export default function WorkerComparisonTable({ comparisons, loading, selectedWo
                 return (
                   <tr
                     key={row.runId ?? `${row.workerCount}-${row.totalTransactions}`}
-                    className={`transition-colors hover:bg-white/[0.04] ${
-                      matchesSelected ? 'bg-[#3B82F6]/[0.06]' : ''
+                    className={`transition-colors hover:bg-[#F8F9FA] ${
+                      matchesSelected ? 'bg-[#FFF3EB]/50' : ''
                     }`}
                   >
-                    <td className="whitespace-nowrap px-4 py-3 font-semibold text-[#F8FAFC]">
+                    <td className="whitespace-nowrap px-4 py-3 font-semibold tabular-nums text-[#090909]">
                       <span>
                         {hasNumericValue(row.workerCount)
                           ? `${row.workerCount} ${Number(row.workerCount) === 1 ? 'Worker' : 'Workers'}`
                           : '—'}
                       </span>
                       {matchesSelected && (
-                        <span className="ml-2 rounded-md border border-[#22D3EE]/35 bg-[#22D3EE]/15 px-1.5 py-0.5 text-[10px] font-medium text-[#22D3EE]">
+                        <span className="ml-2 rounded-md border border-[#F26522]/30 bg-[#FFF3EB] px-1.5 py-0.5 text-[10px] font-medium text-[#F26522]">
                           Selected
                         </span>
                       )}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-[#CBD5E1]">
+                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-[#4B5563]">
                       {formatInteger(row.totalTransactions)}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-[#CBD5E1]">
+                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-[#4B5563]">
                       {formatMs(row.durationMs)}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 font-semibold text-[#22D3EE]">
+                    <td className="whitespace-nowrap px-4 py-3 font-semibold tabular-nums text-[#F26522]">
                       {formatTps(row.throughputTps)}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-[#CBD5E1]">
+                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-[#4B5563]">
                       {formatMs(row.averageDurationMs, 2)}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-emerald-300">
+                    <td className="whitespace-nowrap px-4 py-3 font-medium tabular-nums text-emerald-600">
                       {formatInteger(row.successCount)}
                     </td>
                     <td
-                      className={`whitespace-nowrap px-4 py-3 ${
-                        Number(row.failedCount) > 0 ? 'text-rose-300' : 'text-[#CBD5E1]'
+                      className={`whitespace-nowrap px-4 py-3 font-medium tabular-nums ${
+                        Number(row.failedCount) > 0 ? 'text-red-600' : 'text-[#4B5563]'
                       }`}
                     >
                       {formatInteger(row.failedCount)}
@@ -155,17 +155,17 @@ export default function WorkerComparisonTable({ comparisons, loading, selectedWo
                     <td className="whitespace-nowrap px-4 py-3 text-xs">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {isBestTps && (
-                          <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2 py-0.5 font-medium text-emerald-300">
+                          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700">
                             Highest TPS
                           </span>
                         )}
                         {isLowestLatency && (
-                          <span className="rounded-full border border-[#22D3EE]/30 bg-[#22D3EE]/15 px-2 py-0.5 font-medium text-[#22D3EE]">
+                          <span className="rounded-full border border-[#F26522]/25 bg-[#FFF3EB] px-2 py-0.5 font-medium text-[#F26522]">
                             Lowest Latency
                           </span>
                         )}
                         {!isBestTps && !isLowestLatency && (
-                          <span className="text-[#94A3B8]">
+                          <span className="text-[#6B7280]">
                             {comparisons.length === 1 ? 'Baseline run' : 'Completed'}
                           </span>
                         )}

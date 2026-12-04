@@ -94,7 +94,51 @@ public void save(
                 rs.getString("transaction_status"),
                 rs.getTimestamp("created_at").toLocalDateTime()), accountId, accountId);
     }
+public List<Transaction> findByAccountId(Long accountId, int limit, long offset) {
 
+    String sql = """
+                SELECT
+                    transaction_record_id,
+                    transaction_id,
+                    source_account_id,
+                    destination_account_id,
+                    amount,
+                    transaction_type,
+                    transaction_status,
+                    created_at
+                FROM banking_transaction
+                WHERE source_account_id = ?
+                   OR destination_account_id = ?
+                ORDER BY transaction_record_id DESC
+                LIMIT ? OFFSET ?
+            """;
+
+    return jdbcTemplate.query(sql, (rs, rowNum) -> new Transaction(
+            rs.getLong("transaction_record_id"),
+            rs.getString("transaction_id"),
+            rs.getObject("source_account_id", Long.class),
+            rs.getObject("destination_account_id", Long.class),
+            rs.getBigDecimal("amount"),
+            rs.getString("transaction_type"),
+            rs.getString("transaction_status"),
+            rs.getTimestamp("created_at").toLocalDateTime()),
+            accountId, accountId, limit, offset);
+}
+
+public long countByAccountId(Long accountId) {
+
+    String sql = """
+                SELECT COUNT(*)
+                FROM banking_transaction
+                WHERE source_account_id = ?
+                   OR destination_account_id = ?
+            """;
+
+    Long count = jdbcTemplate.queryForObject(
+            sql, Long.class, accountId, accountId);
+
+    return count != null ? count : 0L;
+}
     public Optional<Transaction> findByIdempotencyKey(String idempotencyKey) {
 
     String sql = """

@@ -13,6 +13,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.banking.banking_transaction_system.dto.TransactionPageResponse;
 import com.banking.banking_transaction_system.exception.AccountNotFoundException;
 import com.banking.banking_transaction_system.exception.DuplicateTransactionException;
 import com.banking.banking_transaction_system.exception.InactiveAccountException;
@@ -559,4 +560,46 @@ public class TransactionService {
 
                 return transactionRepository.findByAccountId(account.getAccountId());
         }
+
+        public TransactionPageResponse getTransactionHistoryPage(
+        String accountNumber,
+        Long customerId,
+        int page,
+        int size) {
+
+    if (page < 0) {
+        throw new InvalidTransactionException(
+                "Page number cannot be negative");
+    }
+
+    if (size < 1 || size > 100) {
+        throw new InvalidTransactionException(
+                "Page size must be between 1 and 100");
+    }
+
+    Account account = accountRepository
+            .findByAccountNumber(accountNumber)
+            .orElseThrow(() -> new AccountNotFoundException(
+                    "Account not found: " + accountNumber));
+
+    validateOwnership(account, customerId);
+
+    long offset = (long) page * size;
+
+    List<Transaction> transactions =
+            transactionRepository.findByAccountId(
+                    account.getAccountId(), size, offset);
+
+    long totalElements =
+            transactionRepository.countByAccountId(account.getAccountId());
+
+    long totalPages = (totalElements + size - 1) / size;
+
+    return new TransactionPageResponse(
+            transactions,
+            page,
+            size,
+            totalElements,
+            totalPages);
+}
 }

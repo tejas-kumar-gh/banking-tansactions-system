@@ -40,8 +40,12 @@ public class SecurityConfig {
         .requestMatchers("/api/health/**").permitAll()
         .requestMatchers(HttpMethod.PATCH, "/api/accounts/*/status")
         .hasRole("ADMIN")
+        .requestMatchers("/api/admin/dashboard/**")
+.hasRole("ADMIN")
         .requestMatchers("/api/admin/reports/**")
         .hasRole("ADMIN")
+        .requestMatchers("/api/admin/customers/**")
+.hasRole("ADMIN")
         .anyRequest().authenticated())
 
                                 .addFilterBefore(

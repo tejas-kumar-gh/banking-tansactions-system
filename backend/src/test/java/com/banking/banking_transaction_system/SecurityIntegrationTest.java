@@ -5,7 +5,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.util.UUID;
+
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -20,13 +23,19 @@ import com.banking.banking_transaction_system.service.JwtService;
 @SpringBootTest
 @AutoConfigureMockMvc
 class SecurityIntegrationTest {
-@Autowired
-private JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
     @Autowired
     private MockMvc mockMvc;
 
     @Autowired
     private JwtService jwtService;
+
+    private String accountNumber;
+    private Long customerId;
+    private Long accountId;
 
     private String generateToken(Long customerId, String role, String email) {
 
@@ -35,6 +44,51 @@ private JdbcTemplate jdbcTemplate;
         user.setRole(role);
 
         return jwtService.generateToken(user, email);
+    }
+
+    @BeforeEach
+    void setUp() {
+
+        String token = UUID.randomUUID()
+                .toString()
+                .replace("-", "");
+
+        String email = "security-" + token + "@example.com";
+        accountNumber = "SEC" + token.substring(0, 12);
+
+        jdbcTemplate.update(
+                """
+                INSERT INTO customer (full_name, email, phone)
+                VALUES (?, ?, ?)
+                """,
+                "Security Test Customer",
+                email,
+                "9876543210"
+        );
+
+        customerId = jdbcTemplate.queryForObject(
+                "SELECT customer_id FROM customer WHERE email = ?",
+                Long.class,
+                email
+        );
+
+        jdbcTemplate.update(
+                """
+                INSERT INTO account
+                    (account_number, customer_id, balance, account_status)
+                VALUES (?, ?, ?, ?)
+                """,
+                accountNumber,
+                customerId,
+                1000.00,
+                "ACTIVE"
+        );
+
+        accountId = jdbcTemplate.queryForObject(
+                "SELECT account_id FROM account WHERE account_number = ?",
+                Long.class,
+                accountNumber
+        );
     }
 
     @Test
@@ -55,7 +109,7 @@ private JdbcTemplate jdbcTemplate;
     @Test
     void shouldRejectInvalidJwtOnAdminEndpoint() throws Exception {
 
-        mockMvc.perform(patch("/api/accounts/ACC1001/status")
+        mockMvc.perform(patch("/api/accounts/" + accountNumber + "/status")
                 .header("Authorization", "Bearer invalid-token")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
@@ -71,11 +125,11 @@ private JdbcTemplate jdbcTemplate;
     void shouldRejectCustomerAccessToAdminEndpoint() throws Exception {
 
         String customerToken = generateToken(
-                1L,
+                customerId,
                 "CUSTOMER",
                 "customer@example.com");
 
-        mockMvc.perform(patch("/api/accounts/ACC1001/status")
+        mockMvc.perform(patch("/api/accounts/" + accountNumber + "/status")
                 .header("Authorization", "Bearer " + customerToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
@@ -87,32 +141,46 @@ private JdbcTemplate jdbcTemplate;
                 .andExpect(status().isForbidden());
     }
 
+    @Test
+    void shouldAllowAdminAccessToAdminEndpoint() throws Exception {
 
-@Test
-void shouldAllowAdminAccessToAdminEndpoint() throws Exception {
+        String adminToken = generateToken(
+                3L,
+                "ADMIN",
+                "admin@example.com");
 
-    String adminToken = generateToken(
-            3L,
-            "ADMIN",
-            "admin@example.com");
+        mockMvc.perform(patch("/api/accounts/" + accountNumber + "/status")
+                .header("Authorization", "Bearer " + adminToken)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "status": "BLOCKED",
+                            "reason": "Security integration test"
+                        }
+                        """))
+                .andExpect(status().isOk());
+    }
 
-    mockMvc.perform(patch("/api/accounts/ACC1001/status")
-            .header("Authorization", "Bearer " + adminToken)
-            .contentType(MediaType.APPLICATION_JSON)
-            .content("""
-                    {
-                        "status": "BLOCKED",
-                        "reason": "Security integration test"
-                    }
-                    """))
-            .andExpect(status().isOk());
-}
-@AfterEach
-void restoreAccountStatus() {
-    jdbcTemplate.update(
-        "UPDATE account SET account_status = 'ACTIVE' WHERE account_number = ?",
-        "ACC1001"
-    );
-}
+    @AfterEach
+    void tearDown() {
 
+        if (accountId != null) {
+            jdbcTemplate.update(
+                    "DELETE FROM account_status_history WHERE account_id = ?",
+                    accountId
+            );
+
+            jdbcTemplate.update(
+                    "DELETE FROM account WHERE account_id = ?",
+                    accountId
+            );
+        }
+
+        if (customerId != null) {
+            jdbcTemplate.update(
+                    "DELETE FROM customer WHERE customer_id = ?",
+                    customerId
+            );
+        }
+    }
 }

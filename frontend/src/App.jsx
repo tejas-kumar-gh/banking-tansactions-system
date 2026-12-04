@@ -20,8 +20,9 @@ import TransferPage from './pages/customer/TransferPage';
 import WithdrawPage from './pages/customer/WithdrawPage';
 
 import AccountManagementPage from './pages/admin/AccountManagementPage';
+import AdminCustomerDetailsPage from './pages/admin/AdminCustomerDetailsPage';
+import AdminCustomersPage from './pages/admin/AdminCustomersPage';
 import AdminDashboard from './pages/admin/AdminDashboard';
-import PerformanceMonitoringPage from './pages/admin/PerformanceMonitoringPage';
 import PerformanceTestingPage from './pages/admin/PerformanceTestingPage';
 import ReportsPage from './pages/admin/ReportsPage';
 import TransactionMonitoringPage from './pages/admin/TransactionMonitoringPage';
@@ -135,6 +136,26 @@ export default function App() {
               }
             />
             <Route
+              path="/admin/customers"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <AdminCustomersPage />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/customers/:customerId"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <AdminCustomerDetailsPage />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/admin/accounts"
               element={
                 <ProtectedRoute>
@@ -150,16 +171,6 @@ export default function App() {
                 <ProtectedRoute>
                   <AdminRoute>
                     <TransactionMonitoringPage />
-                  </AdminRoute>
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/performance"
-              element={
-                <ProtectedRoute>
-                  <AdminRoute>
-                    <PerformanceMonitoringPage />
                   </AdminRoute>
                 </ProtectedRoute>
               }

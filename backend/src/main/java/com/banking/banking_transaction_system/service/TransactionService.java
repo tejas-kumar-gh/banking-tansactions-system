@@ -1,6 +1,4 @@
-
 package com.banking.banking_transaction_system.service;
-
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.security.access.AccessDeniedException;

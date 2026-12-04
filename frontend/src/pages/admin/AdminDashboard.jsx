@@ -1,68 +1,151 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Activity,
-  Database,
+  AlertTriangle,
+  ArrowLeftRight,
+  Ban,
+  Clock,
+  CreditCard,
   FileText,
-  Info,
   RefreshCw,
   ShieldAlert,
+  ShieldCheck,
   Users,
-  Zap,
 } from 'lucide-react';
 import { useNotification } from '../../hooks/useNotification';
 import { getMyAccounts } from '../../services/accountService';
-import { checkDatabaseHealth } from '../../services/healthService';
-import { getPerformanceResults } from '../../services/performanceService';
-import { extractApiError, formatDateTime } from '../../utils/formatters';
+import { getAdminDashboardSummary } from '../../services/adminDashboardService';
+import { extractApiError } from '../../utils/formatters';
 import GlassCard from '../../components/common/GlassCard';
 import PrimaryButton from '../../components/common/PrimaryButton';
 import SkeletonLoader from '../../components/common/SkeletonLoader';
-import StatusBadge from '../../components/common/StatusBadge';
 import StatCard from '../../components/dashboard/StatCard';
 import DashboardLayout from '../../components/layout/DashboardLayout';
+
+function formatCount(value) {
+  if (value === null || value === undefined || value === '') {
+    return '—';
+  }
+  const num = Number(value);
+  if (!Number.isFinite(num)) {
+    return '—';
+  }
+  return new Intl.NumberFormat('en-US').format(num);
+}
 
 export default function AdminDashboard() {
   const { notify } = useNotification();
 
-  const [dbHealth, setDbHealth] = useState(null);
+  const [summary, setSummary] = useState(null);
+  const [summaryLoading, setSummaryLoading] = useState(true);
+  const [summaryError, setSummaryError] = useState('');
+
   const [myAccounts, setMyAccounts] = useState([]);
-  const [perfResults, setPerfResults] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [accountsLoading, setAccountsLoading] = useState(true);
 
-  const loadAdminOverview = useCallback(async () => {
-    setLoading(true);
+  const loadSummary = useCallback(async () => {
+    setSummaryLoading(true);
+    setSummaryError('');
     try {
-      const [healthRes, accountsRes, perfRes] = await Promise.allSettled([
-        checkDatabaseHealth(),
-        getMyAccounts(),
-        getPerformanceResults(),
-      ]);
+      const data = await getAdminDashboardSummary();
+      if (!data || typeof data !== 'object') {
+        throw new Error('Invalid dashboard summary response.');
+      }
+      setSummary({
+        totalCustomers: data.totalCustomers,
+        totalAccounts: data.totalAccounts,
+        totalTransactions: data.totalTransactions,
+        activeAccounts: data.activeAccounts,
+        inactiveAccounts: data.inactiveAccounts,
+        blockedAccounts: data.blockedAccounts,
+      });
+    } catch (err) {
+      const message = extractApiError(err, 'Failed to load dashboard statistics.');
+      setSummary(null);
+      setSummaryError(message);
+      notify.error(message, 'Load Failed');
+    } finally {
+      setSummaryLoading(false);
+    }
+  }, [notify]);
 
-      if (healthRes.status === 'fulfilled') {
-        setDbHealth(healthRes.value);
-      }
-      if (accountsRes.status === 'fulfilled' && Array.isArray(accountsRes.value)) {
-        setMyAccounts(accountsRes.value);
-      }
-      if (perfRes.status === 'fulfilled' && Array.isArray(perfRes.value)) {
-        setPerfResults(perfRes.value);
+  const loadOwnedAccounts = useCallback(async () => {
+    setAccountsLoading(true);
+    try {
+      const accounts = await getMyAccounts();
+      if (Array.isArray(accounts)) {
+        setMyAccounts(accounts);
       }
     } catch (err) {
       notify.error(extractApiError(err, 'Failed to load admin overview.'), 'Load Failed');
     } finally {
-      setLoading(false);
+      setAccountsLoading(false);
     }
   }, [notify]);
+
+  const loadAdminOverview = useCallback(() => {
+    loadSummary();
+    loadOwnedAccounts();
+  }, [loadSummary, loadOwnedAccounts]);
 
   useEffect(() => {
     loadAdminOverview();
   }, [loadAdminOverview]);
 
-  const latestRun = perfResults[0] || null;
   const activeCount = myAccounts.filter((a) => a.accountStatus === 'ACTIVE').length;
   const inactiveCount = myAccounts.filter((a) => a.accountStatus === 'INACTIVE').length;
   const blockedCount = myAccounts.filter((a) => a.accountStatus === 'BLOCKED').length;
+
+  const statCards = [
+    {
+      key: 'totalCustomers',
+      label: 'Total Customers',
+      value: formatCount(summary?.totalCustomers),
+      subtext: 'Registered customers',
+      icon: Users,
+      accent: 'orange',
+    },
+    {
+      key: 'totalAccounts',
+      label: 'Total Accounts',
+      value: formatCount(summary?.totalAccounts),
+      subtext: 'All customer accounts',
+      icon: CreditCard,
+      accent: 'dark',
+    },
+    {
+      key: 'totalTransactions',
+      label: 'Total Transactions',
+      value: formatCount(summary?.totalTransactions),
+      subtext: 'Processed transactions',
+      icon: ArrowLeftRight,
+      accent: 'orange',
+    },
+    {
+      key: 'activeAccounts',
+      label: 'Active Accounts',
+      value: formatCount(summary?.activeAccounts),
+      subtext: 'Operational accounts',
+      icon: ShieldCheck,
+      accent: 'emerald',
+    },
+    {
+      key: 'inactiveAccounts',
+      label: 'Inactive Accounts',
+      value: formatCount(summary?.inactiveAccounts),
+      subtext: 'Dormant or deactivated',
+      icon: Clock,
+      accent: 'amber',
+    },
+    {
+      key: 'blockedAccounts',
+      label: 'Blocked Accounts',
+      value: formatCount(summary?.blockedAccounts),
+      subtext: 'Restricted accounts',
+      icon: Ban,
+      accent: 'rose',
+    },
+  ];
 
   return (
     <DashboardLayout
@@ -70,92 +153,81 @@ export default function AdminDashboard() {
       subtitle="System health, benchmark telemetry, and administrative controls."
       actions={
         <div className="flex flex-wrap items-center gap-2">
+          <Link to="/admin/customers">
+            <PrimaryButton variant="secondary" icon={Users}>
+              Customers
+            </PrimaryButton>
+          </Link>
           <Link to="/admin/reports">
             <PrimaryButton icon={FileText}>Open Reports</PrimaryButton>
           </Link>
-          <PrimaryButton variant="secondary" icon={RefreshCw} onClick={loadAdminOverview} disabled={loading}>
+          <PrimaryButton
+            variant="secondary"
+            icon={RefreshCw}
+            onClick={loadAdminOverview}
+            disabled={summaryLoading || accountsLoading}
+          >
             Refresh
           </PrimaryButton>
         </div>
       }
     >
       <div className="space-y-6">
-        {/* API Availability Notice */}
-        <GlassCard className="border-[#E5E7EB] bg-white" padding="p-4">
-          <div className="flex items-start gap-3 text-xs leading-relaxed text-[#4B5563]">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FFF3EB] text-[#F26522]">
-              <Info className="h-4 w-4" />
-            </div>
-            <div>
-              <span className="font-semibold text-[#090909]">Backend API Scope:</span>{' '}
-              The Spring Boot backend provides{' '}
-              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
-                GET /api/accounts/my-accounts
-              </code>
-              ,{' '}
-              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
-                PATCH /api/accounts/{'{accountNumber}'}/status
-              </code>
-              ,{' '}
-              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
-                GET /api/health/db
-              </code>
-              ,{' '}
-              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
-                /api/performance/*
-              </code>
-              , and{' '}
-              <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[#090909]">
-                /api/admin/reports/*
-              </code>
-              .
-            </div>
+        {/* Dashboard Summary Statistics */}
+        {summaryLoading ? (
+          <div
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            role="status"
+            aria-live="polite"
+            aria-label="Loading dashboard statistics"
+          >
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <GlassCard key={idx} padding="p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1 space-y-2.5">
+                    <div className="h-3 w-28 animate-pulse rounded bg-gray-200" />
+                    <div className="h-7 w-16 animate-pulse rounded bg-gray-200" />
+                    <div className="h-3 w-24 animate-pulse rounded bg-gray-100" />
+                  </div>
+                  <div className="h-10 w-10 shrink-0 animate-pulse rounded-xl bg-gray-200" />
+                </div>
+              </GlassCard>
+            ))}
           </div>
-        </GlassCard>
-
-        {/* System & Benchmark Summary Cards */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard
-            label="Database Status"
-            value={loading ? '—' : dbHealth?.status || 'Unavailable'}
-            subtext={dbHealth?.database ? `${dbHealth.database} JDBC Pool` : 'Health check'}
-            icon={Database}
-            accent="emerald"
-          />
-          <StatCard
-            label="Benchmark Runs"
-            value={loading ? '—' : perfResults.length}
-            subtext={
-              latestRun
-                ? `Latest: ${latestRun.workerCount} workers`
-                : 'No recorded benchmark runs'
-            }
-            icon={Activity}
-            accent="orange"
-          />
-          <StatCard
-            label="Latest Throughput"
-            value={
-              loading
-                ? '—'
-                : latestRun?.throughputTps !== undefined
-                  ? `${Number(latestRun.throughputTps).toFixed(2)} TPS`
-                  : 'Unavailable'
-            }
-            subtext={
-              latestRun ? `${latestRun.totalTransactions} txns processed` : 'Run data unavailable'
-            }
-            icon={Zap}
-            accent="orange"
-          />
-          <StatCard
-            label="Global Accounts"
-            value="Unavailable"
-            subtext="Use Admin Reports for volume metrics"
-            icon={Users}
-            accent="dark"
-          />
-        </div>
+        ) : summaryError ? (
+          <GlassCard padding="p-5" className="border-red-200 bg-red-50/70">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-2.5 text-sm text-red-800">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+                <div>
+                  <p className="font-semibold text-red-900">Unable to load dashboard statistics</p>
+                  <p className="mt-0.5 text-xs text-red-700">{summaryError}</p>
+                </div>
+              </div>
+              <PrimaryButton
+                variant="secondary"
+                icon={RefreshCw}
+                onClick={loadSummary}
+                className="self-start text-xs sm:self-auto"
+              >
+                Retry
+              </PrimaryButton>
+            </div>
+          </GlassCard>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {statCards.map((card) => (
+              <StatCard
+                key={card.key}
+                label={card.label}
+                value={card.value}
+                subtext={card.subtext}
+                icon={card.icon}
+                accent={card.accent}
+              />
+            ))}
+          </div>
+        )}
 
         {/* Own-Account Status Breakdown */}
         <GlassCard>
@@ -176,7 +248,7 @@ export default function AdminDashboard() {
             </Link>
           </div>
 
-          {loading ? (
+          {accountsLoading ? (
             <SkeletonLoader rows={2} />
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -202,69 +274,6 @@ export default function AdminDashboard() {
                   {blockedCount}
                 </p>
               </div>
-            </div>
-          )}
-        </GlassCard>
-
-        {/* Recent Performance Runs Table */}
-        <GlassCard>
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <h2 className="text-base font-semibold text-[#090909]">Recent Benchmark Runs</h2>
-              <p className="text-xs text-[#6B7280]">
-                Historical multi-threaded benchmark results from <code>GET /api/performance/results</code>
-              </p>
-            </div>
-            <Link
-              to="/admin/performance"
-              className="text-xs font-semibold text-[#F26522] hover:text-[#D95314]"
-            >
-              Open Performance Monitor →
-            </Link>
-          </div>
-
-          {loading ? (
-            <SkeletonLoader rows={3} />
-          ) : perfResults.length === 0 ? (
-            <p className="text-sm text-[#6B7280]">No performance test runs recorded yet.</p>
-          ) : (
-            <div className="overflow-x-auto rounded-xl border border-[#E5E7EB]">
-              <table className="min-w-full divide-y divide-[#E5E7EB] text-left text-sm">
-                <thead className="bg-[#F8F9FA] text-xs uppercase tracking-wider text-[#6B7280]">
-                  <tr>
-                    <th className="px-4 py-3 font-medium">Run ID</th>
-                    <th className="px-4 py-3 font-medium">Run Name</th>
-                    <th className="px-4 py-3 font-medium">Workers</th>
-                    <th className="px-4 py-3 font-medium">Total Txns</th>
-                    <th className="px-4 py-3 font-medium">Throughput</th>
-                    <th className="px-4 py-3 font-medium">Status</th>
-                    <th className="px-4 py-3 font-medium">Completed</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E5E7EB] bg-white">
-                  {perfResults.slice(0, 5).map((run) => (
-                    <tr key={run.runId} className="hover:bg-[#F8F9FA]">
-                      <td className="px-4 py-3 font-mono text-xs tabular-nums text-[#4B5563]">
-                        #{run.runId}
-                      </td>
-                      <td className="px-4 py-3 font-medium text-[#090909]">{run.runName}</td>
-                      <td className="px-4 py-3 tabular-nums text-[#4B5563]">{run.workerCount}</td>
-                      <td className="px-4 py-3 tabular-nums text-[#4B5563]">
-                        {run.totalTransactions}
-                      </td>
-                      <td className="px-4 py-3 font-semibold tabular-nums text-[#F26522]">
-                        {run.throughputTps} TPS
-                      </td>
-                      <td className="px-4 py-3">
-                        <StatusBadge status={run.testStatus} />
-                      </td>
-                      <td className="px-4 py-3 text-xs tabular-nums text-[#6B7280]">
-                        {formatDateTime(run.completedAt)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
             </div>
           )}
         </GlassCard>

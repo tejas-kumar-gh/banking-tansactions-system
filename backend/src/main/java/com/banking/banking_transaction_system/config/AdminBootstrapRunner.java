@@ -95,10 +95,10 @@ public class AdminBootstrapRunner implements CommandLineRunner {
         );
 
         if (existingUser != null && existingUser > 0) {
-            throw new IllegalStateException(
-                    "An application user already exists for this email. "
-                    + "Admin bootstrap stopped without changing the role."
+            logger.info(
+                    "Admin application user already exists. Skipping bootstrap."
             );
+            return;
         }
 
         String passwordHash = passwordEncoder.encode(adminPassword);

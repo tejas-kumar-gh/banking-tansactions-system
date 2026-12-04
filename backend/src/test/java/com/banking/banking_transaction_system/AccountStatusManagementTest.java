@@ -1,10 +1,14 @@
 
 package com.banking.banking_transaction_system;
+
 import com.banking.banking_transaction_system.service.AccountService;
+import com.banking.banking_transaction_system.exception.AccountNotFoundException;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Map;
+import java.util.UUID;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,8 +16,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
-
-import com.banking.banking_transaction_system.exception.AccountNotFoundException;
 
 @SpringBootTest
 class AccountStatusManagementTest {
@@ -24,65 +26,98 @@ class AccountStatusManagementTest {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    private Long customerId;
     private Long accountId;
+    private String accountNumber;
 
     @BeforeEach
     void setUp() {
+
+        String token = UUID.randomUUID()
+                .toString()
+                .replace("-", "");
+
+        String email = "status-test-" + token + "@example.com";
+        accountNumber = "TST" + token.substring(0, 12);
+
+        jdbcTemplate.update(
+                """
+                INSERT INTO customer (full_name, email, phone)
+                VALUES (?, ?, ?)
+                """,
+                "Status Test Customer",
+                email,
+                "9876543210"
+        );
+
+        customerId = jdbcTemplate.queryForObject(
+                "SELECT customer_id FROM customer WHERE email = ?",
+                Long.class,
+                email
+        );
+
+        jdbcTemplate.update(
+                """
+                INSERT INTO account
+                    (account_number, customer_id, balance, account_status)
+                VALUES (?, ?, ?, ?)
+                """,
+                accountNumber,
+                customerId,
+                1000.00,
+                "ACTIVE"
+        );
+
         accountId = jdbcTemplate.queryForObject(
-            "SELECT account_id FROM account WHERE account_number = ?",
-            Long.class,
-            "ACC1005"
-        );
-
-        jdbcTemplate.update(
-            "DELETE FROM account_status_history WHERE account_id = ?",
-            accountId
-        );
-
-        jdbcTemplate.update(
-            "UPDATE account SET account_status = 'ACTIVE' WHERE account_id = ?",
-            accountId
+                "SELECT account_id FROM account WHERE account_number = ?",
+                Long.class,
+                accountNumber
         );
     }
 
     @AfterEach
     void tearDown() {
+
         if (accountId != null) {
             jdbcTemplate.update(
-                "DELETE FROM account_status_history WHERE account_id = ?",
-                accountId
+                    "DELETE FROM account_status_history WHERE account_id = ?",
+                    accountId
             );
 
             jdbcTemplate.update(
-                "UPDATE account SET account_status = 'ACTIVE' WHERE account_id = ?",
-                accountId
+                    "DELETE FROM account WHERE account_id = ?",
+                    accountId
+            );
+        }
+
+        if (customerId != null) {
+            jdbcTemplate.update(
+                    "DELETE FROM customer WHERE customer_id = ?",
+                    customerId
             );
         }
     }
 
     @Test
     void shouldBlockAccountAndSaveHistory() {
+
         accountService.updateAccountStatus(
-            "ACC1005",
-            "BLOCKED",
-            "Test block"
+                accountNumber,
+                "BLOCKED",
+                "Test block"
         );
 
-        String status = jdbcTemplate.queryForObject(
-            "SELECT account_status FROM account WHERE account_id = ?",
-            String.class,
-            accountId
-        );
+        String status = getAccountStatus();
 
         assertEquals("BLOCKED", status);
 
         Map<String, Object> history = jdbcTemplate.queryForMap(
-            """
-            SELECT previous_status, new_status, reason
-            FROM account_status_history
-            WHERE account_id = ?
-            """,
-            accountId
+                """
+                SELECT previous_status, new_status, reason
+                FROM account_status_history
+                WHERE account_id = ?
+                """,
+                accountId
         );
 
         assertEquals("ACTIVE", history.get("previous_status"));
@@ -92,13 +127,14 @@ class AccountStatusManagementTest {
 
     @Test
     void shouldRejectInvalidStatus() {
+
         assertThrows(
-            IllegalArgumentException.class,
-            () -> accountService.updateAccountStatus(
-                "ACC1005",
-                "SUSPENDED",
-                "Invalid status test"
-            )
+                IllegalArgumentException.class,
+                () -> accountService.updateAccountStatus(
+                        accountNumber,
+                        "SUSPENDED",
+                        "Invalid status test"
+                )
         );
 
         assertEquals("ACTIVE", getAccountStatus());
@@ -107,13 +143,14 @@ class AccountStatusManagementTest {
 
     @Test
     void shouldRejectBlankReason() {
+
         assertThrows(
-            IllegalArgumentException.class,
-            () -> accountService.updateAccountStatus(
-                "ACC1005",
-                "BLOCKED",
-                " "
-            )
+                IllegalArgumentException.class,
+                () -> accountService.updateAccountStatus(
+                        accountNumber,
+                        "BLOCKED",
+                        " "
+                )
         );
 
         assertEquals("ACTIVE", getAccountStatus());
@@ -122,25 +159,27 @@ class AccountStatusManagementTest {
 
     @Test
     void shouldRejectMissingAccount() {
+
         assertThrows(
-            AccountNotFoundException.class,
-            () -> accountService.updateAccountStatus(
-                "ACC999999",
-                "BLOCKED",
-                "Missing account test"
-            )
+                AccountNotFoundException.class,
+                () -> accountService.updateAccountStatus(
+                        "ACC999999",
+                        "BLOCKED",
+                        "Missing account test"
+                )
         );
     }
 
     @Test
     void shouldRejectSameStatus() {
+
         assertThrows(
-            IllegalArgumentException.class,
-            () -> accountService.updateAccountStatus(
-                "ACC1005",
-                "ACTIVE",
-                "Same status test"
-            )
+                IllegalArgumentException.class,
+                () -> accountService.updateAccountStatus(
+                        accountNumber,
+                        "ACTIVE",
+                        "Same status test"
+                )
         );
 
         assertEquals("ACTIVE", getAccountStatus());
@@ -148,18 +187,20 @@ class AccountStatusManagementTest {
     }
 
     private String getAccountStatus() {
+
         return jdbcTemplate.queryForObject(
-            "SELECT account_status FROM account WHERE account_id = ?",
-            String.class,
-            accountId
+                "SELECT account_status FROM account WHERE account_id = ?",
+                String.class,
+                accountId
         );
     }
 
     private int getHistoryCount() {
+
         return jdbcTemplate.queryForObject(
-            "SELECT COUNT(*) FROM account_status_history WHERE account_id = ?",
-            Integer.class,
-            accountId
+                "SELECT COUNT(*) FROM account_status_history WHERE account_id = ?",
+                Integer.class,
+                accountId
         );
     }
 }

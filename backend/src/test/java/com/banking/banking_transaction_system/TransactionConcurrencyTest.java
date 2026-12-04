@@ -14,6 +14,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -30,18 +32,61 @@ class TransactionConcurrencyTest {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    private String accountNumber;
+    private Long customerId;
+    private Long accountId;
+
+    @BeforeEach
+    void setUp() {
+
+        String token = UUID.randomUUID()
+                .toString()
+                .replace("-", "");
+
+        String email = "concurrency-" + token + "@example.com";
+        accountNumber = "CON" + token.substring(0, 12);
+
+        jdbcTemplate.update(
+                """
+                INSERT INTO customer (full_name, email, phone)
+                VALUES (?, ?, ?)
+                """,
+                "Concurrency Test Customer",
+                email,
+                "9876543210"
+        );
+
+        customerId = jdbcTemplate.queryForObject(
+                "SELECT customer_id FROM customer WHERE email = ?",
+                Long.class,
+                email
+        );
+
+        jdbcTemplate.update(
+                """
+                INSERT INTO account
+                    (account_number, customer_id, balance, account_status)
+                VALUES (?, ?, ?, ?)
+                """,
+                accountNumber,
+                customerId,
+                new BigDecimal("10000.00"),
+                "ACTIVE"
+        );
+
+        accountId = jdbcTemplate.queryForObject(
+                "SELECT account_id FROM account WHERE account_number = ?",
+                Long.class,
+                accountNumber
+        );
+    }
+
     @Test
     void shouldPreventConcurrentWithdrawalsFromOverdrawingAccount()
             throws Exception {
 
-        String accountNumber = "ACC1001";
         BigDecimal amount1 = new BigDecimal("7000");
         BigDecimal amount2 = new BigDecimal("5000");
-        Long customerId = 1L;
-
-        jdbcTemplate.update(
-                "UPDATE account SET balance = 10000.00 WHERE account_number = ?",
-                accountNumber);
 
         ExecutorService executor = Executors.newFixedThreadPool(2);
         CountDownLatch ready = new CountDownLatch(2);
@@ -110,4 +155,61 @@ class TransactionConcurrencyTest {
             executor.shutdownNow();
         }
     }
+
+  @AfterEach
+void tearDown() {
+
+    if (accountId != null) {
+
+        jdbcTemplate.update(
+                """
+                DELETE FROM transaction_audit
+                WHERE transaction_id IN (
+                    SELECT transaction_id
+                    FROM banking_transaction
+                    WHERE source_account_id = ?
+                       OR destination_account_id = ?
+                )
+                """,
+                accountId,
+                accountId
+        );
+
+        jdbcTemplate.update(
+                """
+                DELETE FROM failed_transaction
+                WHERE transaction_id IN (
+                    SELECT transaction_id
+                    FROM banking_transaction
+                    WHERE source_account_id = ?
+                       OR destination_account_id = ?
+                )
+                """,
+                accountId,
+                accountId
+        );
+
+        jdbcTemplate.update(
+                """
+                DELETE FROM banking_transaction
+                WHERE source_account_id = ?
+                   OR destination_account_id = ?
+                """,
+                accountId,
+                accountId
+        );
+
+        jdbcTemplate.update(
+                "DELETE FROM account WHERE account_id = ?",
+                accountId
+        );
+    }
+
+    if (customerId != null) {
+        jdbcTemplate.update(
+                "DELETE FROM customer WHERE customer_id = ?",
+                customerId
+        );
+    }
+}
 }

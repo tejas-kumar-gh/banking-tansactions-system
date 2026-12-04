@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.banking.banking_transaction_system.dto.AdminDashboardSummaryDTO;
 import com.banking.banking_transaction_system.model.reports.CustomerSearchResult;
 import com.banking.banking_transaction_system.model.reports.CustomerTransactionReport;
 import com.banking.banking_transaction_system.model.reports.DailyTransactionReport;
@@ -74,4 +75,15 @@ public List<CustomerTransactionReport> getCustomerTransactionHistory(
             customerId, page, size);
 }
 
+public AdminDashboardSummaryDTO getDashboardSummary() {
+
+    return new AdminDashboardSummaryDTO(
+            adminReportRepository.countTotalCustomers(),
+            adminReportRepository.countTotalAccounts(),
+            adminReportRepository.countTotalTransactions(),
+            adminReportRepository.countAccountsByStatus("ACTIVE"),
+            adminReportRepository.countAccountsByStatus("INACTIVE"),
+            adminReportRepository.countAccountsByStatus("BLOCKED")
+    );
+}
 }

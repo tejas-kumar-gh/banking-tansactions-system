@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom';
 import {
-  Activity,
   ArrowDownLeft,
   ArrowLeftRight,
   ArrowUpRight,
@@ -14,6 +13,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   UserCircle,
+  Users,
   Wallet,
   X,
 } from 'lucide-react';
@@ -31,9 +31,9 @@ const CUSTOMER_NAV = [
 
 const ADMIN_NAV = [
   { label: 'Admin Dashboard', to: '/admin/dashboard', icon: LayoutDashboard },
+  { label: 'Customers', to: '/admin/customers', icon: Users },
   { label: 'Account Management', to: '/admin/accounts', icon: ShieldAlert },
   { label: 'Transaction Monitoring', to: '/admin/transactions', icon: History },
-  { label: 'Performance Monitoring', to: '/admin/performance', icon: Activity },
   { label: 'Performance Testing', to: '/admin/performance-testing', icon: Gauge },
   { label: 'Reports', to: '/admin/reports', icon: FileText },
 ];

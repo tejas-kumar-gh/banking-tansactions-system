@@ -22,35 +22,61 @@ class TransactionIdempotencyTest {
 
     @Autowired
     private TransactionService transactionService;
-@Autowired
-private JdbcTemplate jdbcTemplate;
-  
 
-    private final String accountNumber = "ACC1001";
-    private final String idempotencyKey = UUID.randomUUID().toString();
-    private final Long customerId = 1L;
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    private String accountNumber;
+    private String idempotencyKey = UUID.randomUUID().toString();
+
+    private Long customerId;
+    private Long accountId;
 
     private BigDecimal originalBalance;
 
-
-@AfterEach
-void restoreAccountStatus() {
-    jdbcTemplate.update(
-            "UPDATE account SET account_status = 'ACTIVE' WHERE account_number = ?",
-            "ACC1001"
-    );
-}
     @BeforeEach
     void setUp() {
 
-        originalBalance = jdbcTemplate.queryForObject(
-                "SELECT balance FROM account WHERE account_number = ?",
-                BigDecimal.class,
-                accountNumber
+        String token = UUID.randomUUID()
+                .toString()
+                .replace("-", "");
+
+        String email = "idempotency-" + token + "@example.com";
+        accountNumber = "IDM" + token.substring(0, 12);
+
+        originalBalance = new BigDecimal("10000.00");
+
+        jdbcTemplate.update(
+                """
+                INSERT INTO customer (full_name, email, phone)
+                VALUES (?, ?, ?)
+                """,
+                "Idempotency Test Customer",
+                email,
+                "9876543210"
+        );
+
+        customerId = jdbcTemplate.queryForObject(
+                "SELECT customer_id FROM customer WHERE email = ?",
+                Long.class,
+                email
         );
 
         jdbcTemplate.update(
-                "UPDATE account SET balance = 10000.00 WHERE account_number = ?",
+                """
+                INSERT INTO account
+                    (account_number, customer_id, balance, account_status)
+                VALUES (?, ?, ?, ?)
+                """,
+                accountNumber,
+                customerId,
+                originalBalance,
+                "ACTIVE"
+        );
+
+        accountId = jdbcTemplate.queryForObject(
+                "SELECT account_id FROM account WHERE account_number = ?",
+                Long.class,
                 accountNumber
         );
     }
@@ -61,13 +87,19 @@ void restoreAccountStatus() {
         BigDecimal amount = new BigDecimal("500.00");
 
         transactionService.deposit(
-                accountNumber, amount, idempotencyKey, customerId
+                accountNumber,
+                amount,
+                idempotencyKey,
+                customerId
         );
 
         assertThrows(
                 DuplicateTransactionException.class,
                 () -> transactionService.deposit(
-                        accountNumber, amount, idempotencyKey, customerId
+                        accountNumber,
+                        amount,
+                        idempotencyKey,
+                        customerId
                 )
         );
 
@@ -83,33 +115,59 @@ void restoreAccountStatus() {
                 idempotencyKey
         );
 
-        assertEquals(0, new BigDecimal("10500.00").compareTo(finalBalance));
+        assertEquals(
+                0,
+                new BigDecimal("10500.00").compareTo(finalBalance)
+        );
+
         assertEquals(1, transactionCount);
     }
-@AfterEach
-void cleanUp() {
 
-    jdbcTemplate.update(
-            "DELETE FROM transaction_audit WHERE transaction_id IN " +
-            "(SELECT transaction_id FROM banking_transaction WHERE idempotency_key = ?)",
-            idempotencyKey
-    );
+    @AfterEach
+    void tearDown() {
 
-    jdbcTemplate.update(
-            "DELETE FROM failed_transaction WHERE transaction_id IN " +
-            "(SELECT transaction_id FROM banking_transaction WHERE idempotency_key = ?)",
-            idempotencyKey
-    );
+        if (accountId != null) {
 
-    jdbcTemplate.update(
-            "DELETE FROM banking_transaction WHERE idempotency_key = ?",
-            idempotencyKey
-    );
+            jdbcTemplate.update(
+                    """
+                    DELETE FROM transaction_audit
+                    WHERE transaction_id IN (
+                        SELECT transaction_id
+                        FROM banking_transaction
+                        WHERE idempotency_key = ?
+                    )
+                    """,
+                    idempotencyKey
+            );
 
-    jdbcTemplate.update(
-            "UPDATE account SET balance = ? WHERE account_number = ?",
-            originalBalance,
-            accountNumber
-    );
-}
+            jdbcTemplate.update(
+                    """
+                    DELETE FROM failed_transaction
+                    WHERE transaction_id IN (
+                        SELECT transaction_id
+                        FROM banking_transaction
+                        WHERE idempotency_key = ?
+                    )
+                    """,
+                    idempotencyKey
+            );
+
+            jdbcTemplate.update(
+                    "DELETE FROM banking_transaction WHERE idempotency_key = ?",
+                    idempotencyKey
+            );
+
+            jdbcTemplate.update(
+                    "DELETE FROM account WHERE account_id = ?",
+                    accountId
+            );
+        }
+
+        if (customerId != null) {
+            jdbcTemplate.update(
+                    "DELETE FROM customer WHERE customer_id = ?",
+                    customerId
+            );
+        }
+    }
 }

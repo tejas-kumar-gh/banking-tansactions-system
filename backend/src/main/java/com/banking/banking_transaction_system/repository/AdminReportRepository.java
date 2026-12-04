@@ -244,4 +244,29 @@ public List<CustomerTransactionReport> findCustomerTransactionHistory(
 }
 
 
+public long countTotalCustomers() {
+    String sql = "SELECT COUNT(*) FROM customer";
+    return jdbcTemplate.queryForObject(sql, Long.class);
+}
+
+public long countTotalAccounts() {
+    String sql = "SELECT COUNT(*) FROM account";
+    return jdbcTemplate.queryForObject(sql, Long.class);
+}
+
+public long countTotalTransactions() {
+    String sql = "SELECT COUNT(*) FROM banking_transaction";
+    return jdbcTemplate.queryForObject(sql, Long.class);
+}
+
+public long countAccountsByStatus(String status) {
+    String sql = """
+            SELECT COUNT(*)
+            FROM account
+            WHERE account_status = ?
+            """;
+
+    return jdbcTemplate.queryForObject(sql, Long.class, status);
+}
+
 }

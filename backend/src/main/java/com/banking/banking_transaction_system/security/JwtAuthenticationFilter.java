@@ -9,7 +9,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-import com.banking.banking_transaction_system.security.AuthenticatedUser;
+
 import com.banking.banking_transaction_system.service.JwtService;
 
 import jakarta.servlet.FilterChain;
@@ -20,47 +20,51 @@ import jakarta.servlet.http.HttpServletResponse;
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-  private final JwtService jwtService;
+    private final JwtService jwtService;
 
-  public JwtAuthenticationFilter(JwtService jwtService) {
-    this.jwtService = jwtService;
-  }
-
-  @Override
-  protected void doFilterInternal(
-      HttpServletRequest request,
-      HttpServletResponse response,
-      FilterChain filterChain) throws ServletException, IOException {
-
-    String authorizationHeader = request.getHeader("Authorization");
-
-    if (authorizationHeader == null || !authorizationHeader.startsWith("Bearer ")) {
-      filterChain.doFilter(request, response);
-      return;
+    public JwtAuthenticationFilter(JwtService jwtService) {
+        this.jwtService = jwtService;
     }
 
-    String token = authorizationHeader.substring(7);
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain) throws ServletException, IOException {
 
-    try {
-      if (jwtService.isTokenValid(token)) {
+        String authorizationHeader = request.getHeader("Authorization");
 
-        String email = jwtService.extractEmail(token);
-        String role = jwtService.extractRole(token);
-        Long customerId = jwtService.extractCustomerId(token);
+        if (authorizationHeader == null || !authorizationHeader.startsWith("Bearer ")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
 
-        AuthenticatedUser authenticatedUser = new AuthenticatedUser(customerId, email);
+        String token = authorizationHeader.substring(7);
 
-        UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
-            authenticatedUser,
-            null,
-            List.of(new SimpleGrantedAuthority("ROLE_" + role)));
+        try {
+            if (jwtService.isTokenValid(token)) {
 
-        SecurityContextHolder.getContext().setAuthentication(authentication);
-      }
-    } catch (Exception ex) {
-      SecurityContextHolder.clearContext();
+                Long userId = jwtService.extractUserId(token);
+                String email = jwtService.extractEmail(token);
+                String role = jwtService.extractRole(token);
+                Long customerId = jwtService.extractCustomerId(token);
+
+                AuthenticatedUser authenticatedUser =
+                        new AuthenticatedUser(userId, customerId, email);
+
+                UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(
+                                authenticatedUser,
+                                null,
+                                List.of(new SimpleGrantedAuthority("ROLE_" + role))
+                        );
+
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }
+        } catch (Exception ex) {
+            SecurityContextHolder.clearContext();
+        }
+
+        filterChain.doFilter(request, response);
     }
-
-    filterChain.doFilter(request, response);
-  }
 }

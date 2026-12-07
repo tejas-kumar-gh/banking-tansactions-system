@@ -9,6 +9,7 @@ public class AppUser {
     private Long customerId;
     private String passwordHash;
     private String role;
+    private String approvalStatus;
     private LocalDateTime createdAt;
 
     public Long getUserId() {
@@ -41,6 +42,14 @@ public class AppUser {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public String getApprovalStatus() {
+        return approvalStatus;
+    }
+
+    public void setApprovalStatus(String approvalStatus) {
+        this.approvalStatus = approvalStatus;
     }
 
     public LocalDateTime getCreatedAt() {

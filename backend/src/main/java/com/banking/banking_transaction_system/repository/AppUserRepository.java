@@ -29,6 +29,7 @@ public class AppUserRepository {
             user.setCustomerId(rs.getLong("customer_id"));
             user.setPasswordHash(rs.getString("password_hash"));
             user.setRole(rs.getString("role"));
+            user.setApprovalStatus(rs.getString("approval_status"));
             user.setCreatedAt(
                 rs.getTimestamp("created_at").toLocalDateTime()
             );
@@ -40,22 +41,24 @@ public class AppUserRepository {
     public void save(AppUser user) {
         String sql = """
             INSERT INTO app_user
-            (customer_id, password_hash, role)
-            VALUES (?, ?, ?)
+            (customer_id, password_hash, role, approval_status)
+            VALUES (?, ?, ?, ?)
             """;
 
         jdbcTemplate.update(
             sql,
             user.getCustomerId(),
             user.getPasswordHash(),
-            user.getRole()
+            user.getRole(),
+            user.getApprovalStatus()
         );
     }
 
     public Optional<AppUser> findByEmail(String email) {
         String sql = """
             SELECT au.user_id, au.customer_id,
-                   au.password_hash, au.role, au.created_at
+                   au.password_hash, au.role,
+                   au.approval_status, au.created_at
             FROM app_user au
             JOIN customer c ON au.customer_id = c.customer_id
             WHERE c.email = ?

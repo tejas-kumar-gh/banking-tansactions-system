@@ -2,7 +2,7 @@
 package com.banking.banking_transaction_system.exception;
 
 import java.util.Map;
-
+import com.banking.banking_transaction_system.exception.RegistrationNotApprovedException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -121,4 +121,49 @@ public class GlobalExceptionHandler {
                         "message", ex.getMessage()
                 ));
     }
+
+
+@ExceptionHandler(RegistrationNotApprovedException.class)
+public ResponseEntity<Map<String, String>> handleRegistrationNotApproved(
+        RegistrationNotApprovedException ex) {
+
+    return ResponseEntity.status(HttpStatus.FORBIDDEN)
+            .body(Map.of(
+                    "status", ex.getApprovalStatus(),
+                    "message", ex.getMessage()
+            ));
+
+            
+}
+
+
+@ExceptionHandler(RegistrationRequestNotFoundException.class)
+public ResponseEntity<Map<String, String>> handleRegistrationRequestNotFound(
+        RegistrationRequestNotFoundException ex) {
+
+    return ResponseEntity.status(HttpStatus.NOT_FOUND)
+            .body(Map.of(
+                    "status", "NOT_FOUND",
+                    "message", ex.getMessage()
+            ));
+}
+
+@ExceptionHandler(RegistrationAlreadyReviewedException.class)
+public ResponseEntity<Map<String, String>> handleRegistrationAlreadyReviewed(
+        RegistrationAlreadyReviewedException ex) {
+
+    return ResponseEntity.status(HttpStatus.CONFLICT)
+            .body(Map.of(
+                    "status", "CONFLICT",
+                    "message", ex.getMessage()
+            ));
+}
+
+@ExceptionHandler(RegistrationStatusNotFoundException.class)
+public ResponseEntity<Map<String, String>> handleRegistrationStatusNotFound(
+        RegistrationStatusNotFoundException ex) {
+
+    return ResponseEntity.status(HttpStatus.NOT_FOUND)
+            .body(Map.of("message", ex.getMessage()));
+}
 }

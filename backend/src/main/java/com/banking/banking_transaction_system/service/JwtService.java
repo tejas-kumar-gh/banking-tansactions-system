@@ -39,6 +39,7 @@ public class JwtService {
 
         return Jwts.builder()
                 .subject(email)
+                .claim("userId", user.getUserId())
                 .claim("customerId", user.getCustomerId())
                 .claim("role", user.getRole())
                 .issuedAt(now)
@@ -56,23 +57,23 @@ public class JwtService {
                 .getPayload();
     }
 
-    public Long extractCustomerId(String token) {
+    public Long extractUserId(String token) {
+        return extractClaims(token).get("userId", Long.class);
+    }
 
+    public Long extractCustomerId(String token) {
         return extractClaims(token).get("customerId", Long.class);
     }
 
     public String extractEmail(String token) {
-
         return extractClaims(token).getSubject();
     }
 
     public String extractRole(String token) {
-
         return extractClaims(token).get("role", String.class);
     }
 
     public boolean isTokenValid(String token) {
-
         try {
             extractClaims(token);
             return true;

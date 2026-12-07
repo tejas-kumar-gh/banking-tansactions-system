@@ -16,42 +16,43 @@ import com.banking.banking_transaction_system.security.JwtAuthenticationFilter;
 @Configuration
 public class SecurityConfig {
 
-        private final JwtAuthenticationFilter jwtAuthenticationFilter;
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-        public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
-                this.jwtAuthenticationFilter = jwtAuthenticationFilter;
-        }
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
 
-        @Bean
-        public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-                http
-                                .csrf(csrf -> csrf.disable())
-                                .sessionManagement(session -> session
-                                                .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                                .exceptionHandling(exception -> exception.authenticationEntryPoint(
-                                                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
-                                
-.authorizeHttpRequests(auth -> auth
-        .requestMatchers(HttpMethod.POST,
-                "/api/auth/register",
-                "/api/auth/login")
-        .permitAll()
-        .requestMatchers("/api/health/**").permitAll()
-        .requestMatchers(HttpMethod.PATCH, "/api/accounts/*/status")
-        .hasRole("ADMIN")
-        .requestMatchers("/api/admin/dashboard/**")
-.hasRole("ADMIN")
-        .requestMatchers("/api/admin/reports/**")
-        .hasRole("ADMIN")
-        .requestMatchers("/api/admin/customers/**")
-.hasRole("ADMIN")
-        .anyRequest().authenticated())
+        http
+            .csrf(csrf -> csrf.disable())
+            .sessionManagement(session -> session
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .exceptionHandling(exception -> exception.authenticationEntryPoint(
+                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.POST,
+                    "/api/auth/register",
+                    "/api/auth/login",
+                    "/api/auth/registration/status")
+                .permitAll()
+                .requestMatchers("/api/health/**").permitAll()
+                .requestMatchers(HttpMethod.PATCH, "/api/accounts/*/status")
+                .hasRole("ADMIN")
+                .requestMatchers("/api/admin/dashboard/**")
+                .hasRole("ADMIN")
+                .requestMatchers("/api/admin/reports/**")
+                .hasRole("ADMIN")
+                .requestMatchers("/api/admin/customers/**")
+                .hasRole("ADMIN")
+                .requestMatchers("/api/admin/registrations/**")
+                .hasRole("ADMIN")
+                .anyRequest().authenticated())
+            .addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class);
 
-                                .addFilterBefore(
-                                                jwtAuthenticationFilter,
-                                                UsernamePasswordAuthenticationFilter.class);
-
-                return http.build();
-        }
+        return http.build();
+    }
 }

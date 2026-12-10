@@ -23,6 +23,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 import com.banking.banking_transaction_system.service.TransactionService;
 
+/**
+ * Concurrency integration test verifying that pessimistic row locking prevents
+ * simultaneous withdrawals from overdrawing an account.
+ */
 @SpringBootTest
 class TransactionConcurrencyTest {
 
@@ -88,6 +92,7 @@ class TransactionConcurrencyTest {
         BigDecimal amount1 = new BigDecimal("7000");
         BigDecimal amount2 = new BigDecimal("5000");
 
+        // Use two latches so both worker threads contend on the same account at the exact same instant.
         ExecutorService executor = Executors.newFixedThreadPool(2);
         CountDownLatch ready = new CountDownLatch(2);
         CountDownLatch start = new CountDownLatch(1);

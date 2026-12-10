@@ -1,6 +1,9 @@
 
 package com.banking.banking_transaction_system.dto;
 
+/**
+ * Request payload submitted when a prospective customer applies for an account.
+ */
 public class RegisterRequest {
 
     private String fullName;

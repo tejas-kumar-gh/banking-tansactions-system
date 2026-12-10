@@ -9,12 +9,14 @@ import SkeletonLoader from '../../components/common/SkeletonLoader';
 import StatusBadge from '../../components/common/StatusBadge';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
+// Customer profile page displaying JWT identity claims and a live account balance summary.
 export default function ProfilePage() {
   const { user } = useAuth();
   const { notify } = useNotification();
   const [accounts, setAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Load accounts with an unmount guard so async updates never run after navigation away.
   useEffect(() => {
     let active = true;
     async function load() {

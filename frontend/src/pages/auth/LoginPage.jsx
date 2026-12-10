@@ -11,6 +11,7 @@ import InputField from '../../components/common/InputField';
 import PrimaryButton from '../../components/common/PrimaryButton';
 import { BrandLogo } from '../../components/layout/Sidebar';
 
+// Customer and admin sign-in page handling JWT authentication and pending/rejected approval 403 states.
 export default function LoginPage() {
   const { isAuthenticated, isAdmin, login } = useAuth();
   const { notify } = useNotification();
@@ -43,6 +44,7 @@ export default function LoginPage() {
     return Object.keys(nextErrors).length === 0;
   };
 
+  // Validates credentials and routes users based on role, surfacing 403 approval status feedback.
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (loading || !validate()) return;

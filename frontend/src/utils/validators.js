@@ -1,3 +1,4 @@
+// Client-side form field validators returning an error string or empty string when valid.
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateEmail(email) {

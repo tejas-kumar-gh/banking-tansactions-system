@@ -11,6 +11,10 @@ import com.banking.banking_transaction_system.exception.CustomerNotFoundExceptio
 import com.banking.banking_transaction_system.model.Account;
 import com.banking.banking_transaction_system.repository.AccountRepository;
 
+/**
+ * Service managing customer bank account creation, administrative status transitions,
+ * and ownership checks.
+ */
 @Service
 public class AccountService {
 
@@ -23,6 +27,9 @@ public class AccountService {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    /**
+     * Creates a new {@code ACTIVE} account for an existing customer with a non-negative initial balance.
+     */
     @Transactional
     public Account createAccount(Long customerId, BigDecimal initialBalance) {
 
@@ -30,6 +37,7 @@ public class AccountService {
             throw new IllegalArgumentException("Initial balance cannot be negative");
         }
 
+        // Verify the customer exists before generating and persisting an account.
         String customerSql = """
                 SELECT COUNT(*)
                 FROM customer
@@ -59,6 +67,10 @@ public class AccountService {
         return accountRepository.save(account);
     }
 
+    /**
+     * Locks the target account row, updates its lifecycle status ({@code ACTIVE},
+     * {@code INACTIVE}, or {@code BLOCKED}), and appends an audit entry to {@code account_status_history}.
+     */
     @Transactional
 public void updateAccountStatus(
         String accountNumber,
@@ -81,6 +93,7 @@ public void updateAccountStatus(
         throw new IllegalArgumentException("Reason is required");
     }
 
+    // Lock the account row so concurrent transactions cannot observe or modify a stale status.
     Account account = accountRepository
             .findByAccountNumberForUpdate(accountNumber)
             .orElseThrow(() -> new AccountNotFoundException(
@@ -104,6 +117,7 @@ public void updateAccountStatus(
             newStatus,
             account.getAccountId());
 
+    // Record the status transition and admin reason for compliance auditing.
     String historySql = """
             INSERT INTO account_status_history
             (account_id, previous_status, new_status, reason)
@@ -118,11 +132,18 @@ public void updateAccountStatus(
             reason);
 }
 
+/**
+ * Lists all bank accounts owned by the authenticated customer.
+ */
 public List<Account> getMyAccounts(Long customerId) {
 
     return accountRepository.findByCustomerId(customerId);
 }
 
+/**
+ * Verifies that {@code accountNumber} belongs to {@code customerId}, throwing
+ * {@link org.springframework.security.access.AccessDeniedException} otherwise.
+ */
 public void validateAccountOwnership(String accountNumber, Long customerId) {
 
     Account account = accountRepository

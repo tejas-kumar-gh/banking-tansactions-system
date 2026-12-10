@@ -6,6 +6,7 @@ import { formatInteger, formatMs, formatTps, hasNumericValue } from './formatMet
 
 const TARGET_WORKER_COUNTS = [1, 5, 10, 20];
 
+// Side-by-side comparison table highlighting highest TPS and lowest latency across worker counts.
 export default function WorkerComparisonTable({ comparisons, loading, selectedWorkers }) {
   const recordedWorkerSet = new Set(
     comparisons

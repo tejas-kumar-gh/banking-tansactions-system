@@ -5,6 +5,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * Public health-check controller verifying live connectivity to the MySQL database.
+ */
 @RestController
 public class DatabaseConnectionController {
 
@@ -14,6 +17,9 @@ public class DatabaseConnectionController {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    /**
+     * Executes a lightweight {@code SELECT 1} probe and returns database status metadata.
+     */
     @GetMapping("/api/health/db")
 
     

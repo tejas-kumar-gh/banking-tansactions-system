@@ -28,6 +28,7 @@ const TYPE_CONFIG = {
   },
 };
 
+// Renders the floating stack of global toast notifications from NotificationContext.
 export default function CustomNotification() {
   const { notifications, dismissNotification } = useNotification();
 

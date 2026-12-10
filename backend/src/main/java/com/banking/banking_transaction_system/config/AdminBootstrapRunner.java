@@ -13,6 +13,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Startup runner that seeds the initial administrator account when
+ * {@code banking.admin.bootstrap.enabled} is set to {@code true}.
+ */
 @Component
 @ConditionalOnProperty(
         name = "banking.admin.bootstrap.enabled",
@@ -46,10 +50,14 @@ public class AdminBootstrapRunner implements CommandLineRunner {
         this.passwordEncoder = passwordEncoder;
     }
 
+    /**
+     * Creates the initial admin customer and {@code app_user} credentials idempotently.
+     */
     @Override
     @Transactional
     public void run(String... args) {
 
+        // Enforce minimum password length before creating privileged bootstrap credentials.
         if (adminPassword == null || adminPassword.length() < 12) {
             throw new IllegalArgumentException(
                     "Admin password must contain at least 12 characters"
@@ -64,6 +72,7 @@ public class AdminBootstrapRunner implements CommandLineRunner {
 
         Long customerId;
 
+        // Reuse an existing customer row if present so repeated startups stay idempotent.
         if (customerIds.isEmpty()) {
 
             String insertCustomerSql = """
@@ -94,6 +103,7 @@ public class AdminBootstrapRunner implements CommandLineRunner {
                 customerId
         );
 
+        // Skip user creation if login credentials already exist for this admin customer.
         if (existingUser != null && existingUser > 0) {
             logger.info(
                     "Admin application user already exists. Skipping bootstrap."
@@ -101,6 +111,7 @@ public class AdminBootstrapRunner implements CommandLineRunner {
             return;
         }
 
+        // Store only the BCrypt hash rather than the plaintext environment password.
         String passwordHash = passwordEncoder.encode(adminPassword);
 
         String insertUserSql = """

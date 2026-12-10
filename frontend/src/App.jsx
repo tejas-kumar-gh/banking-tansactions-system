@@ -29,6 +29,7 @@ import RegistrationApprovalsPage from './pages/admin/RegistrationApprovalsPage';
 import ReportsPage from './pages/admin/ReportsPage';
 import TransactionMonitoringPage from './pages/admin/TransactionMonitoringPage';
 
+// Redirects visitors at "/" to login or their role-appropriate dashboard once session restores.
 function RootRedirect() {
   const { isAuthenticated, isAdmin, initializing } = useAuth();
 
@@ -43,6 +44,7 @@ function RootRedirect() {
   return <Navigate to={isAdmin ? '/admin/dashboard' : '/dashboard'} replace />;
 }
 
+// Root application component configuring providers, notifications, and role-guarded routes.
 export default function App() {
   return (
     <NotificationProvider>

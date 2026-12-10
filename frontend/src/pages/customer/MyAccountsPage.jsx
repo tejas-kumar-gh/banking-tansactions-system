@@ -12,6 +12,7 @@ import AccountCard from '../../components/dashboard/AccountCard';
 import CreateAccountForm from '../../components/forms/CreateAccountForm';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
+// Customer account directory combining new account creation with quick links to deposit, withdraw, and history.
 export default function MyAccountsPage() {
   const { user } = useAuth();
   const { notify } = useNotification();

@@ -4,6 +4,7 @@ import EmptyState from '../../common/EmptyState';
 import GlassCard from '../../common/GlassCard';
 import StatusBadge from '../../common/StatusBadge';
 
+// Displays the grid of bank accounts belonging to a customer in the admin detail view.
 export default function CustomerAccounts({ accounts = [] }) {
   return (
     <GlassCard padding="p-6" className="space-y-4">

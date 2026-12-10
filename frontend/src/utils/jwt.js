@@ -29,6 +29,7 @@ export function decodeJwt(token) {
   }
 }
 
+// Checks whether a JWT is malformed or past its exp claim (in seconds).
 export function isTokenExpired(token) {
   const claims = decodeJwt(token);
   if (!claims || !claims.exp) {

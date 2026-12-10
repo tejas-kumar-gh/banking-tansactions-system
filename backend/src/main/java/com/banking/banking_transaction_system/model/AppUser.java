@@ -3,6 +3,10 @@ package com.banking.banking_transaction_system.model;
 
 import java.time.LocalDateTime;
 
+/**
+ * Application authentication account storing hashed credentials, role ({@code CUSTOMER}
+ * or {@code ADMIN}), and registration approval state.
+ */
 public class AppUser {
 
     private Long userId;

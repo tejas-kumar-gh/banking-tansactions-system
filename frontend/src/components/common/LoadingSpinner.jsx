@@ -1,5 +1,6 @@
 import { Loader2 } from 'lucide-react';
 
+// Inline or full-screen loading indicator shown during session bootstrap or data fetches.
 export default function LoadingSpinner({ label = 'Loading...', fullScreen = false }) {
   if (fullScreen) {
     return (

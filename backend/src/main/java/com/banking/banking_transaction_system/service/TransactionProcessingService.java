@@ -13,6 +13,11 @@ import org.springframework.stereotype.Service;
 
 import com.banking.banking_transaction_system.model.Account;
 
+/**
+ * Asynchronous orchestration layer that dispatches banking transactions onto a
+ * bounded {@link ExecutorService}, tracks per-task duration, and classifies outcomes
+ * for {@link PerformanceMetricsCollector}.
+ */
 @Service
 public class TransactionProcessingService {
 
@@ -30,6 +35,7 @@ public class TransactionProcessingService {
         this.metricsCollector = metricsCollector;
     }
 
+    // Executes a transactional task asynchronously on the supplied pool and records outcome metrics.
     private <T> CompletableFuture<T> submit(
             Supplier<T> task,
             ExecutorService executor) {
@@ -55,6 +61,7 @@ public class TransactionProcessingService {
                 long duration = System.nanoTime() - startTime;
                 String exceptionName = ex.getClass().getSimpleName();
 
+                // Separate business rejections (e.g., insufficient funds) from invalid inputs and system errors.
                 if (exceptionName.equals("InsufficientBalanceException")) {
                     metricsCollector.recordBusinessFailure(duration);
 
@@ -84,15 +91,22 @@ public class TransactionProcessingService {
         return submit(task, transactionExecutor);
     }
 
+    /**
+     * Submits an asynchronous deposit on the shared {@code transactionExecutor} pool.
+     */
     public CompletableFuture<Account> processDeposit(
             String accountNumber, BigDecimal amount, Long customerId) {
 
+        // Generate a fresh idempotency key per async submission.
         String idempotencyKey = UUID.randomUUID().toString();
 
         return submit(() -> transactionService.deposit(
                 accountNumber, amount, idempotencyKey, customerId));
     }
 
+    /**
+     * Submits an asynchronous deposit onto a custom {@link ExecutorService} (used by benchmarks).
+     */
     public CompletableFuture<Account> processDeposit(
             String accountNumber,
             BigDecimal amount,
@@ -105,6 +119,9 @@ public class TransactionProcessingService {
                 accountNumber, amount, idempotencyKey, customerId), executor);
     }
 
+    /**
+     * Submits an asynchronous withdrawal onto the shared {@code transactionExecutor} pool.
+     */
     public CompletableFuture<Account> processWithdrawal(
             String accountNumber, BigDecimal amount, Long customerId) {
 
@@ -114,6 +131,9 @@ public class TransactionProcessingService {
                 accountNumber, amount, idempotencyKey, customerId));
     }
 
+    /**
+     * Submits an asynchronous fund transfer onto the shared {@code transactionExecutor} pool.
+     */
     public CompletableFuture<Map<String, Account>> processTransfer(
             String fromAccountNumber,
             String toAccountNumber,

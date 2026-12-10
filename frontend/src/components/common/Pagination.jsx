@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import PrimaryButton from './PrimaryButton';
 
+// Page navigation bar supporting both known-total and cursor/page-size boundary pagination.
 export default function Pagination({
   page = 0,
   pageSize = 20,

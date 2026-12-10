@@ -7,6 +7,9 @@ import org.springframework.stereotype.Repository;
 
 import com.banking.banking_transaction_system.dto.AdminCustomerAccountDTO;
 
+/**
+ * JDBC repository providing joined customer-and-account queries for the admin portal.
+ */
 @Repository
 public class AdminCustomerRepository {
 
@@ -16,6 +19,10 @@ public class AdminCustomerRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    /**
+     * Fetches all customers left-joined with their accounts so customers without
+     * accounts are still included in the administrative view.
+     */
     public List<AdminCustomerAccountDTO> findAllCustomersWithAccounts() {
 
         String sql = """
@@ -48,6 +55,9 @@ public class AdminCustomerRepository {
         );
     }
 
+    /**
+     * Fetches profile and account rows for a single customer ID.
+     */
     public List<AdminCustomerAccountDTO> findCustomerWithAccounts(
             Long customerId) {
 

@@ -9,6 +9,10 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+/**
+ * Centralized REST exception handler that maps domain and security exceptions
+ * to consistent JSON error payloads and HTTP status codes.
+ */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

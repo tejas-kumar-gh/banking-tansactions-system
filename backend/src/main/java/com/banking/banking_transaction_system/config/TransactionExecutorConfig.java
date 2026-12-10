@@ -12,6 +12,10 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Configures the bounded {@link ExecutorService} thread pool used to process
+ * banking transactions concurrently without exhausting system resources.
+ */
 @Configuration
 public class TransactionExecutorConfig {
 
@@ -21,17 +25,23 @@ public class TransactionExecutorConfig {
     @Value("${banking.executor.queue-capacity:1000}")
     private int queueCapacity;
 
+    /**
+     * Creates a fixed-size thread pool backed by a bounded queue and {@code CallerRunsPolicy}
+     * backpressure, gracefully shut down when the Spring context closes.
+     */
     @Bean(name = "transactionExecutor", destroyMethod = "shutdown")
     public ExecutorService transactionExecutor() {
 
         AtomicInteger threadNumber = new AtomicInteger(1);
 
+        // Assign descriptive thread names to aid log tracing and concurrency diagnostics.
         ThreadFactory threadFactory = task ->
                 new Thread(
                         task,
                         "bank-transaction-" + threadNumber.getAndIncrement()
                 );
 
+        // Use CallerRunsPolicy so queue saturation applies backpressure to the caller instead of dropping tasks.
         return new ThreadPoolExecutor(
                 workerCount,
                 workerCount,

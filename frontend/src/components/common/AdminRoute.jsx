@@ -2,6 +2,7 @@ import { Navigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import LoadingSpinner from './LoadingSpinner';
 
+// Route guard restricting access to authenticated users with the ADMIN role.
 export default function AdminRoute({ children }) {
   const { isAuthenticated, isAdmin, initializing } = useAuth();
 

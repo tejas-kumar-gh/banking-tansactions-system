@@ -33,6 +33,7 @@ function formatCount(value) {
   return new Intl.NumberFormat('en-US').format(num);
 }
 
+// Admin overview dashboard displaying system-wide KPIs and admin-owned account breakdowns.
 export default function AdminDashboard() {
   const { notify } = useNotification();
 
@@ -43,6 +44,7 @@ export default function AdminDashboard() {
   const [myAccounts, setMyAccounts] = useState([]);
   const [accountsLoading, setAccountsLoading] = useState(true);
 
+  // Fetches global customer, account, and transaction counts for the KPI cards.
   const loadSummary = useCallback(async () => {
     setSummaryLoading(true);
     setSummaryError('');

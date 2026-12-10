@@ -1,5 +1,6 @@
 import SkeletonLoader from './SkeletonLoader';
 
+// Accessible skeleton placeholder supporting rows, table, and profile layout variants.
 export default function LoadingState({
   variant = 'rows',
   rows = 5,

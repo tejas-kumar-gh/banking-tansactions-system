@@ -5,6 +5,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { useNotification } from '../../hooks/useNotification';
 import StatusBadge from '../common/StatusBadge';
 
+// Sticky top navigation bar with transaction ID quick-search, alert popover, and profile menu.
 export default function Navbar({ title, onOpenSidebar, onLogout }) {
   const { user, isAdmin } = useAuth();
   const { notifications, dismissNotification } = useNotification();
@@ -17,6 +18,7 @@ export default function Navbar({ title, onOpenSidebar, onLogout }) {
   const notifRef = useRef(null);
   const profileRef = useRef(null);
 
+  // Close notification and profile popovers when clicking outside their DOM containers.
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (notifRef.current && !notifRef.current.contains(event.target)) {

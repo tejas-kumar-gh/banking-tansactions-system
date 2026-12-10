@@ -1,5 +1,8 @@
 package com.banking.banking_transaction_system.dto;
 
+/**
+ * Authentication response returning the signed JWT, token scheme, and linked customer ID.
+ */
 public class LoginResponse {
 
     private String token;

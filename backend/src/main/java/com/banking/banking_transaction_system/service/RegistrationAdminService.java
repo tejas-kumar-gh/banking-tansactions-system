@@ -13,6 +13,10 @@ import com.banking.banking_transaction_system.exception.RegistrationAlreadyRevie
 import com.banking.banking_transaction_system.exception.RegistrationRequestNotFoundException;
 import com.banking.banking_transaction_system.repository.RegistrationRequestRepository;
 
+/**
+ * Service handling administrative review of pending customer registration requests
+ * (listing, approval, and rejection with mandatory reason).
+ */
 @Service
 public class RegistrationAdminService {
 
@@ -24,10 +28,16 @@ public class RegistrationAdminService {
         this.registrationRequestRepository = registrationRequestRepository;
     }
 
+    /**
+     * Returns all pending customer registration requests awaiting admin action.
+     */
     public List<RegistrationApprovalResponse> getPendingRegistrations() {
         return registrationRequestRepository.findPendingRequests();
     }
 
+    /**
+     * Approves a pending registration request and enables customer login.
+     */
     @Transactional
     public RegistrationReviewResponse approveRegistration(
             Long requestId,
@@ -41,6 +51,10 @@ public class RegistrationAdminService {
         );
     }
 
+    /**
+     * Rejects a pending registration request after validating that a non-blank
+     * rejection reason (up to 500 characters) is provided.
+     */
     @Transactional
     public RegistrationReviewResponse rejectRegistration(
             Long requestId,
@@ -69,6 +83,7 @@ public class RegistrationAdminService {
         );
     }
 
+    // Atomically updates both registration_request and app_user so login access stays consistent.
     private RegistrationReviewResponse reviewRegistration(
             Long requestId,
             Long adminUserId,
@@ -83,6 +98,7 @@ public class RegistrationAdminService {
                         rejectionReason
                 );
 
+        // Distinguish between a missing request ID and an already-reviewed request.
         if (updatedRequests == 0) {
 
             if (!registrationRequestRepository.existsById(requestId)) {

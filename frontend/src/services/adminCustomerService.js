@@ -61,11 +61,13 @@ export function groupCustomerAccounts(rows) {
   return Array.from(customerMap.values()).map(({ _accountNumbers, ...customer }) => customer);
 }
 
+// Fetches all customers with their nested accounts for the admin customer directory.
 export async function getAllAdminCustomers() {
   const response = await api.get('/api/admin/customers');
   return groupCustomerAccounts(response.data);
 }
 
+// Fetches a single customer profile and account list by customerId.
 export async function getAdminCustomerById(customerId) {
   const response = await api.get(
     `/api/admin/customers/${encodeURIComponent(String(customerId).trim())}`
@@ -77,10 +79,12 @@ export async function getAdminCustomerById(customerId) {
   return grouped[0];
 }
 
+// Searches customers by name or email keyword via the admin reports endpoint.
 export async function searchAdminCustomers(keyword) {
   return searchReportCustomers(keyword);
 }
 
+// Fetches paginated transaction history for a specific customer in the admin view.
 export async function getAdminCustomerTransactions(customerId, page = 0, size = 20) {
   return getCustomerTransactionHistoryReport(customerId, page, size);
 }

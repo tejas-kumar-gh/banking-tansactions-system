@@ -1,6 +1,10 @@
 
 package com.banking.banking_transaction_system.dto;
 
+/**
+ * Registration submission response containing the initial approval status and a
+ * lookup token for tracking review progress.
+ */
 public class RegisterResponse {
 
     private final String message;

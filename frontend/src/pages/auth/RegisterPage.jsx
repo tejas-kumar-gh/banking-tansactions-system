@@ -24,6 +24,7 @@ import InputField from '../../components/common/InputField';
 import PrimaryButton from '../../components/common/PrimaryButton';
 import { BrandLogo } from '../../components/layout/Sidebar';
 
+// Customer registration page submitting new accounts for admin approval and displaying the status token.
 export default function RegisterPage() {
   const { isAuthenticated, isAdmin, register } = useAuth();
   const { notify } = useNotification();
@@ -87,6 +88,7 @@ export default function RegisterPage() {
     return Object.keys(nextErrors).length === 0;
   };
 
+  // Validates registration fields, submits the application, and persists the returned status token.
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (loading || !validate()) return;

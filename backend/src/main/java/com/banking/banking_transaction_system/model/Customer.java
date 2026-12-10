@@ -1,5 +1,8 @@
 package com.banking.banking_transaction_system.model;
 
+/**
+ * Domain model representing a banking customer's core profile information.
+ */
 public class Customer {
 
     private Long customerId;

@@ -1,5 +1,6 @@
 import GlassCard from '../common/GlassCard';
 
+// Summary KPI card used on customer and admin dashboards.
 export default function StatCard({
   label,
   value,

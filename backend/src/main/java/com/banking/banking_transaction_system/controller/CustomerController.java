@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.banking.banking_transaction_system.model.Customer;
 import com.banking.banking_transaction_system.service.CustomerService;
 
+/**
+ * REST controller for creating customer records directly under {@code /api/customers}.
+ */
 @RestController
 @RequestMapping("/api/customers")
 
@@ -20,6 +23,9 @@ public class CustomerController {
         this.customerService = customerService;
     }
 
+    /**
+     * Persists a new customer record and returns HTTP 201 Created.
+     */
     @PostMapping
     public ResponseEntity<Customer> createCustomer(
             @RequestBody Customer customer) {

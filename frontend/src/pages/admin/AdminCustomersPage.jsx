@@ -29,6 +29,7 @@ import DashboardLayout from '../../components/layout/DashboardLayout';
 
 const PAGE_SIZE = 10;
 
+// Admin customer directory featuring debounced search, status filtering, and client-side pagination.
 export default function AdminCustomersPage() {
   const navigate = useNavigate();
   const { notify } = useNotification();
@@ -74,6 +75,8 @@ export default function AdminCustomersPage() {
     return map;
   }, [customers]);
 
+  // Debounced search (300ms) combining backend name/email results with local ID/phone/account matches;
+  // latestSearchIdRef prevents stale responses from overwriting newer searches.
   useEffect(() => {
     const trimmed = keyword.trim();
     if (!trimmed) {
@@ -169,6 +172,7 @@ export default function AdminCustomersPage() {
     );
   }, [customers, keyword, searchResults, statusFilter]);
 
+  // Reset to the first page whenever the search keyword or status filter changes.
   useEffect(() => {
     setPage(0);
   }, [keyword, statusFilter]);

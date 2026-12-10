@@ -15,6 +15,7 @@ import PerformanceHistoryTable from '../../components/performance/PerformanceHis
 import TestConfigCard from '../../components/performance/TestConfigCard';
 import WorkerComparisonTable from '../../components/performance/WorkerComparisonTable';
 
+// Primary admin benchmarking console for configuring worker counts (1/5/10/20) and comparing TPS scaling.
 export default function PerformanceTestingPage() {
   const [transactionCount, setTransactionCount] = useState('50000');
   const [selectedWorkers, setSelectedWorkers] = useState(5);
@@ -63,6 +64,7 @@ export default function PerformanceTestingPage() {
     }
   };
 
+  // Validates workload size, prevents duplicate submissions via submittingRef, and refreshes results after completion.
   const handleRunTest = async (e) => {
     e.preventDefault();
     if (submittingRef.current || isRunning) {

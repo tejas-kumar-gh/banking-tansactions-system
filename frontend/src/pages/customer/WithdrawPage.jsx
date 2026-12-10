@@ -19,6 +19,7 @@ import SkeletonLoader from '../../components/common/SkeletonLoader';
 import StatusBadge from '../../components/common/StatusBadge';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
+// Customer withdrawal page validating active status and balance via confirmation dialog and Idempotency-Key.
 export default function WithdrawPage() {
   const [searchParams] = useSearchParams();
   const { notify } = useNotification();
@@ -56,6 +57,7 @@ export default function WithdrawPage() {
 
   const selectedAccount = accounts.find((a) => a.accountNumber === accountNumber);
 
+  // Validate withdrawal inputs and generate an Idempotency-Key before confirmation.
   const handleReview = (e) => {
     e.preventDefault();
     if (submitting) return;
@@ -74,6 +76,7 @@ export default function WithdrawPage() {
     setConfirmOpen(true);
   };
 
+  // Submits the idempotent withdrawal and updates local account balance on success.
   const handleConfirmWithdraw = async () => {
     if (submitting) return;
     setSubmitting(true);

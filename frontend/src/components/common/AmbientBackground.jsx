@@ -1,3 +1,4 @@
+// Renders the fixed neutral page backdrop behind application layouts.
 export default function AmbientBackground() {
   return (
     <div

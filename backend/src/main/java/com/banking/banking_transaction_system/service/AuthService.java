@@ -26,6 +26,10 @@ import com.banking.banking_transaction_system.repository.AppUserRepository;
 import com.banking.banking_transaction_system.repository.CustomerRepository;
 import com.banking.banking_transaction_system.repository.RegistrationRequestRepository;
 
+/**
+ * Handles customer self-registration (creating pending approval records and status
+ * tokens) and credential authentication for JWT issuance.
+ */
 @Service
 public class AuthService {
 
@@ -51,6 +55,10 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
+    /**
+     * Registers a new customer in {@code PENDING} approval state and returns an
+     * opaque status-tracking token while persisting only its SHA-256 hash.
+     */
     @Transactional
     public RegisterResponse register(RegisterRequest request) {
 
@@ -76,6 +84,7 @@ public class AuthService {
 
             Customer savedCustomer = customerRepository.save(customer);
 
+            // Create the login user in PENDING state so login stays blocked until admin approval.
             AppUser user = new AppUser();
             user.setCustomerId(savedCustomer.getCustomerId());
             user.setPasswordHash(
@@ -86,6 +95,7 @@ public class AuthService {
 
             appUserRepository.save(user);
 
+            // Generate a one-time status token for the applicant and store only its hash in DB.
             String statusToken = generateStatusToken();
             String statusTokenHash = hashToken(statusToken);
 
@@ -108,6 +118,9 @@ public class AuthService {
     }
 
 
+/**
+ * Authenticates credentials, verifies customer approval status, and issues a Bearer JWT.
+ */
 public LoginResponse login(LoginRequest request) {
 
     if (request.getEmail() == null || request.getEmail().isBlank()
@@ -131,6 +144,7 @@ public LoginResponse login(LoginRequest request) {
         );
     }
 
+    // Enforce admin approval for customer logins while allowing bootstrap admins directly.
     if ("CUSTOMER".equals(user.getRole())
             && !"APPROVED".equals(user.getApprovalStatus())) {
 
@@ -164,6 +178,7 @@ public LoginResponse login(LoginRequest request) {
 }
 
 
+    // Generate 256 bits of cryptographic randomness for public registration status lookup.
     private String generateStatusToken() {
 
         byte[] tokenBytes = new byte[32];
@@ -174,6 +189,7 @@ public LoginResponse login(LoginRequest request) {
                 .encodeToString(tokenBytes);
     }
 
+    // Hash tokens with SHA-256 so database leaks cannot expose raw lookup tokens.
     private String hashToken(String token) {
 
         try {

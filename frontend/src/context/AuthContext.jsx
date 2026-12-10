@@ -10,6 +10,7 @@ export const AuthContext = createContext(null);
 const SESSION_TOKEN_KEY = 'aetherbank_jwt';
 const SESSION_PROFILE_KEY = 'aetherbank_profile_cache';
 
+// Extracts user identity, role, and expiry from the JWT and merges cached registration profile fields.
 function buildUserFromToken(token, fallbackCustomerId = null) {
   const claims = decodeJwt(token);
   if (!claims) {
@@ -39,6 +40,7 @@ function buildUserFromToken(token, fallbackCustomerId = null) {
   };
 }
 
+// Manages JWT authentication state, sessionStorage persistence, and global 401 session handling.
 export function AuthProvider({ children }) {
   const notificationCtx = useContext(NotificationContext);
   const [user, setUser] = useState(null);
@@ -50,6 +52,7 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
+  // Restore a valid, non-expired JWT from sessionStorage on initial page load.
   useEffect(() => {
     try {
       const storedToken = sessionStorage.getItem(SESSION_TOKEN_KEY);
@@ -69,6 +72,7 @@ export function AuthProvider({ children }) {
     }
   }, [clearSession]);
 
+  // Register a global handler so Axios 401 responses clear the expired session automatically.
   useEffect(() => {
     setUnauthorizedHandler(() => {
       clearSession();
@@ -83,6 +87,7 @@ export function AuthProvider({ children }) {
     return () => setUnauthorizedHandler(null);
   }, [clearSession, notificationCtx]);
 
+  // Authenticates credentials, validates token expiry, and hydrates session state.
   const login = useCallback(async ({ email, password }) => {
     const data = await loginUser({ email, password });
     const token = data?.token;
@@ -103,6 +108,7 @@ export function AuthProvider({ children }) {
     return parsedUser;
   }, []);
 
+  // Submits a registration request and preserves the returned status token for polling.
   const register = useCallback(async ({ fullName, email, phone, password }) => {
     const registrationResponse = await registerUser({ fullName, email, phone, password });
 

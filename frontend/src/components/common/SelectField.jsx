@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 
+// Controlled dropdown select input with label, placeholder, and validation error messaging.
 export default function SelectField({
   label,
   id,

@@ -1,3 +1,4 @@
+// Animated pulse skeleton rows displayed while async content is loading.
 export default function SkeletonLoader({ rows = 3, className = '' }) {
   return (
     <div className={`space-y-3 ${className}`}>

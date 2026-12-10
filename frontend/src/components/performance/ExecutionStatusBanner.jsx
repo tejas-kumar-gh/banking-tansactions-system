@@ -2,6 +2,7 @@ import { AlertTriangle, CheckCircle2, Loader2, X } from 'lucide-react';
 import GlassCard from '../common/GlassCard';
 import { formatInteger, formatMs, formatTps, hasNumericValue } from './formatMetric';
 
+// Displays live benchmark progress, execution errors, or immediate server-returned performance metrics.
 export default function ExecutionStatusBanner({
   isRunning,
   runningTransactionCount,

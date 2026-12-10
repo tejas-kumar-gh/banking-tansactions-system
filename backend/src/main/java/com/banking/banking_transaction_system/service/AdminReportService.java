@@ -14,6 +14,10 @@ import com.banking.banking_transaction_system.model.reports.HighActivityAccountR
 import com.banking.banking_transaction_system.model.reports.TopAccountReport;
 import com.banking.banking_transaction_system.repository.AdminReportRepository;
 
+/**
+ * Service layer validating parameters and delegating analytical report queries
+ * to {@link AdminReportRepository}.
+ */
 @Service
 public class AdminReportService {
 
@@ -24,19 +28,31 @@ public class AdminReportService {
         this.adminReportRepository = adminReportRepository;
     }
 
+    /**
+     * Retrieves the top 10 accounts by successful transaction count and volume.
+     */
     public List<TopAccountReport> getTopAccounts() {
         return adminReportRepository.findTopAccounts();
     }
 
+/**
+ * Retrieves failure counts grouped by failure reason and error category.
+ */
 public List<FailedTransactionReport> getFailedTransactionsByReason() {
     return adminReportRepository.findFailedTransactionsByReason();
 }
 
+/**
+ * Retrieves daily deposit, withdrawal, and transfer volume totals.
+ */
 public List<DailyTransactionReport> getDailyTransactionAmounts() {
     return adminReportRepository.findDailyTransactionAmounts();
 }
 
 
+/**
+ * Returns accounts exceeding {@code threshold} successful transactions after validating non-negativity.
+ */
 public List<HighActivityAccountReport> getHighActivityAccounts(
         long threshold) {
 
@@ -49,6 +65,9 @@ public List<HighActivityAccountReport> getHighActivityAccounts(
 }
 
 
+/**
+ * Searches customers by partial name or email keyword.
+ */
 public List<CustomerSearchResult> searchCustomers(String keyword) {
 
     if (keyword == null || keyword.isBlank()) {
@@ -59,6 +78,9 @@ public List<CustomerSearchResult> searchCustomers(String keyword) {
     return adminReportRepository.searchCustomers(keyword);
 }
 
+/**
+ * Fetches paginated transaction reports for a specific customer after validating pagination bounds.
+ */
 public List<CustomerTransactionReport> getCustomerTransactionHistory(
         Long customerId, int page, int size) {
 
@@ -75,6 +97,9 @@ public List<CustomerTransactionReport> getCustomerTransactionHistory(
             customerId, page, size);
 }
 
+/**
+ * Aggregates high-level customer, account, and transaction counts for the admin dashboard.
+ */
 public AdminDashboardSummaryDTO getDashboardSummary() {
 
     return new AdminDashboardSummaryDTO(

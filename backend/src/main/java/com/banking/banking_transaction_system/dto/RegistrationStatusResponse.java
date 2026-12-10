@@ -2,6 +2,9 @@ package com.banking.banking_transaction_system.dto;
 
 import java.time.LocalDateTime;
 
+/**
+ * Public registration status details returned to an applicant checking their review outcome.
+ */
 public class RegistrationStatusResponse {
 
     private final String status;

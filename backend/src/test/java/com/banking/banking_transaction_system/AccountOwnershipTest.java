@@ -17,6 +17,10 @@ import org.springframework.security.access.AccessDeniedException;
 
 import com.banking.banking_transaction_system.service.TransactionService;
 
+/**
+ * Integration tests verifying that customers cannot deposit to, withdraw from,
+ * transfer from, or view history of accounts owned by another customer.
+ */
 @SpringBootTest
 class AccountOwnershipTest {
 

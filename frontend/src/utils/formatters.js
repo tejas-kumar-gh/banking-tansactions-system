@@ -1,3 +1,4 @@
+// Formats numeric balances as USD currency strings.
 export function formatCurrency(amount) {
   if (amount === null || amount === undefined || Number.isNaN(Number(amount))) {
     return '—';
@@ -10,6 +11,7 @@ export function formatCurrency(amount) {
   }).format(Number(amount));
 }
 
+// Formats ISO timestamps into localized date-time strings.
 export function formatDateTime(value) {
   if (!value) {
     return '—';
@@ -28,6 +30,7 @@ export function formatDateTime(value) {
   }).format(date);
 }
 
+// Generates a unique client-side Idempotency-Key header value per transaction submission.
 export function generateIdempotencyKey(prefix = 'txn') {
   const uniquePart =
     typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -38,6 +41,7 @@ export function generateIdempotencyKey(prefix = 'txn') {
   return `${prefix}-${uniquePart}`.slice(0, 100);
 }
 
+// Extracts a user-friendly error message from Axios responses or network failures.
 export function extractApiError(error, fallback = 'Something went wrong. Please try again.') {
   if (!error) {
     return fallback;

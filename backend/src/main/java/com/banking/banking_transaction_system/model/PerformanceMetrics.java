@@ -5,6 +5,10 @@ import java.math.BigDecimal;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
+/**
+ * Thread-safe metrics accumulator using atomic primitives to record transaction counts,
+ * latency bounds, executor saturation, and HikariCP pool usage during load tests.
+ */
 public class PerformanceMetrics {
 
     

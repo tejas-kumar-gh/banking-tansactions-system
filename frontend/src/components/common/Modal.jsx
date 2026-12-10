@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 
+// Accessible modal dialog supporting Escape-key dismissal and configurable width.
 export default function Modal({ isOpen, onClose, title, subtitle, children, maxWidth = 'max-w-md' }) {
   useEffect(() => {
     if (!isOpen) return;

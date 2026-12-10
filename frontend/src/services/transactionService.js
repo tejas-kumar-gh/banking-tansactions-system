@@ -1,6 +1,7 @@
 
 import api from './api';
 
+// Submits an idempotent deposit request with the required Idempotency-Key header.
 export async function deposit({ accountNumber, amount, idempotencyKey }) {
   const response = await api.post(
     '/api/transactions/deposit',
@@ -17,6 +18,7 @@ export async function deposit({ accountNumber, amount, idempotencyKey }) {
   return response.data;
 }
 
+// Submits an idempotent withdrawal request with the required Idempotency-Key header.
 export async function withdraw({ accountNumber, amount, idempotencyKey }) {
   const response = await api.post(
     '/api/transactions/withdraw',
@@ -33,6 +35,7 @@ export async function withdraw({ accountNumber, amount, idempotencyKey }) {
   return response.data;
 }
 
+// Submits an idempotent fund transfer between two accounts.
 export async function transfer({
   fromAccountNumber,
   toAccountNumber,
@@ -55,6 +58,7 @@ export async function transfer({
   return response.data;
 }
 
+// Fetches full transaction history for the selected account.
 export async function getTransactionHistory(accountNumber) {
   const response = await api.get(
     `/api/transactions/history/${encodeURIComponent(accountNumber)}`
@@ -62,6 +66,7 @@ export async function getTransactionHistory(accountNumber) {
   return response.data;
 }
 
+// Fetches paginated transaction history for the selected account.
 export async function getPaginatedTransactionHistory(
   accountNumber,
   page = 0,

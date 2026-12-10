@@ -4,6 +4,7 @@ import EmptyState from '../../common/EmptyState';
 import PrimaryButton from '../../common/PrimaryButton';
 import StatusBadge from '../../common/StatusBadge';
 
+// Responsive admin customer directory rendering a desktop table and mobile cards with account breakdowns.
 export default function CustomerTable({
   customers = [],
   onViewCustomer,

@@ -3,6 +3,7 @@ import { formatCurrency, formatDateTime } from '../../../utils/formatters';
 import GlassCard from '../../common/GlassCard';
 import StatusBadge from '../../common/StatusBadge';
 
+// Displays customer contact details, account count, and combined balance in the admin detail view.
 export default function CustomerProfileCard({ customer }) {
   if (!customer) {
     return null;

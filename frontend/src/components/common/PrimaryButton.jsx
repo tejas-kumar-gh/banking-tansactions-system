@@ -11,6 +11,7 @@ const VARIANT_CLASSES = {
     'bg-[#090909] hover:bg-[#1E1E1E] text-white border border-[#090909] shadow-xs',
 };
 
+// Standard button component with primary, secondary, danger, and accent variants plus loading spinner.
 export default function PrimaryButton({
   children,
   type = 'button',

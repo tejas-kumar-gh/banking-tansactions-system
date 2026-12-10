@@ -20,6 +20,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import com.banking.banking_transaction_system.model.AppUser;
 import com.banking.banking_transaction_system.service.JwtService;
 
+/**
+ * MockMvc security integration tests verifying JWT authentication (401) and
+ * role-based authorization (403 for {@code CUSTOMER}, 200 for {@code ADMIN}) on admin endpoints.
+ */
 @SpringBootTest
 @AutoConfigureMockMvc
 class SecurityIntegrationTest {

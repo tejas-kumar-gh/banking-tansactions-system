@@ -1,5 +1,8 @@
 package com.banking.banking_transaction_system.dto;
 
+/**
+ * Request payload containing the opaque status token used to check registration progress.
+ */
 public class RegistrationStatusRequest {
 
     private String statusToken;

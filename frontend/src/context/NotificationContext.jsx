@@ -3,6 +3,7 @@ import { createContext, useCallback, useMemo, useState } from 'react';
 
 export const NotificationContext = createContext(null);
 
+// Provides a global toast notification queue with auto-dismissal helpers.
 export function NotificationProvider({ children }) {
   const [notifications, setNotifications] = useState([]);
 
@@ -10,6 +11,7 @@ export function NotificationProvider({ children }) {
     setNotifications((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
+  // Appends a notification item and schedules automatic removal when duration > 0.
   const addNotification = useCallback(
     ({ type = 'info', title, message, duration = 5000 }) => {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;

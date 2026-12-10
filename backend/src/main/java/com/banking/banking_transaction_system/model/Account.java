@@ -3,6 +3,10 @@ package com.banking.banking_transaction_system.model;
 
 import java.math.BigDecimal;
 
+/**
+ * Domain model representing a customer's bank account, current balance,
+ * and lifecycle status ({@code ACTIVE}, {@code INACTIVE}, or {@code BLOCKED}).
+ */
 public class Account {
 
     private Long accountId;

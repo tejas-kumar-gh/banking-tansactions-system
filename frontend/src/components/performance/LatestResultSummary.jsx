@@ -7,6 +7,7 @@ import StatusBadge from '../common/StatusBadge';
 import StatCard from '../dashboard/StatCard';
 import { formatInteger, formatMs, formatTps, hasNumericValue } from './formatMetric';
 
+// KPI summary card grid highlighting the most recent persisted benchmark run.
 export default function LatestResultSummary({ latestRun, loading }) {
   return (
     <GlassCard>

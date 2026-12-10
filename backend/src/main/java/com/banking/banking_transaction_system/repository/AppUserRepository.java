@@ -11,6 +11,9 @@ import org.springframework.stereotype.Repository;
 
 import com.banking.banking_transaction_system.model.AppUser;
 
+/**
+ * JDBC repository for managing {@link AppUser} login credentials and approval status.
+ */
 @Repository
 public class AppUserRepository {
 
@@ -38,6 +41,9 @@ public class AppUserRepository {
         }
     };
 
+    /**
+     * Persists a new {@link AppUser} linked to an existing customer record.
+     */
     public void save(AppUser user) {
         String sql = """
             INSERT INTO app_user
@@ -54,6 +60,9 @@ public class AppUserRepository {
         );
     }
 
+    /**
+     * Finds an application user by joining {@code app_user} with the customer's email.
+     */
     public Optional<AppUser> findByEmail(String email) {
         String sql = """
             SELECT au.user_id, au.customer_id,

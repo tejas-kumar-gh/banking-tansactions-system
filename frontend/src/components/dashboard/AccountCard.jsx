@@ -3,6 +3,7 @@ import { formatCurrency } from '../../utils/formatters';
 import GlassCard from '../common/GlassCard';
 import StatusBadge from '../common/StatusBadge';
 
+// Card displaying a customer account's number, status badge, formatted balance, and optional actions.
 export default function AccountCard({ account, customerEmail = null, actions = null }) {
   return (
     <GlassCard hover padding="p-5" className="flex flex-col justify-between gap-4">

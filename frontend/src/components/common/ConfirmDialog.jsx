@@ -2,6 +2,7 @@ import { AlertTriangle, ShieldCheck } from 'lucide-react';
 import Modal from './Modal';
 import PrimaryButton from './PrimaryButton';
 
+// Reusable confirmation modal displaying key-value summary details before destructive or financial actions.
 export default function ConfirmDialog({
   isOpen,
   onClose,

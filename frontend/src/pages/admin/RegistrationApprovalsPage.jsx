@@ -29,6 +29,7 @@ import PrimaryButton from '../../components/common/PrimaryButton';
 import StatusBadge from '../../components/common/StatusBadge';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
+// Admin queue for reviewing pending customer registrations, supporting approval and reasoned rejection.
 export default function RegistrationApprovalsPage() {
   const { notify } = useNotification();
 
@@ -45,6 +46,7 @@ export default function RegistrationApprovalsPage() {
   const [rejectionError, setRejectionError] = useState('');
   const [rejectConfirmOpen, setRejectConfirmOpen] = useState(false);
 
+  // Loads pending registration requests; showRefresh toggles inline spinner vs. full-table skeleton.
   const loadRegistrations = useCallback(
     async (showRefresh = false) => {
       if (showRefresh) {
@@ -88,6 +90,7 @@ export default function RegistrationApprovalsPage() {
     setApproveTarget(null);
   };
 
+  // Approves the selected registration request and refreshes the pending queue.
   const handleConfirmApprove = async () => {
     if (!approveTarget || processingId !== null) return;
 
@@ -153,6 +156,7 @@ export default function RegistrationApprovalsPage() {
     setRejectConfirmOpen(true);
   };
 
+  // Submits the validated rejection reason and refreshes the pending queue.
   const handleConfirmReject = async () => {
     if (!rejectTarget || processingId !== null) return;
 

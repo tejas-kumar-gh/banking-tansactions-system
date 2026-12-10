@@ -9,6 +9,10 @@ import com.banking.banking_transaction_system.service.RegistrationStatusService;
 
 import jakarta.validation.Valid;
 
+/**
+ * Public REST controller allowing applicants to poll their registration decision
+ * using the one-time status token issued during registration.
+ */
 @RestController
 @RequestMapping("/api/auth/registration")
 public class RegistrationStatusController {
@@ -20,6 +24,10 @@ public class RegistrationStatusController {
         this.registrationStatusService = registrationStatusService;
     }
 
+    /**
+     * Looks up registration approval status using the token in the request body
+     * (uses POST so the sensitive token does not appear in URL query logs).
+     */
     @PostMapping("/status")
     public ResponseEntity<RegistrationStatusResponse> checkStatus(
             @Valid @RequestBody RegistrationStatusRequest request) {

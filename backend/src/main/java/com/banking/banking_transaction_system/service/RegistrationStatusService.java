@@ -11,6 +11,10 @@ import com.banking.banking_transaction_system.dto.RegistrationStatusResponse;
 import com.banking.banking_transaction_system.exception.RegistrationStatusNotFoundException;
 import com.banking.banking_transaction_system.repository.RegistrationRequestRepository;
 
+/**
+ * Service allowing unauthenticated applicants to check their registration approval
+ * status by hashing and matching their one-time status token.
+ */
 @Service
 public class RegistrationStatusService {
 
@@ -21,6 +25,10 @@ public class RegistrationStatusService {
         this.registrationRequestRepository = registrationRequestRepository;
     }
 
+    /**
+     * Hashes the raw {@code statusToken} with SHA-256 and looks up the corresponding
+     * registration decision.
+     */
     public RegistrationStatusResponse checkStatus(String statusToken) {
 
         if (statusToken == null || statusToken.isBlank()) {

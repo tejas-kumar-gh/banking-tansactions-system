@@ -23,6 +23,10 @@ import com.banking.banking_transaction_system.model.Transaction;
 import com.banking.banking_transaction_system.security.AuthenticatedUser;
 import com.banking.banking_transaction_system.service.TransactionService;
 
+/**
+ * REST controller handling idempotent deposits, withdrawals, fund transfers, and
+ * account transaction history for authenticated customers under {@code /api/transactions}.
+ */
 @RestController
 @RequestMapping("/api/transactions")
 public class TransactionController {
@@ -33,12 +37,16 @@ public class TransactionController {
         this.transactionService = transactionService;
     }
 
+    /**
+     * Deposits funds into an owned account using the required {@code Idempotency-Key} header.
+     */
     @PostMapping("/deposit")
     public ResponseEntity<Account> deposit(
             @RequestHeader("Idempotency-Key") String idempotencyKey,
             @RequestBody Map<String, String> request,
             Authentication authentication) {
 
+        // Derive customerId from the verified JWT principal rather than the request payload.
         AuthenticatedUser user = (AuthenticatedUser) authentication.getPrincipal();
 
         String accountNumber = request.get("accountNumber");
@@ -55,6 +63,9 @@ public class TransactionController {
         return ResponseEntity.ok(updatedAccount);
     }
 
+    /**
+     * Withdraws funds from an owned account using the required {@code Idempotency-Key} header.
+     */
     @PostMapping("/withdraw")
     public ResponseEntity<Account> withdraw(
             @RequestHeader("Idempotency-Key") String idempotencyKey,
@@ -77,6 +88,9 @@ public class TransactionController {
         return ResponseEntity.ok(account);
     }
 
+    /**
+     * Transfers funds from an owned source account to a destination account idempotently.
+     */
     @PostMapping("/transfer")
     public ResponseEntity<Map<String, Account>> transfer(
             @RequestHeader("Idempotency-Key") String idempotencyKey,
@@ -121,6 +135,9 @@ public class TransactionController {
         }
     }
 
+    /**
+     * Returns the full transaction history for an owned account.
+     */
     @GetMapping("/history/{accountNumber}")
     public ResponseEntity<List<Transaction>> getTransactionHistory(
             @PathVariable String accountNumber,
@@ -135,6 +152,9 @@ public class TransactionController {
         return ResponseEntity.ok(transactions);
     }
 
+    /**
+     * Returns a paginated slice of transaction history for an owned account.
+     */
     @GetMapping("/history/{accountNumber}/page")
 public ResponseEntity<TransactionPageResponse> getPaginatedTransactionHistory(
         @PathVariable String accountNumber,

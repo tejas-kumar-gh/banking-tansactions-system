@@ -43,6 +43,7 @@ const STATUS_CONFIG = {
   },
 };
 
+// Public registration status page allowing applicants to look up approval progress via their token.
 export default function RegistrationStatusPage() {
   const location = useLocation();
   const savedBrowserToken = getSavedStatusToken();
@@ -54,6 +55,7 @@ export default function RegistrationStatusPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // Submits the status token to POST /api/auth/registration/status and renders the review outcome.
   const handleCheckStatus = async (event) => {
     event.preventDefault();
 

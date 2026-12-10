@@ -19,6 +19,7 @@ import SkeletonLoader from '../../components/common/SkeletonLoader';
 import StatusBadge from '../../components/common/StatusBadge';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
+// Customer deposit page with account selection, positive-amount validation, and Idempotency-Key protection.
 export default function DepositPage() {
   const [searchParams] = useSearchParams();
   const { notify } = useNotification();
@@ -56,6 +57,7 @@ export default function DepositPage() {
 
   const selectedAccount = accounts.find((a) => a.accountNumber === accountNumber);
 
+  // Validate input and generate a fresh Idempotency-Key before opening the confirmation modal.
   const handleReview = (e) => {
     e.preventDefault();
     if (submitting) return;
@@ -74,6 +76,7 @@ export default function DepositPage() {
     setConfirmOpen(true);
   };
 
+  // Executes the idempotent deposit request and updates the local account balance state.
   const handleConfirmDeposit = async () => {
     if (submitting) return;
     setSubmitting(true);

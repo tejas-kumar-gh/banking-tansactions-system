@@ -7,6 +7,9 @@ import org.springframework.stereotype.Service;
 import com.banking.banking_transaction_system.dto.AdminCustomerAccountDTO;
 import com.banking.banking_transaction_system.repository.AdminCustomerRepository;
 
+/**
+ * Service providing administrative lookup of customers and their linked accounts.
+ */
 @Service
 public class AdminCustomerService {
 
@@ -17,10 +20,16 @@ public class AdminCustomerService {
         this.adminCustomerRepository = adminCustomerRepository;
     }
 
+    /**
+     * Returns all customers along with their associated account summaries.
+     */
     public List<AdminCustomerAccountDTO> getAllCustomers() {
         return adminCustomerRepository.findAllCustomersWithAccounts();
     }
 
+    /**
+     * Validates {@code customerId} and fetches profile and account rows for that customer.
+     */
     public List<AdminCustomerAccountDTO> getCustomerDetails(
             Long customerId) {
 

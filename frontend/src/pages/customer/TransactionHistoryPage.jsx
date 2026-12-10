@@ -13,6 +13,7 @@ import SkeletonLoader from '../../components/common/SkeletonLoader';
 import TransactionTable from '../../components/dashboard/TransactionTable';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
+// Filterable customer transaction ledger supporting search by ID, account, type, status, and sort order.
 export default function TransactionHistoryPage() {
   const [searchParams] = useSearchParams();
   const { notify } = useNotification();
@@ -34,6 +35,7 @@ export default function TransactionHistoryPage() {
     }
   }, [searchParams]);
 
+  // Fetch transaction histories for selected or all owned accounts and deduplicate shared transfers by transactionId.
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {

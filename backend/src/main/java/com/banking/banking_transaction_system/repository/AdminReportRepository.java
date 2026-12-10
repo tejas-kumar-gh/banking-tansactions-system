@@ -13,6 +13,10 @@ import com.banking.banking_transaction_system.model.reports.FailedTransactionRep
 import com.banking.banking_transaction_system.model.reports.HighActivityAccountReport;
 import com.banking.banking_transaction_system.model.reports.TopAccountReport;
 
+/**
+ * JDBC repository executing analytical SQL queries for admin dashboards,
+ * transaction breakdowns, failure summaries, and customer search reports.
+ */
 @Repository
 public class AdminReportRepository {
 
@@ -22,6 +26,9 @@ public class AdminReportRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    /**
+     * Returns the top 10 accounts ranked by successful transaction count and total volume.
+     */
     public List<TopAccountReport> findTopAccounts() {
 
         String sql = """
@@ -63,6 +70,9 @@ public class AdminReportRepository {
 
 
 
+/**
+ * Aggregates failed transactions grouped by failure reason and error category.
+ */
 public List<FailedTransactionReport> findFailedTransactionsByReason() {
 
     String sql = """
@@ -88,6 +98,9 @@ public List<FailedTransactionReport> findFailedTransactionsByReason() {
 }
 
 
+/**
+ * Pivots successful daily transaction totals into deposit, withdrawal, and transfer columns.
+ */
 public List<DailyTransactionReport> findDailyTransactionAmounts() {
 
     String sql = """
@@ -129,6 +142,9 @@ public List<DailyTransactionReport> findDailyTransactionAmounts() {
 }
 
 
+/**
+ * Finds accounts whose successful transaction count strictly exceeds {@code threshold}.
+ */
 public List<HighActivityAccountReport> findHighActivityAccounts(
         long threshold) {
 
@@ -170,6 +186,9 @@ public List<HighActivityAccountReport> findHighActivityAccounts(
 }
 
 
+/**
+ * Performs a case-insensitive customer search by name or email, capped at 20 matches.
+ */
 public List<CustomerSearchResult> searchCustomers(String keyword) {
 
     String sql = """
@@ -195,9 +214,15 @@ public List<CustomerSearchResult> searchCustomers(String keyword) {
     );
 }
 
+/**
+ * Fetches paginated transaction history across all accounts owned by a customer,
+ * left-joining failure reasons for failed attempts.
+ */
 public List<CustomerTransactionReport> findCustomerTransactionHistory(
         Long customerId, int page, int size) {
 
+    // Left-join both source and destination accounts because deposits only populate destination_account_id
+    // and withdrawals only populate source_account_id.
     String sql = """
             SELECT
                 t.transaction_id,
@@ -244,21 +269,33 @@ public List<CustomerTransactionReport> findCustomerTransactionHistory(
 }
 
 
+/**
+ * Counts total registered customer records.
+ */
 public long countTotalCustomers() {
     String sql = "SELECT COUNT(*) FROM customer";
     return jdbcTemplate.queryForObject(sql, Long.class);
 }
 
+/**
+ * Counts total bank accounts across all statuses.
+ */
 public long countTotalAccounts() {
     String sql = "SELECT COUNT(*) FROM account";
     return jdbcTemplate.queryForObject(sql, Long.class);
 }
 
+/**
+ * Counts total recorded transactions across all statuses.
+ */
 public long countTotalTransactions() {
     String sql = "SELECT COUNT(*) FROM banking_transaction";
     return jdbcTemplate.queryForObject(sql, Long.class);
 }
 
+/**
+ * Counts accounts matching a given lifecycle status ({@code ACTIVE}, {@code INACTIVE}, or {@code BLOCKED}).
+ */
 public long countAccountsByStatus(String status) {
     String sql = """
             SELECT COUNT(*)

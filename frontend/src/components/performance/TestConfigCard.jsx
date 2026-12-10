@@ -11,6 +11,7 @@ export const WORKER_OPTIONS = [
   { value: 20, label: '20 Workers', description: 'High concurrency' },
 ];
 
+// Form card for configuring transaction workload size and selecting 1, 5, 10, or 20 worker threads.
 export default function TestConfigCard({
   transactionCount,
   onTransactionCountChange,

@@ -17,6 +17,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+/**
+ * Integration tests verifying account status transitions ({@code ACTIVE}/{@code BLOCKED})
+ * and audit logging in {@code account_status_history}.
+ */
 @SpringBootTest
 class AccountStatusManagementTest {
 

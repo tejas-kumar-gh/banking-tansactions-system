@@ -20,6 +20,10 @@ import com.banking.banking_transaction_system.model.Account;
 import com.banking.banking_transaction_system.security.AuthenticatedUser;
 import com.banking.banking_transaction_system.service.AccountService;
 
+/**
+ * REST controller exposing account creation, customer account listing, and
+ * admin-only account status management under {@code /api/accounts}.
+ */
 @RestController
 @RequestMapping("/api/accounts")
 public class AccountController {
@@ -30,6 +34,9 @@ public class AccountController {
         this.accountService = accountService;
     }
 
+    /**
+     * Creates a new {@code ACTIVE} bank account for the authenticated customer.
+     */
  @PostMapping
 public ResponseEntity<Account> createAccount(
         @RequestBody Map<String, Object> request,
@@ -60,6 +67,10 @@ public ResponseEntity<Account> createAccount(
     return ResponseEntity.status(HttpStatus.CREATED).body(account);
 }
 
+    /**
+     * Updates an account's status ({@code ACTIVE}, {@code INACTIVE}, or {@code BLOCKED})
+     * with an audit reason; restricted to {@code ADMIN} by {@code SecurityConfig}.
+     */
     @PatchMapping("/{accountNumber}/status")
 public ResponseEntity<Map<String, String>> updateAccountStatus(
         @PathVariable String accountNumber,
@@ -83,6 +94,9 @@ public ResponseEntity<Map<String, String>> updateAccountStatus(
     );
 }
 
+/**
+ * Lists all bank accounts belonging to the authenticated customer.
+ */
 @GetMapping("/my-accounts")
 public ResponseEntity<List<Account>> getMyAccounts(
         Authentication authentication) {

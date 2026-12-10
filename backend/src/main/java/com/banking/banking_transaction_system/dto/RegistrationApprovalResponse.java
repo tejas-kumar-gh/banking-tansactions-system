@@ -3,6 +3,9 @@ package com.banking.banking_transaction_system.dto;
 
 import java.time.LocalDateTime;
 
+/**
+ * Pending registration summary displayed in the admin approval queue.
+ */
 public class RegistrationApprovalResponse {
 
     private final Long requestId;

@@ -3,6 +3,10 @@ package com.banking.banking_transaction_system.model;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * Domain model representing a ledger entry for a deposit, withdrawal, or fund transfer,
+ * including its status and optional idempotency key.
+ */
 public class Transaction {
 
     private Long transactionRecordId;

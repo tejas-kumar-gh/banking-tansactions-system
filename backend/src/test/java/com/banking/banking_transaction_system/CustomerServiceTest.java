@@ -17,6 +17,9 @@ import com.banking.banking_transaction_system.repository.CustomerRepository;
 import com.banking.banking_transaction_system.service.CustomerService;
 import com.banking.banking_transaction_system.exception.DuplicateCustomerException;
 
+/**
+ * Unit tests for {@link CustomerService} covering customer creation and duplicate-email handling.
+ */
 @ExtendWith(MockitoExtension.class)
 class CustomerServiceTest {
 

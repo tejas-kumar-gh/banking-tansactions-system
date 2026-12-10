@@ -11,6 +11,10 @@ import com.banking.banking_transaction_system.repository.TransactionRepository;
 import com.banking.banking_transaction_system.repository.FailedTransactionRepository;
 import com.banking.banking_transaction_system.repository.TransactionAuditRepository;
 
+/**
+ * Persists failed transaction records, failure diagnostics, and audit entries in an
+ * independent database transaction so failure history survives outer rollbacks.
+ */
 @Service
 public class FailureRecordingService {
 
@@ -28,6 +32,11 @@ public class FailureRecordingService {
         this.transactionAuditRepository = transactionAuditRepository;
     }
 
+    /**
+     * Saves the {@code FAILED} transaction, its failure reason, and audit trail in a
+     * brand-new transaction ({@code REQUIRES_NEW}) unaffected by the caller's rollback.
+     */
+    // REQUIRES_NEW opens an isolated transaction so failed-attempt logs commit even when the business transaction rolls back.
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void recordFailure(
             String transactionId,

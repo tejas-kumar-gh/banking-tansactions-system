@@ -17,6 +17,10 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+/**
+ * Servlet filter that runs once per HTTP request to parse and validate Bearer JWTs
+ * and populate Spring Security's {@link SecurityContextHolder}.
+ */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -26,6 +30,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         this.jwtService = jwtService;
     }
 
+    /**
+     * Extracts the Bearer token from the {@code Authorization} header, verifies its
+     * signature and claims, and registers the {@link AuthenticatedUser} principal.
+     */
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
@@ -34,6 +42,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String authorizationHeader = request.getHeader("Authorization");
 
+        // Skip JWT processing when no Bearer token is present so public endpoints proceed normally.
         if (authorizationHeader == null || !authorizationHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
@@ -52,6 +61,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 AuthenticatedUser authenticatedUser =
                         new AuthenticatedUser(userId, customerId, email);
 
+                // Prefix the role claim with ROLE_ to match Spring Security's hasRole(...) checks.
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
                                 authenticatedUser,
@@ -62,6 +72,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
         } catch (Exception ex) {
+            // Clear any partial authentication context if token parsing or validation fails.
             SecurityContextHolder.clearContext();
         }
 

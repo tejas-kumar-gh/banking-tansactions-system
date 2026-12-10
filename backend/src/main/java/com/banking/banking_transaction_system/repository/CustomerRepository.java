@@ -9,6 +9,9 @@ import org.springframework.stereotype.Repository;
 
 import com.banking.banking_transaction_system.model.Customer;
 
+/**
+ * JDBC repository for persisting {@link Customer} records.
+ */
 @Repository
 public class CustomerRepository {
 
@@ -18,6 +21,9 @@ public class CustomerRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    /**
+     * Inserts a new customer and populates its database-generated {@code customerId}.
+     */
     public Customer save(Customer customer) {
 
         String sql = """

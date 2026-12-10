@@ -19,6 +19,8 @@ import StatusBadge from '../../common/StatusBadge';
 
 const PAGE_SIZE = 20;
 
+// Classifies each transaction as Deposit, Withdrawal, Incoming, Outgoing, or Self Transfer
+// by comparing source and destination account numbers against the customer's owned accounts.
 function resolveTransactionClassification(tx, ownedAccountSet) {
   const type = (tx.transactionType || '').toUpperCase();
 
@@ -91,6 +93,7 @@ function resolveTransactionClassification(tx, ownedAccountSet) {
   };
 }
 
+// Paginated admin view of all transactions across a customer's accounts, including failure reasons.
 export default function CustomerTransactionHistory({ customerId, accounts = [] }) {
   const { notify } = useNotification();
 
@@ -104,6 +107,7 @@ export default function CustomerTransactionHistory({ customerId, accounts = [] }
     [accounts]
   );
 
+  // Fetches one page of transactions for the target customer.
   const loadTransactions = useCallback(
     async (targetCustomerId, targetPage) => {
       if (!targetCustomerId) return;
@@ -127,10 +131,12 @@ export default function CustomerTransactionHistory({ customerId, accounts = [] }
     [notify]
   );
 
+  // Reset pagination to page 0 whenever the inspected customer changes.
   useEffect(() => {
     setPage(0);
   }, [customerId]);
 
+  // Load the current page whenever customerId or page changes.
   useEffect(() => {
     loadTransactions(customerId, page);
   }, [customerId, page, loadTransactions]);

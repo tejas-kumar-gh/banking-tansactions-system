@@ -17,6 +17,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import com.banking.banking_transaction_system.exception.DuplicateTransactionException;
 import com.banking.banking_transaction_system.service.TransactionService;
 
+/**
+ * Integration test verifying that replaying a deposit with the same idempotency key
+ * throws {@link DuplicateTransactionException} without applying the credit twice.
+ */
 @SpringBootTest
 class TransactionIdempotencyTest {
 

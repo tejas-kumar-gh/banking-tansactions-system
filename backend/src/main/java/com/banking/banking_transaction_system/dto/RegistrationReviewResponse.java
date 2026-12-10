@@ -3,6 +3,9 @@ package com.banking.banking_transaction_system.dto;
 
 import java.time.LocalDateTime;
 
+/**
+ * Response returned after an administrator approves or rejects a registration request.
+ */
 public class RegistrationReviewResponse {
 
     private final Long requestId;

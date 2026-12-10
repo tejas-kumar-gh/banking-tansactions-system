@@ -3,6 +3,7 @@ import axios from 'axios';
 let inMemoryToken = null;
 let unauthorizedHandler = null;
 
+// Updates the in-memory JWT attached to outgoing Axios requests.
 export function setAuthToken(token) {
   inMemoryToken = token || null;
 }
@@ -11,6 +12,7 @@ export function getAuthToken() {
   return inMemoryToken;
 }
 
+// Registers a callback invoked when protected endpoints return HTTP 401.
 export function setUnauthorizedHandler(handler) {
   unauthorizedHandler = handler;
 }
@@ -32,6 +34,7 @@ const api = axios.create({
   timeout: 30000,
 });
 
+// Attach the Bearer JWT automatically to every authenticated API request.
 api.interceptors.request.use(
   (config) => {
     if (inMemoryToken) {
@@ -42,6 +45,7 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
+// Intercept 401 responses on protected routes to clear expired client sessions.
 api.interceptors.response.use(
   (response) => response,
   (error) => {

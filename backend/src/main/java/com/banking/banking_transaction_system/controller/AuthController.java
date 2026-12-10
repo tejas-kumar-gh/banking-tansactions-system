@@ -14,6 +14,10 @@ import com.banking.banking_transaction_system.dto.RegisterRequest;
 import com.banking.banking_transaction_system.dto.RegisterResponse;
 import com.banking.banking_transaction_system.service.AuthService;
 
+/**
+ * Public authentication REST controller for customer registration and JWT login
+ * under {@code /api/auth}.
+ */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -24,6 +28,9 @@ public class AuthController {
         this.authService = authService;
     }
 
+    /**
+     * Submits a new customer registration request (created in {@code PENDING} approval state).
+     */
     @PostMapping("/register")
     public ResponseEntity<RegisterResponse> register(
             @RequestBody RegisterRequest request) {
@@ -35,6 +42,9 @@ public class AuthController {
                 .body(response);
     }
 
+    /**
+     * Authenticates user credentials and returns a signed Bearer JWT on success.
+     */
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(
             @RequestBody LoginRequest request) {

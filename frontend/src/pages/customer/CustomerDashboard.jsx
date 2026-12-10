@@ -28,6 +28,7 @@ import TransactionTable from '../../components/dashboard/TransactionTable';
 import TransferModal from '../../components/dashboard/TransferModal';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
+// Primary customer overview displaying combined balances, cash-flow breakdown, accounts, and recent ledger activity.
 export default function CustomerDashboard() {
   const { user } = useAuth();
   const { notify } = useNotification();
@@ -43,6 +44,7 @@ export default function CustomerDashboard() {
   const [transferInitialMode, setTransferInitialMode] = useState('IMPS');
   const [actionModal, setActionModal] = useState(null); // 'BILLS' | 'LOAN' | null
 
+  // Fetches customer accounts, then aggregates and deduplicates transaction history across every owned account.
   const loadDashboard = useCallback(async () => {
     setLoading(true);
     setTxUnavailable(false);
@@ -129,6 +131,7 @@ export default function CustomerDashboard() {
     return Array.from(seen);
   }, [transactions, accountMap]);
 
+  // Group successful transactions by month to render credit vs. debit cash-flow bars.
   const monthlyCashFlow = useMemo(() => {
     const buckets = new Map();
 

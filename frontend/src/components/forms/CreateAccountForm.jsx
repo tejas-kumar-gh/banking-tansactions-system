@@ -8,6 +8,7 @@ import GlassCard from '../common/GlassCard';
 import InputField from '../common/InputField';
 import PrimaryButton from '../common/PrimaryButton';
 
+// Form component allowing an authenticated customer to open a new bank account.
 export default function CreateAccountForm({ onAccountCreated }) {
   const [initialBalance, setInitialBalance] = useState('');
   const [error, setError] = useState('');

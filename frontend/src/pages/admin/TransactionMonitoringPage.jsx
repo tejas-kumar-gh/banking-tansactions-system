@@ -16,6 +16,7 @@ import DashboardLayout from '../../components/layout/DashboardLayout';
 
 const PAGE_SIZE = 10;
 
+// Paginated transaction monitoring view for inspecting activity across accessible accounts.
 export default function TransactionMonitoringPage() {
   const [searchParams] = useSearchParams();
   const { notify } = useNotification();
@@ -39,6 +40,7 @@ export default function TransactionMonitoringPage() {
   const [typeFilter, setTypeFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
 
+  // Syncs the transaction ID search input when navigated from the navbar search bar.
   useEffect(() => {
     const queryFromUrl = searchParams.get('q');
 
@@ -47,6 +49,7 @@ export default function TransactionMonitoringPage() {
     }
   }, [searchParams]);
 
+  // Fetch accessible accounts once on mount with an unmount cancellation guard.
   useEffect(() => {
     let cancelled = false;
 
@@ -78,6 +81,7 @@ export default function TransactionMonitoringPage() {
     };
   }, []);
 
+  // Fetch one backend page (10 records) per target account, deduplicate transfers, and discard stale responses.
   const fetchMonitorData = useCallback(async () => {
     const requestId = ++requestIdRef.current;
 
@@ -167,6 +171,7 @@ export default function TransactionMonitoringPage() {
     }
   }, [accounts, accountsLoaded, page, selectedAccount]);
 
+  // Reloads the current page whenever account selection, page index, or accounts change.
   useEffect(() => {
     fetchMonitorData();
 

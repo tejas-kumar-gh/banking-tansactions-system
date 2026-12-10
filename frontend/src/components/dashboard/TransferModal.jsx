@@ -19,6 +19,7 @@ const TRANSFER_MODES = [
   { id: 'RTGS', label: 'RTGS', subtitle: 'High Value' },
 ];
 
+// Slide-over drawer implementing a 3-step (FORM -> REVIEW -> SUCCESS) idempotent transfer flow.
 export default function TransferModal({
   isOpen,
   onClose,
@@ -40,6 +41,7 @@ export default function TransferModal({
   const [submitting, setSubmitting] = useState(false);
   const [lastResult, setLastResult] = useState(null);
 
+  // Reset form fields and default to the first active sender account each time the drawer opens.
   useEffect(() => {
     if (!isOpen) return;
     setTransferMode(initialMode || 'IMPS');
@@ -57,6 +59,7 @@ export default function TransferModal({
     }
   }, [isOpen, initialMode, accounts]);
 
+  // Allow Escape key to dismiss the drawer unless a transfer request is currently in flight.
   useEffect(() => {
     if (!isOpen) return undefined;
     const handleKeyDown = (e) => {
@@ -96,6 +99,7 @@ export default function TransferModal({
 
   if (!isOpen) return null;
 
+  // Generate a single Idempotency-Key when entering REVIEW so retries/double-clicks reuse the same key.
   const handleReview = (e) => {
     e.preventDefault();
     if (submitting) return;
@@ -126,6 +130,7 @@ export default function TransferModal({
     setStep('REVIEW');
   };
 
+  // Submits the confirmed transfer payload with the generated Idempotency-Key header.
   const handleConfirmTransfer = async () => {
     if (submitting) return;
     setSubmitting(true);

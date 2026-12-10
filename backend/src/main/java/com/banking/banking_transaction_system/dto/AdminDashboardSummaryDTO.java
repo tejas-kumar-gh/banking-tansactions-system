@@ -1,5 +1,9 @@
 package com.banking.banking_transaction_system.dto;
 
+/**
+ * Aggregated system metrics returned to the admin dashboard, including customer,
+ * transaction, and per-status account counts.
+ */
 public class AdminDashboardSummaryDTO {
 
     private long totalCustomers;

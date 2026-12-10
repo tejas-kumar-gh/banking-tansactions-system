@@ -4,6 +4,10 @@ package com.banking.banking_transaction_system.model;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * Persisted summary of a benchmark run containing throughput (TPS), latency stats,
+ * thread-pool peaks, and database connection pool metrics.
+ */
 public class PerformanceTestResult {
 
     private Long runId;

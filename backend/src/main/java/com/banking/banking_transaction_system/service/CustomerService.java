@@ -7,6 +7,10 @@ import com.banking.banking_transaction_system.exception.DuplicateCustomerExcepti
 import com.banking.banking_transaction_system.model.Customer;
 import com.banking.banking_transaction_system.repository.CustomerRepository;
 
+/**
+ * Service for creating customer profiles and translating duplicate-email constraint
+ * violations into {@link DuplicateCustomerException}.
+ */
 @Service
 public class CustomerService {
 
@@ -16,6 +20,9 @@ public class CustomerService {
         this.customerRepository = customerRepository;
     }
 
+    /**
+     * Persists a new customer record and throws {@link DuplicateCustomerException} on email collision.
+     */
     public Customer createCustomer(Customer customer) {
         try {
             return customerRepository.save(customer);

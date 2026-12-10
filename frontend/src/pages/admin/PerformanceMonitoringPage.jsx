@@ -26,6 +26,7 @@ import StatusBadge from '../../components/common/StatusBadge';
 import StatCard from '../../components/dashboard/StatCard';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
+// Legacy performance monitoring dashboard displaying latest metrics, worker comparison, and manual benchmark trigger.
 export default function PerformanceMonitoringPage() {
   const { notify } = useNotification();
 
@@ -39,6 +40,7 @@ export default function PerformanceMonitoringPage() {
   const [runningBenchmark, setRunningBenchmark] = useState(false);
   const [lastLiveRun, setLastLiveRun] = useState(null);
 
+  // Loads all saved benchmark runs and worker-tier comparison data in parallel.
   const fetchPerformanceData = useCallback(async () => {
     setLoading(true);
     try {

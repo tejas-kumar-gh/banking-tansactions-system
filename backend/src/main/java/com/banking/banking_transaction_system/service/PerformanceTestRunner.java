@@ -16,6 +16,10 @@ import org.springframework.stereotype.Service;
 import com.banking.banking_transaction_system.model.PerformanceMetrics;
 import com.banking.banking_transaction_system.repository.PerformanceTestRepository;
 
+/**
+ * Executes controlled multi-threaded deposit benchmarks across configurable worker
+ * pool sizes (1, 5, 10, or 20 threads) and persists throughput and latency metrics.
+ */
 @Service
 public class PerformanceTestRunner {
 
@@ -46,6 +50,10 @@ public class PerformanceTestRunner {
         this.performanceTestRepository = performanceTestRepository;
     }
 
+    /**
+     * Runs a deposit load test using an isolated fixed thread pool of {@code workerThreads}.
+     * Synchronized so concurrent API requests do not overlap and corrupt shared metrics.
+     */
     public synchronized PerformanceMetrics runDepositBenchmark(
             int transactionCount,
             int workerThreads) {
@@ -55,6 +63,7 @@ public class PerformanceTestRunner {
                     "Transaction count must be greater than zero");
         }
 
+        // Restrict worker counts to the predefined benchmark tiers used for scaling comparison.
         if (workerThreads != 1
                 && workerThreads != 5
                 && workerThreads != 10
@@ -68,6 +77,7 @@ public class PerformanceTestRunner {
                     "Performance batch size must be greater than zero");
         }
 
+        // Create a dedicated fixed pool per run so worker scaling does not affect the live API pool.
         ExecutorService benchmarkExecutor =
                 Executors.newFixedThreadPool(workerThreads);
 
@@ -83,6 +93,7 @@ public class PerformanceTestRunner {
 
             for (int i = 0; i < transactionCount; i++) {
 
+                // Distribute deposits round-robin across seeded accounts to simulate mixed contention.
                 TestAccount testAccount =
                         testAccounts.get(i % testAccounts.size());
 
@@ -96,6 +107,7 @@ public class PerformanceTestRunner {
 
                 tasks.add(task);
 
+                // Await completion in bounded batches so large runs do not retain all futures in memory.
                 if (tasks.size() == batchSize
                         || i == transactionCount - 1) {
 
@@ -128,6 +140,7 @@ public class PerformanceTestRunner {
 
         } finally {
 
+            // Always shut down the temporary benchmark pool and preserve interrupt status on interruption.
             benchmarkExecutor.shutdown();
 
             try {

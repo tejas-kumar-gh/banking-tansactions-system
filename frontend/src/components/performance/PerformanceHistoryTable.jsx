@@ -7,6 +7,7 @@ import SkeletonLoader from '../common/SkeletonLoader';
 import StatusBadge from '../common/StatusBadge';
 import { formatInteger, formatMs, formatTps, hasNumericValue } from './formatMetric';
 
+// Chronological table of saved benchmark runs showing worker count, TPS, and latency bounds.
 export default function PerformanceHistoryTable({ results, loading, onRefresh }) {
   return (
     <GlassCard>

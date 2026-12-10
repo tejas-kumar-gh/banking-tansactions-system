@@ -18,6 +18,10 @@ import com.banking.banking_transaction_system.dto.RegistrationReviewResponse;
 import com.banking.banking_transaction_system.security.AuthenticatedUser;
 import com.banking.banking_transaction_system.service.RegistrationAdminService;
 
+/**
+ * Admin-only REST controller for reviewing pending customer registrations
+ * under {@code /api/admin/registrations}.
+ */
 @RestController
 @RequestMapping("/api/admin/registrations")
 public class RegistrationAdminController {
@@ -30,6 +34,9 @@ public class RegistrationAdminController {
         this.registrationAdminService = registrationAdminService;
     }
 
+    /**
+     * Lists all customer registration requests currently awaiting approval.
+     */
     @GetMapping("/pending")
     public ResponseEntity<List<RegistrationApprovalResponse>> getPendingRegistrations() {
 
@@ -38,6 +45,9 @@ public class RegistrationAdminController {
         );
     }
 
+    /**
+     * Approves a pending registration request on behalf of the authenticated admin.
+     */
     @PatchMapping("/{requestId}/approve")
     public ResponseEntity<RegistrationReviewResponse> approveRegistration(
             @PathVariable Long requestId,
@@ -52,6 +62,9 @@ public class RegistrationAdminController {
         return ResponseEntity.ok(response);
     }
 
+    /**
+     * Rejects a pending registration request with a mandatory rejection reason.
+     */
     @PatchMapping("/{requestId}/reject")
     public ResponseEntity<RegistrationReviewResponse> rejectRegistration(
             @PathVariable Long requestId,

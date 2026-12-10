@@ -8,6 +8,9 @@ import com.banking.banking_transaction_system.model.PerformanceMetrics;
 import com.banking.banking_transaction_system.model.PerformanceTestRequest;
 import com.banking.banking_transaction_system.service.PerformanceTestRunner;
 
+/**
+ * REST controller for triggering multi-threaded deposit load benchmarks under {@code /api/performance}.
+ */
 @RestController
 @RequestMapping("/api/performance")
 public class PerformanceController {
@@ -18,6 +21,10 @@ public class PerformanceController {
         this.performanceTestRunner = performanceTestRunner;
     }
 
+    /**
+     * Validates transaction volume and worker thread tier (1, 5, 10, or 20) and runs
+     * a synchronous benchmark returning live {@link PerformanceMetrics}.
+     */
     @PostMapping("/run")
     public ResponseEntity<PerformanceMetrics> runPerformanceTest(
             @RequestBody PerformanceTestRequest request) {

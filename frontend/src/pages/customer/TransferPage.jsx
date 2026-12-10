@@ -18,6 +18,7 @@ import SkeletonLoader from '../../components/common/SkeletonLoader';
 import StatusBadge from '../../components/common/StatusBadge';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
+// Dedicated fund transfer page validating sender/receiver accounts and submitting idempotent transfers.
 export default function TransferPage() {
   const { notify } = useNotification();
 
@@ -55,6 +56,7 @@ export default function TransferPage() {
 
   const selectedSender = accounts.find((a) => a.accountNumber === fromAccountNumber);
 
+  // Validate form inputs and mint an Idempotency-Key before asking the user to confirm.
   const handleReview = (e) => {
     e.preventDefault();
     if (submitting) return;
@@ -85,6 +87,7 @@ export default function TransferPage() {
     setConfirmOpen(true);
   };
 
+  // Submits the transfer request and syncs updated sender/receiver balances locally.
   const handleConfirmTransfer = async () => {
     if (submitting) return;
     setSubmitting(true);

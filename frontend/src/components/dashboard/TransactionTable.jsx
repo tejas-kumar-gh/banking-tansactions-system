@@ -13,6 +13,7 @@ function formatAccountRef(accountId, accountMap) {
   return `Acct #${accountId}`;
 }
 
+// Tabular display of customer transactions with optional account-number lookup mapping.
 export default function TransactionTable({
   transactions = [],
   accountMap = {},

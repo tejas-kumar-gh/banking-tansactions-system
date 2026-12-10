@@ -3,6 +3,9 @@ package com.banking.banking_transaction_system.repository;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+/**
+ * JDBC repository for persisting failed transaction diagnostics into {@code failed_transaction}.
+ */
 @Repository
 public class FailedTransactionRepository {
 
@@ -12,6 +15,9 @@ public class FailedTransactionRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    /**
+     * Records the failure reason and error category for a failed transaction attempt.
+     */
     public void save(
             String transactionId,
             String failureReason,

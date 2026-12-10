@@ -30,6 +30,7 @@ const DOT_COLORS = {
   PENDING: 'bg-sky-600',
 };
 
+// Color-coded pill badge for account statuses, transaction statuses/types, and user roles.
 export default function StatusBadge({ status, showDot = true, className = '' }) {
   const normalized = (status || 'UNKNOWN').toUpperCase();
   const badgeStyle =

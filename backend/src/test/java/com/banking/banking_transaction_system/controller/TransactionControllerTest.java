@@ -27,6 +27,10 @@ import com.banking.banking_transaction_system.model.Transaction;
 import com.banking.banking_transaction_system.security.AuthenticatedUser;
 import com.banking.banking_transaction_system.service.TransactionService;
 
+/**
+ * Unit tests for {@link TransactionController} verifying request validation and
+ * delegation of authenticated {@code customerId} to {@link TransactionService}.
+ */
 @ExtendWith(MockitoExtension.class)
 class TransactionControllerTest {
 

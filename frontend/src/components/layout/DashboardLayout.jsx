@@ -6,6 +6,7 @@ import AmbientBackground from '../common/AmbientBackground';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
 
+// Shared authenticated page shell combining Sidebar, sticky Navbar, and main content container.
 export default function DashboardLayout({ title, subtitle, actions = null, children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);

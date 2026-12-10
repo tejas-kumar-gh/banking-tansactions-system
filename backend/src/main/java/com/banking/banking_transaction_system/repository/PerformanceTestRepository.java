@@ -19,6 +19,10 @@ import org.springframework.transaction.annotation.Transactional;
 import com.banking.banking_transaction_system.model.PerformanceMetrics;
 import com.banking.banking_transaction_system.model.PerformanceTestResult;
 
+/**
+ * JDBC repository for storing benchmark runs and querying historical or worker-comparison
+ * performance metrics.
+ */
 @Repository
 public class PerformanceTestRepository {
 
@@ -34,6 +38,9 @@ public class PerformanceTestRepository {
                 this.jdbcTemplate = jdbcTemplate;
         }
 
+        /**
+         * Atomically saves a benchmark run header and its aggregated metrics row.
+         */
         @Transactional
         public Long savePerformanceResult(
                         String runName,
@@ -121,6 +128,9 @@ public class PerformanceTestRepository {
                                 .divide(BigDecimal.valueOf(total), 3, RoundingMode.HALF_UP);
         }
 
+        /**
+         * Retrieves all recorded benchmark runs and their metrics, newest first.
+         */
         public List<PerformanceTestResult> findAllResults() {
 
                 String sql = """
@@ -178,8 +188,13 @@ public class PerformanceTestRepository {
         }
 
 
+/**
+ * Returns the latest completed benchmark result for each distinct
+ * {@code (worker_count, total_transactions)} combination to compare scaling behavior.
+ */
 public List<PerformanceTestResult> compareWorkerPerformance() {
 
+    // Select MAX(run_id) per worker/transaction pair so comparison reflects the most recent run for each configuration.
     String sql = """
             SELECT r.run_id, r.run_name, r.worker_count,
                    r.total_transactions, r.test_status,

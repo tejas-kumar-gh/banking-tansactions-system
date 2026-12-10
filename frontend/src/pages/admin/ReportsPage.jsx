@@ -142,6 +142,7 @@ function ReportErrorBanner({ message, onRetry }) {
   );
 }
 
+// Tabbed admin reporting suite covering top accounts, failures, daily volumes, high activity, and customer history.
 function TopAccountsReportSection() {
   const { notify } = useNotification();
   const [rows, setRows] = useState([]);
@@ -242,6 +243,7 @@ function TopAccountsReportSection() {
   );
 }
 
+// Tab section aggregating failed transaction counts by failure reason and error category.
 function FailedTransactionsReportSection() {
   const { notify } = useNotification();
   const [rows, setRows] = useState([]);
@@ -340,6 +342,7 @@ function FailedTransactionsReportSection() {
   );
 }
 
+// Tab section displaying daily totals split across deposits, withdrawals, and transfers.
 function DailyTransactionsReportSection() {
   const { notify } = useNotification();
   const [rows, setRows] = useState([]);
@@ -436,6 +439,7 @@ function DailyTransactionsReportSection() {
   );
 }
 
+// Tab section filtering accounts whose successful transaction count exceeds a configurable threshold.
 function HighActivityAccountsReportSection() {
   const { notify } = useNotification();
   const [thresholdInput, setThresholdInput] = useState('100');
@@ -574,6 +578,7 @@ function HighActivityAccountsReportSection() {
   );
 }
 
+// Tab section combining debounced customer search with paginated per-customer transaction history.
 function CustomerTransactionHistoryReportSection() {
   const { notify } = useNotification();
 
@@ -591,6 +596,7 @@ function CustomerTransactionHistoryReportSection() {
 
   const latestSearchIdRef = useRef(0);
 
+  // Debounced customer search (350ms) guarding against stale async responses via latestSearchIdRef.
   useEffect(() => {
     if (selectedCustomer) {
       return undefined;
@@ -654,6 +660,7 @@ function CustomerTransactionHistoryReportSection() {
     [notify]
   );
 
+  // Fetches paginated transaction history whenever the selected customer or page changes.
   useEffect(() => {
     if (!selectedCustomer) {
       return;
@@ -922,6 +929,7 @@ function CustomerTransactionHistoryReportSection() {
   );
 }
 
+// Root Reports page managing active report tab switching.
 export default function ReportsPage() {
   const [activeTab, setActiveTab] = useState('top-accounts');
 

@@ -25,6 +25,11 @@ import com.banking.banking_transaction_system.repository.AccountRepository;
 import com.banking.banking_transaction_system.repository.TransactionAuditRepository;
 import com.banking.banking_transaction_system.repository.TransactionRepository;
 
+/**
+ * Core transactional service for deposits, withdrawals, transfers, and paginated history.
+ * Enforces idempotency keys, pessimistic row locking ({@code FOR UPDATE}), ownership
+ * checks, and post-rollback failure persistence via {@link FailureRecordingService}.
+ */
 @Service
 public class TransactionService {
 
@@ -51,6 +56,7 @@ public class TransactionService {
                 return (System.nanoTime() - startTime) / 1_000_000;
         }
 
+        // Fast-path idempotency check before acquiring account locks; unique DB constraint handles races.
         private void validateIdempotencyKey(String idempotencyKey) {
 
                 if (idempotencyKey == null || idempotencyKey.isBlank()) {
@@ -77,6 +83,7 @@ public class TransactionService {
                 }
         }
 
+        // Verifies the authenticated customer owns the account before exposing or mutating it.
         private void validateOwnership(Account account, Long customerId) {
 
                 if (customerId == null || !account.getCustomerId().equals(customerId)) {
@@ -96,6 +103,8 @@ public class TransactionService {
                                 && idempotencyKey.length() <= 100;
         }
 
+        // Registers a synchronization callback so failure logs persist in REQUIRES_NEW only after
+        // the main transaction rolls back, preventing failure records from being rolled back too.
         private void recordFailureAfterRollback(
                         String transactionId,
                         String idempotencyKey,
@@ -143,6 +152,7 @@ public class TransactionService {
                                 });
         }
 
+        // Inserts the PENDING ledger row; DuplicateKeyException catches concurrent duplicate idempotency keys.
         private void savePendingTransaction(
                         String transactionId,
                         String idempotencyKey,
@@ -167,6 +177,10 @@ public class TransactionService {
                 }
         }
 
+        /**
+         * Processes a deposit after checking idempotency, locking the target account row,
+         * verifying ownership and {@code ACTIVE} status, and recording an audit trail.
+         */
         @Transactional
         public Account deposit(
                         String accountNumber,
@@ -184,6 +198,7 @@ public class TransactionService {
 
                         validateAmount(amount, "Deposit");
 
+                        // Lock the account row pessimistically to serialize concurrent balance updates.
                         Account account = accountRepository
                                         .findByAccountNumberForUpdate(accountNumber)
                                         .orElseThrow(() -> new AccountNotFoundException(
@@ -197,6 +212,7 @@ public class TransactionService {
                                                 "Account is not active: " + accountNumber);
                         }
 
+                        // Persist a PENDING ledger record first to claim the idempotency key before mutating balance.
                         savePendingTransaction(
                                         transactionId,
                                         idempotencyKey,
@@ -232,6 +248,7 @@ public class TransactionService {
 
                 } catch (DuplicateTransactionException ex) {
 
+                        // Reject duplicates without recording a failed transaction so the original key stays intact.
                         logger.warn(
                                         "Transaction REJECTED | transactionId={} | type=DEPOSIT | account={} | errorCategory={} | durationMs={} | thread={} | reason={}",
                                         transactionId,
@@ -278,6 +295,10 @@ public class TransactionService {
                 }
         }
 
+        /**
+         * Processes a withdrawal after checking idempotency, locking the account row,
+         * verifying ownership, {@code ACTIVE} status, and sufficient balance.
+         */
         @Transactional
         public Account withdraw(
                         String accountNumber,
@@ -295,6 +316,7 @@ public class TransactionService {
 
                         validateAmount(amount, "Withdrawal");
 
+                        // Lock the account row before checking balance to prevent concurrent overdrafts.
                         Account account = accountRepository
                                         .findByAccountNumberForUpdate(accountNumber)
                                         .orElseThrow(() -> new AccountNotFoundException(
@@ -395,6 +417,10 @@ public class TransactionService {
                 }
         }
 
+        /**
+         * Atomically transfers funds between two distinct active accounts while locking both
+         * rows in deterministic {@code account_id} order to prevent deadlocks.
+         */
         @Transactional
         public Map<String, Account> transfer(
                         String fromAccountNumber,
@@ -419,6 +445,7 @@ public class TransactionService {
                                                 "Source and destination accounts cannot be the same");
                         }
 
+                        // Lock both accounts in ascending account_id order to eliminate circular lock deadlocks.
                         List<Account> accounts = accountRepository.findAccountsForUpdate(
                                         fromAccountNumber, toAccountNumber);
 
@@ -548,6 +575,9 @@ public class TransactionService {
                 }
         }
 
+        /**
+         * Returns the full transaction history for an account owned by {@code customerId}.
+         */
         public List<Transaction> getTransactionHistory(
                         String accountNumber,
                         Long customerId) {
@@ -561,6 +591,9 @@ public class TransactionService {
                 return transactionRepository.findByAccountId(account.getAccountId());
         }
 
+        /**
+         * Returns a validated, paginated slice of transaction history for an owned account.
+         */
         public TransactionPageResponse getTransactionHistoryPage(
         String accountNumber,
         Long customerId,

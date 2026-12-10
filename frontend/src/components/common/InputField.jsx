@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
+// Controlled text/password input with optional icon, password visibility toggle, and validation error display.
 export default function InputField({
   label,
   id,

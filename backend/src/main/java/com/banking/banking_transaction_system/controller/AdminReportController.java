@@ -17,6 +17,10 @@ import com.banking.banking_transaction_system.model.reports.HighActivityAccountR
 import com.banking.banking_transaction_system.model.reports.TopAccountReport;
 import com.banking.banking_transaction_system.service.AdminReportService;
 
+/**
+ * Admin-only REST controller exposing operational and analytical banking reports
+ * under {@code /api/admin/reports}.
+ */
 @RestController
 @RequestMapping("/api/admin/reports")
 public class AdminReportController {
@@ -27,22 +31,34 @@ public class AdminReportController {
         this.adminReportService = adminReportService;
     }
 
+    /**
+     * Returns the top 10 accounts ranked by transaction activity and volume.
+     */
     @GetMapping("/top-accounts")
     public List<TopAccountReport> getTopAccounts() {
         return adminReportService.getTopAccounts();
     }
 
+/**
+ * Returns failed transaction counts grouped by failure reason and error category.
+ */
 @GetMapping("/failed-transactions")
 public List<FailedTransactionReport> getFailedTransactionsByReason() {
     return adminReportService.getFailedTransactionsByReason();
 }
 
 
+/**
+ * Returns daily deposit, withdrawal, and transfer volume totals.
+ */
 @GetMapping("/daily-transactions")
 public List<DailyTransactionReport> getDailyTransactionAmounts() {
     return adminReportService.getDailyTransactionAmounts();
 }
 
+/**
+ * Returns accounts whose successful transaction count exceeds {@code threshold}.
+ */
 @GetMapping("/high-activity")
 public List<HighActivityAccountReport> getHighActivityAccounts(
         @RequestParam long threshold) {
@@ -51,6 +67,9 @@ public List<HighActivityAccountReport> getHighActivityAccounts(
 }
 
 
+/**
+ * Searches customers by name or email keyword for report filtering.
+ */
 @GetMapping("/customers/search")
 public List<CustomerSearchResult> searchCustomers(
         @RequestParam String keyword) {
@@ -58,6 +77,9 @@ public List<CustomerSearchResult> searchCustomers(
     return adminReportService.searchCustomers(keyword);
 }
 
+/**
+ * Returns paginated transaction history (including failure metadata) for a customer.
+ */
 @GetMapping("/customer/{customerId}/transactions")
 public List<CustomerTransactionReport> getCustomerTransactionHistory(
         @PathVariable Long customerId,

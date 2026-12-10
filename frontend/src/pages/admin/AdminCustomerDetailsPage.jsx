@@ -19,6 +19,7 @@ import LoadingState from '../../components/common/LoadingState';
 import PrimaryButton from '../../components/common/PrimaryButton';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
+// Admin detail view displaying a customer's profile, linked accounts, and paginated transaction history.
 export default function AdminCustomerDetailsPage() {
   const { customerId } = useParams();
   const { notify } = useNotification();

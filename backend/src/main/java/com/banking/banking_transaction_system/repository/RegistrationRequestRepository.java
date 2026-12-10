@@ -14,6 +14,10 @@ import org.springframework.stereotype.Repository;
 import com.banking.banking_transaction_system.dto.RegistrationApprovalResponse;
 import com.banking.banking_transaction_system.dto.RegistrationStatusResponse;
 
+/**
+ * JDBC repository managing customer registration requests, admin approval transitions,
+ * and hashed status-token lookups.
+ */
 @Repository
 public class RegistrationRequestRepository {
 
@@ -46,6 +50,10 @@ public class RegistrationRequestRepository {
         }
     };
 
+    /**
+     * Inserts a {@code PENDING} registration request storing only the SHA-256 hash
+     * of the applicant's status-tracking token.
+     */
     public void save(Long customerId, String statusTokenHash) {
 
         String sql = """
@@ -57,6 +65,9 @@ public class RegistrationRequestRepository {
         jdbcTemplate.update(sql, customerId, statusTokenHash);
     }
 
+    /**
+     * Lists all pending registration requests ordered oldest first (FIFO review queue).
+     */
     public List<RegistrationApprovalResponse> findPendingRequests() {
 
         String sql = """
@@ -78,6 +89,9 @@ public class RegistrationRequestRepository {
         return jdbcTemplate.query(sql, rowMapper);
     }
 
+    /**
+     * Checks whether a registration request exists for the given ID.
+     */
     public boolean existsById(Long requestId) {
 
         String sql = """
@@ -95,12 +109,17 @@ public class RegistrationRequestRepository {
         return count != null && count > 0;
     }
 
+    /**
+     * Transitions a {@code PENDING} registration request to {@code APPROVED} or
+     * {@code REJECTED}, returning the updated row count (0 if already reviewed).
+     */
     public int reviewRequest(
             Long requestId,
             Long adminUserId,
             String status,
             String rejectionReason) {
 
+        // Guard with status = 'PENDING' so concurrent admin reviews cannot overwrite a completed decision.
         String sql = """
             UPDATE registration_request
             SET status = ?,
@@ -120,6 +139,9 @@ public class RegistrationRequestRepository {
         );
     }
 
+    /**
+     * Synchronizes {@code app_user.approval_status} with the reviewed registration request.
+     */
     public int updateCustomerApprovalStatus(
             Long requestId,
             String approvalStatus) {
@@ -139,6 +161,10 @@ public class RegistrationRequestRepository {
                 requestId
         );
     }
+
+    /**
+     * Looks up registration review status using the hashed status token.
+     */
     public Optional<RegistrationStatusResponse> findStatusByTokenHash(String tokenHash) {
 
     String sql = """

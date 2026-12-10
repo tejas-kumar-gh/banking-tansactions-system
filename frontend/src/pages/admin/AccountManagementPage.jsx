@@ -13,6 +13,7 @@ import SkeletonLoader from '../../components/common/SkeletonLoader';
 import StatusBadge from '../../components/common/StatusBadge';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 
+// Admin page for updating account status (ACTIVE, INACTIVE, BLOCKED) with mandatory audit reason.
 export default function AccountManagementPage() {
   const { notify } = useNotification();
 
@@ -44,6 +45,7 @@ export default function AccountManagementPage() {
     fetchMyAccounts();
   }, [fetchMyAccounts]);
 
+  // Validates account number, target status, and audit reason before opening confirmation dialog.
   const handleReview = (e) => {
     e.preventDefault();
     if (submitting) return;
@@ -62,6 +64,7 @@ export default function AccountManagementPage() {
     setConfirmOpen(true);
   };
 
+  // Submits the account status update and appends the change to the local session log.
   const handleConfirmUpdate = async () => {
     if (submitting) return;
     setSubmitting(true);

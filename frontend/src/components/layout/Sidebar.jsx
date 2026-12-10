@@ -40,6 +40,7 @@ const ADMIN_NAV = [
   { label: 'Reports', to: '/admin/reports', icon: FileText },
 ];
 
+// Renders the AetherBank SVG emblem in medium or large sizing.
 export function BrandLogo({ size = 'md' }) {
   const boxSize = size === 'lg' ? 'h-12 w-12 rounded-xl' : 'h-9 w-9 rounded-lg';
   const svgSize = size === 'lg' ? 'h-6 w-6' : 'h-5 w-5';
@@ -64,6 +65,7 @@ export function BrandLogo({ size = 'md' }) {
   );
 }
 
+// Responsive collapsible navigation sidebar switching between CUSTOMER_NAV and ADMIN_NAV by role.
 export default function Sidebar({
   isOpen,
   onClose,

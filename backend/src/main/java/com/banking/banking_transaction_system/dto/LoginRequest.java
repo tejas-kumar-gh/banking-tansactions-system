@@ -1,5 +1,8 @@
 package com.banking.banking_transaction_system.dto;
 
+/**
+ * Request payload containing email and password credentials for user authentication.
+ */
 public class LoginRequest {
 
     private String email;

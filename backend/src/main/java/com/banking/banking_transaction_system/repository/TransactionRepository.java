@@ -9,6 +9,10 @@ import org.springframework.stereotype.Repository;
 
 import com.banking.banking_transaction_system.model.Transaction;
 
+/**
+ * JDBC repository for persisting and querying {@link Transaction} ledger records,
+ * supporting pagination and idempotency-key lookups.
+ */
 @Repository
 public class TransactionRepository {
 
@@ -18,6 +22,9 @@ public class TransactionRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+/**
+ * Inserts a transaction record without an idempotency key.
+ */
 public void save(
         String transactionId,
         Long sourceAccountId,
@@ -37,6 +44,9 @@ public void save(
     );
 }
 
+/**
+ * Inserts a transaction record with an optional unique idempotency key.
+ */
 public void save(
         String transactionId,
         String idempotencyKey,
@@ -66,6 +76,10 @@ public void save(
     );
 }
 
+    /**
+     * Returns all transactions where the given account is either sender or receiver,
+     * ordered newest first.
+     */
     public List<Transaction> findByAccountId(Long accountId) {
 
         String sql = """
@@ -94,6 +108,10 @@ public void save(
                 rs.getString("transaction_status"),
                 rs.getTimestamp("created_at").toLocalDateTime()), accountId, accountId);
     }
+
+/**
+ * Returns a single page of transactions for an account using {@code LIMIT} and {@code OFFSET}.
+ */
 public List<Transaction> findByAccountId(Long accountId, int limit, long offset) {
 
     String sql = """
@@ -125,6 +143,9 @@ public List<Transaction> findByAccountId(Long accountId, int limit, long offset)
             accountId, accountId, limit, offset);
 }
 
+/**
+ * Counts total transactions involving the given account for pagination metadata.
+ */
 public long countByAccountId(Long accountId) {
 
     String sql = """
@@ -139,6 +160,10 @@ public long countByAccountId(Long accountId) {
 
     return count != null ? count : 0L;
 }
+
+/**
+ * Looks up an existing transaction by its client-supplied idempotency key.
+ */
     public Optional<Transaction> findByIdempotencyKey(String idempotencyKey) {
 
     String sql = """
@@ -176,6 +201,9 @@ public long countByAccountId(Long accountId) {
     return transactions.stream().findFirst();
 }
 
+/**
+ * Updates the {@code transaction_status} column (e.g., from {@code PENDING} to {@code SUCCESS} or {@code FAILED}).
+ */
 public void updateStatus(String transactionId, String status) {
 
     String sql = """

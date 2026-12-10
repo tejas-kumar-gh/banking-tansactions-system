@@ -1,3 +1,4 @@
+// Numeric formatting helpers for TPS, millisecond latencies, and integer counts in performance tables.
 export function hasNumericValue(value) {
   return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
 }

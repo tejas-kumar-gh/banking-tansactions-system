@@ -13,9 +13,14 @@ import org.springframework.stereotype.Component;
 
 import com.banking.banking_transaction_system.service.PerformanceMetricsCollector;
 
+/**
+ * {@link BeanPostProcessor} that wraps the primary {@link DataSource} to measure
+ * JDBC connection acquisition wait times during load and concurrency tests.
+ */
 @Component
 public class DataSourceMonitoringPostProcessor implements BeanPostProcessor {
 
+    // Resolved lazily via ObjectProvider to avoid circular dependency during DataSource startup.
     private final ObjectProvider<PerformanceMetricsCollector> metricsCollectorProvider;
 
     public DataSourceMonitoringPostProcessor(
@@ -23,6 +28,10 @@ public class DataSourceMonitoringPostProcessor implements BeanPostProcessor {
         this.metricsCollectorProvider = metricsCollectorProvider;
     }
 
+    /**
+     * Wraps the {@code dataSource} bean in a {@link DelegatingDataSource} that records
+     * how long threads wait to borrow a connection from the pool.
+     */
     @Override
     public Object postProcessAfterInitialization(Object bean, String beanName) {
 
@@ -37,6 +46,7 @@ public class DataSourceMonitoringPostProcessor implements BeanPostProcessor {
                     try {
                         return super.getConnection();
                     } finally {
+                        // Record pool wait latency even when connection acquisition fails.
                         metricsCollectorProvider.getObject()
                                 .recordConnectionWaitTime(System.nanoTime() - startTime);
                     }

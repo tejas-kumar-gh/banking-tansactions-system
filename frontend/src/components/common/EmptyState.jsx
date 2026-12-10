@@ -1,5 +1,6 @@
 import { Inbox } from 'lucide-react';
 
+// Placeholder card shown when a list or query returns zero records.
 export default function EmptyState({
   icon: Icon = Inbox,
   title = 'No data available',

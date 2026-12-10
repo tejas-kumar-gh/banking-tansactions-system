@@ -1,5 +1,5 @@
 
-package com.banking.banking_transaction_system;
+package com.banking.banking_transaction_system.integration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
 
 import com.banking.banking_transaction_system.service.TransactionService;
 
@@ -28,7 +29,8 @@ import com.banking.banking_transaction_system.service.TransactionService;
  * simultaneous withdrawals from overdrawing an account.
  */
 @SpringBootTest
-class TransactionConcurrencyTest {
+@ActiveProfiles("test")
+class TransactionConcurrencyIT {
 
     @Autowired
     private TransactionService transactionService;

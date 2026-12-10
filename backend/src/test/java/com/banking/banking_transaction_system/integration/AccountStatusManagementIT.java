@@ -1,5 +1,5 @@
 
-package com.banking.banking_transaction_system;
+package com.banking.banking_transaction_system.integration;
 
 import com.banking.banking_transaction_system.service.AccountService;
 import com.banking.banking_transaction_system.exception.AccountNotFoundException;
@@ -16,13 +16,15 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
 
 /**
  * Integration tests verifying account status transitions ({@code ACTIVE}/{@code BLOCKED})
  * and audit logging in {@code account_status_history}.
  */
 @SpringBootTest
-class AccountStatusManagementTest {
+@ActiveProfiles("test")
+class AccountStatusManagementIT {
 
     @Autowired
     private AccountService accountService;

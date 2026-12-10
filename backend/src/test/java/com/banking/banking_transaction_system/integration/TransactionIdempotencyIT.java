@@ -1,5 +1,5 @@
 
-package com.banking.banking_transaction_system;
+package com.banking.banking_transaction_system.integration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
 
 import com.banking.banking_transaction_system.exception.DuplicateTransactionException;
 import com.banking.banking_transaction_system.service.TransactionService;
@@ -22,7 +23,8 @@ import com.banking.banking_transaction_system.service.TransactionService;
  * throws {@link DuplicateTransactionException} without applying the credit twice.
  */
 @SpringBootTest
-class TransactionIdempotencyTest {
+@ActiveProfiles("test")
+class TransactionIdempotencyIT {
 
     @Autowired
     private TransactionService transactionService;

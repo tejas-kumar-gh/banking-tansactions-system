@@ -1,5 +1,5 @@
 
-package com.banking.banking_transaction_system;
+package com.banking.banking_transaction_system.integration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.test.context.ActiveProfiles;
 
 import com.banking.banking_transaction_system.service.TransactionService;
 
@@ -22,7 +23,8 @@ import com.banking.banking_transaction_system.service.TransactionService;
  * transfer from, or view history of accounts owned by another customer.
  */
 @SpringBootTest
-class AccountOwnershipTest {
+@ActiveProfiles("test")
+class AccountOwnershipIT {
 
     @Autowired
     private TransactionService transactionService;

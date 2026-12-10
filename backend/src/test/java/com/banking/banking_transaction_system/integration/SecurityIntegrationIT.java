@@ -1,5 +1,5 @@
 
-package com.banking.banking_transaction_system;
+package com.banking.banking_transaction_system.integration;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -15,6 +15,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.banking.banking_transaction_system.model.AppUser;
@@ -26,7 +27,8 @@ import com.banking.banking_transaction_system.service.JwtService;
  */
 @SpringBootTest
 @AutoConfigureMockMvc
-class SecurityIntegrationTest {
+@ActiveProfiles("test")
+class SecurityIntegrationIT {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
@@ -162,6 +164,47 @@ class SecurityIntegrationTest {
                             "reason": "Security integration test"
                         }
                         """))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void shouldRejectCustomerAccessToAdminDashboardAndRegistrations() throws Exception {
+
+        String customerToken = generateToken(
+                customerId,
+                "CUSTOMER",
+                "customer@example.com");
+
+        mockMvc.perform(get("/api/admin/dashboard/summary")
+                .header("Authorization", "Bearer " + customerToken))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/api/admin/registrations/pending")
+                .header("Authorization", "Bearer " + customerToken))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void shouldAllowAdminAccessToAdminDashboardAndRegistrations() throws Exception {
+
+        String adminToken = generateToken(
+                3L,
+                "ADMIN",
+                "admin@example.com");
+
+        mockMvc.perform(get("/api/admin/dashboard/summary")
+                .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/admin/registrations/pending")
+                .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void shouldAllowPublicAccessToHealthEndpointWithoutJwt() throws Exception {
+
+        mockMvc.perform(get("/api/health/db"))
                 .andExpect(status().isOk());
     }
 

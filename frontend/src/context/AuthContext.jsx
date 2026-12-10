@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { setAuthToken, setUnauthorizedHandler } from '../services/api';
 import { loginUser, registerUser } from '../services/authService';
+import { saveStatusToken } from '../services/registrationStatusService';
 import { decodeJwt, isTokenExpired } from '../utils/jwt';
 import { NotificationContext } from './NotificationContext';
 
@@ -103,24 +104,27 @@ export function AuthProvider({ children }) {
   }, []);
 
   const register = useCallback(async ({ fullName, email, phone, password }) => {
-    const customer = await registerUser({ fullName, email, phone, password });
+    const registrationResponse = await registerUser({ fullName, email, phone, password });
 
-    // Cache non-sensitive profile details returned on registration for display in Profile page
+    if (registrationResponse?.statusToken) {
+      saveStatusToken(registrationResponse.statusToken);
+    }
+
+    // Cache non-sensitive profile details for display after eventual approval
     try {
       sessionStorage.setItem(
         SESSION_PROFILE_KEY,
         JSON.stringify({
-          customerId: customer.customerId,
-          fullName: customer.fullName,
-          email: customer.email,
-          phone: customer.phone,
+          fullName: fullName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
         })
       );
     } catch {
       // Ignore sessionStorage errors
     }
 
-    return customer;
+    return registrationResponse;
   }, []);
 
   const logout = useCallback(() => {

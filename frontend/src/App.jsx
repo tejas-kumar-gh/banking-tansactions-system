@@ -10,6 +10,7 @@ import ProtectedRoute from './components/common/ProtectedRoute';
 
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
+import RegistrationStatusPage from './pages/auth/RegistrationStatusPage';
 
 import CustomerDashboard from './pages/customer/CustomerDashboard';
 import DepositPage from './pages/customer/DepositPage';
@@ -24,6 +25,7 @@ import AdminCustomerDetailsPage from './pages/admin/AdminCustomerDetailsPage';
 import AdminCustomersPage from './pages/admin/AdminCustomersPage';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import PerformanceTestingPage from './pages/admin/PerformanceTestingPage';
+import RegistrationApprovalsPage from './pages/admin/RegistrationApprovalsPage';
 import ReportsPage from './pages/admin/ReportsPage';
 import TransactionMonitoringPage from './pages/admin/TransactionMonitoringPage';
 
@@ -51,6 +53,7 @@ export default function App() {
             <Route path="/" element={<RootRedirect />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/registration-status" element={<RegistrationStatusPage />} />
 
             {/* Customer Routes */}
             <Route
@@ -131,6 +134,16 @@ export default function App() {
                 <ProtectedRoute>
                   <AdminRoute>
                     <AdminDashboard />
+                  </AdminRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/registrations"
+              element={
+                <ProtectedRoute>
+                  <AdminRoute>
+                    <RegistrationApprovalsPage />
                   </AdminRoute>
                 </ProtectedRoute>
               }

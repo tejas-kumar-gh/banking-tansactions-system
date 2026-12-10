@@ -12,6 +12,7 @@ import {
   LogOut,
   ShieldAlert,
   ShieldCheck,
+  UserCheck,
   UserCircle,
   Users,
   Wallet,
@@ -31,6 +32,7 @@ const CUSTOMER_NAV = [
 
 const ADMIN_NAV = [
   { label: 'Admin Dashboard', to: '/admin/dashboard', icon: LayoutDashboard },
+  { label: 'Registration Approvals', to: '/admin/registrations', icon: UserCheck },
   { label: 'Customers', to: '/admin/customers', icon: Users },
   { label: 'Account Management', to: '/admin/accounts', icon: ShieldAlert },
   { label: 'Transaction Monitoring', to: '/admin/transactions', icon: History },

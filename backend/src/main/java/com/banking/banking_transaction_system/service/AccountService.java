@@ -2,6 +2,8 @@
 package com.banking.banking_transaction_system.service;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -54,7 +56,11 @@ public class AccountService {
     );
 }
 
-        String accountNumber = "ACC" + System.currentTimeMillis();
+        String accountNumber = "ACC"
+        + UUID.randomUUID().toString()
+                .replace("-", "")
+                .substring(0, 16)
+                .toUpperCase();
 
         Account account = new Account(
                 null,

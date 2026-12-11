@@ -16,11 +16,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.banking.banking_transaction_system.dto.BeneficiaryTransferRequest;
 import com.banking.banking_transaction_system.dto.TransactionPageResponse;
 import com.banking.banking_transaction_system.exception.InvalidTransactionException;
 import com.banking.banking_transaction_system.model.Account;
 import com.banking.banking_transaction_system.model.Transaction;
 import com.banking.banking_transaction_system.security.AuthenticatedUser;
+import com.banking.banking_transaction_system.service.BeneficiaryTransferService;
 import com.banking.banking_transaction_system.service.TransactionService;
 
 /**
@@ -30,12 +32,15 @@ import com.banking.banking_transaction_system.service.TransactionService;
 @RestController
 @RequestMapping("/api/transactions")
 public class TransactionController {
-
+    private final BeneficiaryTransferService beneficiaryTransferService;
     private final TransactionService transactionService;
+public TransactionController(
+        TransactionService transactionService,
+        BeneficiaryTransferService beneficiaryTransferService) {
 
-    public TransactionController(TransactionService transactionService) {
-        this.transactionService = transactionService;
-    }
+    this.transactionService = transactionService;
+    this.beneficiaryTransferService = beneficiaryTransferService;
+}
 
     /**
      * Deposits funds into an owned account using the required {@code Idempotency-Key} header.
@@ -173,5 +178,28 @@ public ResponseEntity<TransactionPageResponse> getPaginatedTransactionHistory(
                     size);
 
     return ResponseEntity.ok(response);
+}
+
+
+@PostMapping("/transfer/beneficiary")
+public ResponseEntity<Map<String, Account>> transferToBeneficiary(
+        @RequestBody BeneficiaryTransferRequest request,
+        @RequestHeader("Idempotency-Key") String idempotencyKey,
+        Authentication authentication) {
+
+    AuthenticatedUser user =
+            (AuthenticatedUser) authentication.getPrincipal();
+
+    BigDecimal amount = parseAmount(request.getAmount());
+
+    Map<String, Account> result =
+            beneficiaryTransferService.transferToBeneficiary(
+                    request.getFromAccountNumber(),
+                    request.getBeneficiaryId(),
+                    amount,
+                    idempotencyKey,
+                    user.getCustomerId());
+
+    return ResponseEntity.ok(result);
 }
 }

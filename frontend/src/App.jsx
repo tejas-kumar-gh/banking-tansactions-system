@@ -12,6 +12,7 @@ import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 import RegistrationStatusPage from './pages/auth/RegistrationStatusPage';
 
+import BeneficiariesPage from './pages/customer/BeneficiariesPage';
 import CustomerDashboard from './pages/customer/CustomerDashboard';
 import DepositPage from './pages/customer/DepositPage';
 import MyAccountsPage from './pages/customer/MyAccountsPage';
@@ -104,6 +105,16 @@ export default function App() {
                 <ProtectedRoute>
                   <CustomerRoute>
                     <TransferPage />
+                  </CustomerRoute>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/beneficiaries"
+              element={
+                <ProtectedRoute>
+                  <CustomerRoute>
+                    <BeneficiariesPage />
                   </CustomerRoute>
                 </ProtectedRoute>
               }

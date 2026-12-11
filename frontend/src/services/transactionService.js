@@ -58,6 +58,25 @@ export async function transfer({
   return response.data;
 }
 
+// Submits an idempotent fund transfer to a saved active beneficiary using beneficiaryId.
+export async function transferToBeneficiary(data, idempotencyKey) {
+  const key = idempotencyKey || data?.idempotencyKey;
+  const response = await api.post(
+    '/api/transactions/transfer/beneficiary',
+    {
+      fromAccountNumber: data?.fromAccountNumber,
+      beneficiaryId: Number(data?.beneficiaryId),
+      amount: String(data?.amount),
+    },
+    {
+      headers: {
+        'Idempotency-Key': key,
+      },
+    }
+  );
+  return response.data;
+}
+
 // Fetches full transaction history for the selected account.
 export async function getTransactionHistory(accountNumber) {
   const response = await api.get(

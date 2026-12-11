@@ -48,3 +48,13 @@ export function validateAccountNumber(value, label = 'Account number') {
   }
   return '';
 }
+
+export function validateBeneficiaryNickname(value, label = 'Nickname') {
+  if (!value || !value.trim()) {
+    return `${label} is required.`;
+  }
+  if (value.trim().length > 100) {
+    return `${label} cannot exceed 100 characters.`;
+  }
+  return '';
+}

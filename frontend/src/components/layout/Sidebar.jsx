@@ -26,6 +26,7 @@ const CUSTOMER_NAV = [
   { label: 'Deposit', to: '/deposit', icon: ArrowDownLeft },
   { label: 'Withdraw', to: '/withdraw', icon: ArrowUpRight },
   { label: 'Transfer', to: '/transfer', icon: ArrowLeftRight },
+  { label: 'Beneficiaries', to: '/beneficiaries', icon: Users },
   { label: 'Transactions', to: '/transactions', icon: History },
   { label: 'Profile', to: '/profile', icon: UserCircle },
 ];

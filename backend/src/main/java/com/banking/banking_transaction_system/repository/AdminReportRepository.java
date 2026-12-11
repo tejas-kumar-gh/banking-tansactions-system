@@ -73,19 +73,46 @@ public class AdminReportRepository {
 /**
  * Aggregates failed transactions grouped by failure reason and error category.
  */
+
+/**
+ * Aggregates failed transactions by normalized failure reason
+ * and error category.
+ */
 public List<FailedTransactionReport> findFailedTransactionsByReason() {
 
     String sql = """
             SELECT
-                failure_reason,
+                CASE
+                    WHEN failure_reason LIKE '%Lock wait timeout exceeded%'
+                        THEN 'Lock wait timeout exceeded'
+
+                    WHEN failure_reason LIKE '%Insufficient balance%'
+                         OR failure_reason LIKE '%Insufficient account balance%'
+                        THEN 'Insufficient balance'
+
+                    ELSE failure_reason
+                END AS failure_reason,
+
                 error_category,
+
                 COUNT(*) AS failed_count
+
             FROM failed_transaction
+
             GROUP BY
-                failure_reason,
+                CASE
+                    WHEN failure_reason LIKE '%Lock wait timeout exceeded%'
+                        THEN 'Lock wait timeout exceeded'
+
+                    WHEN failure_reason LIKE '%Insufficient balance%'
+                         OR failure_reason LIKE '%Insufficient account balance%'
+                        THEN 'Insufficient balance'
+
+                    ELSE failure_reason
+                END,
                 error_category
-            ORDER BY
-                failed_count DESC
+
+            ORDER BY failed_count DESC
             """;
 
     return jdbcTemplate.query(sql, (rs, rowNum) ->
@@ -96,6 +123,7 @@ public List<FailedTransactionReport> findFailedTransactionsByReason() {
             )
     );
 }
+
 
 
 /**
